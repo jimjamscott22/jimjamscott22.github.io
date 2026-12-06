@@ -20,7 +20,7 @@ JamieLab brings practical experiments, project work, and troubleshooting materia
 
 ## Operating Context
 
-The site is a Jekyll project hosted on GitHub Pages at jamielab.me. Visitors browse blog posts, project showcases, homelab infrastructure documentation, technical notes, and reference material. The site includes client-side search, an RSS feed, code-copy controls, and local-storage-backed notes.
+The site is a Jekyll project hosted on GitHub Pages at jamielab.org. Visitors browse blog posts, project showcases, homelab infrastructure documentation, technical notes, and reference material. The site includes client-side search, an RSS feed, code-copy controls, and local-storage-backed notes.
 
 ## Capabilities and Constraints
 

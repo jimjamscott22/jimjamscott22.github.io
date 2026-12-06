@@ -16,6 +16,9 @@
   --border-bright: rgba(37, 183, 255, 0.62);
   --glow-color: rgba(37, 183, 255, 0.34);
   --shadow-color: rgba(61, 245, 197, 0.20);
+
+  /* Inline content links - deliberately off-accent so they stand out from headings/labels */
+  --link-color: #ffb86b;
 }
 
 /* Theme-specific background gradient */

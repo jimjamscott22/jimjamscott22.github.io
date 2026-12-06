@@ -1,16 +1,16 @@
 ---
 layout: project
-title: jamielab.me itself
+title: jamielab.org itself
 permalink: /projects/jamielab-me/
 status: active
 last_updated: 2026-09-18
 tech_stack: [jekyll, github-pages, css, javascript]
 weight: 11
 description: "This whole site: a Jekyll build constrained to only what GitHub Pages will run, with client-side search, 8 swappable themes, and CI that checks every link before it ships."
-demo: https://jamielab.me/
+demo: https://jamielab.org/
 repo: https://github.com/jimjamscott22/jimjamscott22.github.io
 image: /img/jamielab_prototype.png
-image_alt: "Early prototype of the jamielab.me interface"
+image_alt: "Early prototype of the jamielab.org interface"
 ---
 
 ## Overview
