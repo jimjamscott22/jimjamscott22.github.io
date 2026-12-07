@@ -138,7 +138,8 @@
   <div class="page-shell">
     <!-- Sidebar / nav panel -->
     <aside class="nav-panel" role="navigation" aria-label="Main navigation">
-      <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+      <button class="nav-toggle" type="button" aria-expanded="true"
+        aria-controls="primary-navigation console-settings nav-footer" hidden>Menu</button>
       <a class="nav-brand" href="{{ '/' | relative_url }}">
         <div class="nav-brand-title">jamielab<span class="brand-blink">_</span></div>
         <div class="nav-brand-sub">personal cyber lab</div>
@@ -154,7 +155,7 @@
       {% if current_path contains '/lab/' or current_path contains '/playground/' or current_path contains '/tools/' or current_path contains '/cve-tracker/' or current_path contains '/security-tools/' or current_path contains '/homelab/' or current_path contains '/timeline/' or current_path contains '/notes/' or current_path contains '/info/' %}{% assign is_lab = true %}{% endif %}
       {% if current_path contains '/about/' %}{% assign is_about = true %}{% endif %}
 
-      <nav class="nav-menu" aria-label="Primary navigation">
+      <nav class="nav-menu" id="primary-navigation" aria-label="Primary navigation">
         <a class="nav-link" href="{{ '/projects/' | relative_url }}" {% if is_work %}aria-current="page"{% endif %}>
           <span class="nav-prefix">&gt;</span> work
         </a>
@@ -172,7 +173,7 @@
         </a>
       </nav>
 
-      <details class="console-settings">
+      <details class="console-settings" id="console-settings">
         <summary class="console-settings-toggle">console settings</summary>
 
         <div class="matrix-rain-toggle">
@@ -201,7 +202,7 @@
         </div>
       </details>
 
-      <div class="nav-footer">
+      <div class="nav-footer" id="nav-footer">
         <div class="nav-footer-line">user: jamie</div>
         <div class="nav-footer-line">access: <span class="accent">granted</span></div>
 
