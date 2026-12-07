@@ -158,18 +158,15 @@ description: "The requested page could not be found. Navigate back to explore Ja
 .button-link {
   display: inline-block;
   padding: 0.75rem 1.5rem;
-  background: rgba(0, 255, 102, 0.1);
-  border: 1px solid rgba(0, 255, 102, 0.3);
-  color: #00ff66;
+  background: color-mix(in srgb, var(--link-color, var(--accent-bright)) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--link-color, var(--accent-bright)) 40%, transparent);
   text-decoration: none;
   border-radius: 4px;
   transition: all 0.2s ease;
 }
 
 .button-link:hover {
-  background: rgba(0, 255, 102, 0.2);
-  border-color: rgba(0, 255, 102, 0.5);
-  text-shadow: 0 0 8px rgba(0, 255, 102, 0.6);
+  text-shadow: none;
 }
 
 @media (max-width: 600px) {
