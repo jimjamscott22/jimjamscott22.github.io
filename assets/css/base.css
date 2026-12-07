@@ -725,6 +725,58 @@ a:hover {
   text-decoration: underline;
 }
 
+/* ---------- Inline content links ----------
+   Links inside running text get their own colour (--link-color, set per theme,
+   deliberately different from --accent-bright), a dashed underline, and a
+   "terminal selection" sweep on hover: the highlight fills upward and the text
+   inverts. Scoped to prose elements and to anchors without a class, so
+   buttons, cards, tags and nav keep their own styling. */
+.terminal-body :is(p, li, td, th, dd, blockquote, figcaption) a:not([class]) {
+  --_link: var(--link-color, var(--accent-bright));
+  color: var(--_link);
+  font-weight: 600;
+  text-decoration: underline dashed;
+  text-decoration-color: color-mix(in srgb, var(--_link) 70%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  padding: 0 0.12em;
+  margin: 0 -0.12em;
+  border-radius: 2px;
+  background-image: linear-gradient(var(--_link), var(--_link));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 0;
+  transition: background-size 0.18s ease-out, color 0.18s ease-out;
+}
+
+.terminal-body :is(p, li, td, th, dd, blockquote, figcaption) a:not([class]):hover,
+.terminal-body :is(p, li, td, th, dd, blockquote, figcaption) a:not([class]):focus-visible {
+  color: var(--bg-primary);
+  background-size: 100% 100%;
+  text-decoration-color: transparent;
+}
+
+.terminal-body :is(p, li, td, th, dd, blockquote, figcaption) a:not([class]):focus-visible {
+  outline: 2px solid var(--_link);
+  outline-offset: 2px;
+}
+
+/* Off-site links get a small arrow so readers know they're leaving */
+.terminal-body :is(p, li, td, th, dd, blockquote, figcaption) a:not([class])[href^="http"]:not([href*="jamielab.org"])::after {
+  content: "\2197";
+  display: inline-block;
+  margin-left: 0.15em;
+  font-size: 0.8em;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal-body :is(p, li, td, th, dd, blockquote, figcaption) a:not([class]) {
+    transition: none;
+  }
+}
+
 code, pre {
   font-family: inherit;
   font-size: 0.88rem;

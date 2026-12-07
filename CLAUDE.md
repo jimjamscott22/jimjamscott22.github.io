@@ -23,7 +23,7 @@ CI runs link checking via `.github/workflows/link-checker.yml` on every push to 
 
 ## Architecture
 
-This is a Jekyll static site deployed to GitHub Pages at `jamielab.me`. It uses the `github-pages` gem (not a custom Jekyll version), so only GitHub Pages-supported plugins are available.
+This is a Jekyll static site deployed to GitHub Pages at `jamielab.org`. It uses the `github-pages` gem (not a custom Jekyll version), so only GitHub Pages-supported plugins are available.
 
 ### Collections
 
