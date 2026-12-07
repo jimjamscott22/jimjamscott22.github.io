@@ -42,3 +42,4 @@ graphify-out/
 /.cursor/agents/impeccable-*.md
 /.github/agents/impeccable-*.agent.md
 /.github/hooks/impeccable.json
+.grok/*
