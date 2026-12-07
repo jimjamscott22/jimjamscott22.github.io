@@ -37,7 +37,7 @@ jobs:
       - name: Commit and push
         run: |
           git config user.name "Project Admin Bot"
-          git config user.email "admin@jamielab.me"
+          git config user.email "admin@jamielab.org"
           git add "_projects/${{ github.event.client_payload.slug }}.md"
           git commit -m "Add new project: ${{ github.event.client_payload.slug }}"
           git push

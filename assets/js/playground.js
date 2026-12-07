@@ -96,7 +96,7 @@ fetchData().then(data => {
     'Object Destructuring': `// Modern JavaScript destructuring
 const user = {
   name: "Jamie",
-  email: "jamie@jamielab.me",
+  email: "jamie@jamielab.org",
   skills: ["Python", "JavaScript", "Linux"],
   homelab: {
     servers: 3,
