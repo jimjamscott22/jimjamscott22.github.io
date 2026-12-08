@@ -675,7 +675,7 @@ function shareCode() {
   const lang = state.currentLanguage;
 
   const encoded = btoa(unescape(encodeURIComponent(code)));
-  const url = `${window.location.origin}${window.location.pathname}?lang=${lang}&code=${encoded}`;
+  const url = `${window.location.origin}${window.location.pathname}?lang=${lang}&code=${encodeURIComponent(encoded)}`;
 
   navigator.clipboard.writeText(url).then(() => {
     const btn = elements.shareBtn;
@@ -706,7 +706,9 @@ function loadFromURL() {
 
   if (code) {
     try {
-      loaded.code = decodeURIComponent(escape(atob(code)));
+      // Links made before the share URL was percent-encoded carry raw base64,
+      // whose '+' URLSearchParams turns into a space; put them back.
+      loaded.code = decodeURIComponent(escape(atob(code.replace(/ /g, '+'))));
     } catch (e) {
       // Invalid base64, ignore
     }

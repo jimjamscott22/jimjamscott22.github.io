@@ -33,4 +33,8 @@ Four working utilities, no server round-trip for any of them — confirmed by gr
 
 Labeled the MD5 implementation as non-cryptographic in the code and left it in anyway — MD5 is still useful for checksums and demonstrating how a hash function is built, which is a legitimate reason to keep it, as long as nothing implies it's safe for passwords or signatures.
 
-<!-- TODO: add a "## Lessons" section here: what you'd do differently -->
+## Lessons
+
+The password generator maps each random value onto the charset with `array[i] % chars.length`. With 32-bit random values and a charset under 100 characters the resulting modulo bias is on the order of one in tens of millions, so it doesn't matter in practice, but rejection sampling (throw away values above the largest multiple of the charset size) is the textbook-correct version and costs a couple of lines. I'd write it that way from the start so the code doesn't need a footnote.
+
+The "nothing leaves your browser" claim is checked by grepping `tools.js` for network calls, which proves it for today's code only. A page-level Content Security Policy with a locked-down `connect-src` would make the browser enforce it, so a future edit couldn't quietly break the promise.

@@ -37,4 +37,8 @@ Empty-front-matter `.json` files for the search/site-data indexes instead of a J
 
 No `_includes/` directory — `post.html` and `project.html` each declare `layout: default` and repeat a little chrome-scaffolding rather than factoring shared bits into includes. For a two-layout site this trades a small amount of duplication for every layout being readable top-to-bottom in one file, which mattered more while the layouts were still changing shape often.
 
-<!-- TODO: add a "## Lessons" section here: what you'd do differently -->
+## Lessons
+
+Hand-written descriptions of the code drift. The repo's own contributor docs still said the site had five themes well after it had eight, and nothing failed when that happened. Where a fact can be derived (theme lists, collection counts), I'd generate it from the source of truth, the way the search index is generated, instead of restating it in prose.
+
+HTMLProofer catching broken links before merge has been the most valuable piece of CI for the least effort. The gap is everything it can't see: JavaScript behavior. Several of the bugs written up on other project pages (the terminal XSS, the playground share links) were JS bugs that a green link check sailed past, so a small browser smoke test would be the next CI step.

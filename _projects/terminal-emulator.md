@@ -62,4 +62,8 @@ Escape-then-allowlist instead of a blocklist (stripping `<script>`, `onerror=`, 
 
 Fixed the render boundary instead of the ~20 command handlers — the handlers keep authoring `<span class="term-*">`-formatted strings exactly as before (no call-site changes, no risk of missing one), and the security property lives in one function instead of being an invariant every future command has to remember to uphold.
 
-<!-- TODO: add a "## Lessons" section here: what you'd do differently -->
+## Lessons
+
+The sanitizer fixes the bug, but the root cause was the output format: commands return HTML strings, so every command is one careless interpolation away from markup. If I were starting over, commands would return structured segments (text plus an optional `term-*` class) and the renderer would build nodes with `textContent`, which makes injection impossible by construction rather than by filtering.
+
+I'd also keep the payloads that broke it (`cowsay <img src=x onerror=alert(1)>` and friends) as a small regression check. The site has no JS test suite, so right now the only thing stopping the bug from coming back is remembering it.
