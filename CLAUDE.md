@@ -53,7 +53,7 @@ Two layouts in `_layouts/`, no `_includes/` directory — layouts are self-conta
 
 ### Theme System
 
-Five CSS themes in `assets/css/`: `cyber-lab`, `enhanced-matrix`, `light-terminal`, `neon-terminal`, `soft-matrix`. Switching is handled by `assets/js/theme-switcher.js` with `localStorage` persistence. The active theme stylesheet is loaded dynamically.
+Eight CSS themes in `assets/css/`: `amber-phosphor`, `cyber-lab`, `enhanced-matrix`, `light-terminal`, `neon-terminal`, `oceanic-console`, `soft-matrix`, `solarized-lab`. Switching is handled by `assets/js/theme-switcher.js` with `localStorage` persistence. The active theme stylesheet is loaded dynamically.
 
 ### JavaScript
 

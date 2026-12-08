@@ -22,6 +22,7 @@ exclude:
   - CLAUDE.md
   - AGENTS.md
   - THEMES.md
+  - PRODUCT.md
   - README.md
   - Gemfile
   - Gemfile.lock
