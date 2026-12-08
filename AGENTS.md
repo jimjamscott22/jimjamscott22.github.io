@@ -9,7 +9,7 @@
 
 ## Learned Workspace Facts
 
-- Jekyll site hosted on GitHub Pages at jimjamscott22.github.io; uses kramdown as the Markdown processor.
+- Jekyll site hosted on GitHub Pages at jamielab.org (repo: jimjamscott22/jimjamscott22.github.io); uses kramdown as the Markdown processor.
 - CSS architecture: `base.css` owns structure, layout, and typography; `theme-*.css` files own colour variables; `custom.css` holds the default (cyber-lab) theme overrides. Keep this split clean when editing styles.
 - Default theme is `theme-cyber-lab.css` (green-on-black CRT aesthetic). Other themes: `theme-enhanced-matrix.css`, `theme-soft-matrix.css`, `theme-neon-terminal.css`, `theme-light-terminal.css`. Theme is swapped at runtime via `assets/js/theme-switcher.js`.
 - Content collections: `_posts/`, `_notes/`, `_projects/`, `_info/`. Layout template is `_layouts/default.html`; post layout is `_layouts/post.html`.
