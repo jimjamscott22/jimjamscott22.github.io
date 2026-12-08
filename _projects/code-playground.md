@@ -36,4 +36,8 @@ Pyodide loaded from a CDN on first use rather than bundled — it's tens of mega
 
 URL-encoded snippets instead of a share backend — the entire site is static GitHub Pages with nothing to write to, so persistence had to be either "no sharing" or "put the state in the URL." The latter also means shared links never expire or 404.
 
-<!-- TODO: add a "## Lessons" section here: what you'd do differently -->
+## Lessons
+
+"The link is the storage" shipped with a bug: the base64 snippet went into the query string without percent-encoding, and `URLSearchParams` decodes a literal `+` as a space, so any snippet whose base64 happened to contain `+` produced a share link that silently loaded nothing (the decode error was caught and ignored). The fix is one `encodeURIComponent()` on the way out, plus turning spaces back into `+` on the way in so old links still work. Two things I'd do differently: use URL-safe base64 from the start, and never swallow a decode failure without telling the visitor.
+
+URL-encoded state also grows with the snippet. Compressing before encoding (the browser's built-in `CompressionStream`) would keep longer programs shareable without hitting URL length limits in chat apps and link shorteners.
