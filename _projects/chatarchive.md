@@ -9,8 +9,10 @@ milestone_text: "Started ChatArchive conversation management app"
 weight: 1
 featured: false
 description: "A FastAPI and React app that imports conversations from four AI services into PostgreSQL so they can be searched, tagged, and organized in one place."
-image: /img/chatarchive_screenshot.png
+image: /img/chatarchive_screenshot.webp
 image_alt: "ChatArchive application screenshot showing chat interface"
+image_width: 1424
+image_height: 1183
 repo: https://github.com/jimjamscott22/ChatArchive
 ---
 

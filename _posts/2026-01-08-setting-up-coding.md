@@ -2,7 +2,7 @@
 title: "Setting up a new dev device"
 date: 2026-01-10 09:00:00 -0500
 tags: [linux, dev, workflow]
-description: "A practical checklist for getting a new machine ready for coding."
+description: "My repeatable checklist for a new Ubuntu dev machine: core packages, Git and SSH keys, an editor, Python and Node, Docker, dotfiles, and a quick security pass."  # DRAFT by Claude: Jamie to review
 ---
 
 New machine day. This is the short, repeatable setup I use to get a device ready for development. The examples assume Ubuntu/Debian; adjust for your distro.

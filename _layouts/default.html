@@ -39,11 +39,15 @@
   <meta property="og:locale" content="en_US">
   {% if page.image %}
   <meta property="og:image" content="{{ page.image | absolute_url }}">
+  {% if page.image_width and page.image_height %}
+  <meta property="og:image:width" content="{{ page.image_width }}">
+  <meta property="og:image:height" content="{{ page.image_height }}">
+  {% endif %}
   {% else %}
   <meta property="og:image" content="{{ "/img/og-card.png" | absolute_url }}">
-  {% endif %}
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  {% endif %}
 
   <!-- Twitter Card meta tags -->
   <meta name="twitter:card" content="summary_large_image">

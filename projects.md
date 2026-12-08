@@ -42,7 +42,7 @@ A rolling set of builds, tools, and lab experiments. Click a card to see how I b
     {% if project.featured %}
       <article class="card post-item" data-tags="{% for tech in project.tech_stack %}{{ tech | slugify }}{% unless forloop.last %},{% endunless %}{% endfor %}">
         {% if project.image %}
-          <img src="{{ project.image | relative_url }}" alt="{{ project.image_alt | default: project.title }}" loading="lazy" decoding="async" />
+          <img src="{{ project.image | relative_url }}" alt="{{ project.image_alt | default: project.title }}"{% if project.image_width %} width="{{ project.image_width }}" height="{{ project.image_height }}"{% endif %} loading="lazy" decoding="async" />
         {% endif %}
         <header class="card-header">
           <h3><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
@@ -71,7 +71,7 @@ A rolling set of builds, tools, and lab experiments. Click a card to see how I b
     {% unless project.featured %}
       <article class="card post-item" data-tags="{% for tech in project.tech_stack %}{{ tech | slugify }}{% unless forloop.last %},{% endunless %}{% endfor %}">
         {% if project.image %}
-          <img src="{{ project.image | relative_url }}" alt="{{ project.image_alt | default: project.title }}" loading="lazy" decoding="async" />
+          <img src="{{ project.image | relative_url }}" alt="{{ project.image_alt | default: project.title }}"{% if project.image_width %} width="{{ project.image_width }}" height="{{ project.image_height }}"{% endif %} loading="lazy" decoding="async" />
         {% endif %}
         <header class="card-header">
           <h3><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>

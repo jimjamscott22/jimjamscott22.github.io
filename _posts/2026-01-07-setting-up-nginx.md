@@ -2,7 +2,7 @@
 title: "Setting up Nginx on a Linux Server"
 date: 2026-01-07 01:45:00 -0500
 tags: [homelab, security, linux]
-description: "A quick guide on setting up a reverse proxy 'Nginx' up and running securely."
+description: "Set up Nginx as a reverse proxy on Ubuntu: install it, forward traffic to a local app like FastAPI, test the config, and add free HTTPS with Let's Encrypt."  # DRAFT by Claude: Jamie to review
 ---
 
 When getting a new Linux server or VM ready for remote access, setting up Nginx (reverse proxy) is one of the first tasks. Here’s a quick guide to get you started securely.

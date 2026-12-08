@@ -51,7 +51,7 @@ tinkering at last became a dream!"
 ## Monitoring and services
 <div class="card-grid">
   <article class="card">
-   <img src="{{ "/img/monitoring.JPG" | relative_url }}" alt="Monitoring Diagram" loading="lazy" decoding="async">
+   <img src="{{ "/img/monitoring.webp" | relative_url }}" alt="Neon-lit desk with six monitors showing code, graphs and a security dashboard under a glowing SECURITY sign" width="838" height="1248" loading="lazy" decoding="async">
     <header class="card-header">
       <h3>Observability stack</h3>
       <span class="badge status status-building">building</span>
@@ -66,7 +66,7 @@ tinkering at last became a dream!"
   </article>
 
   <article class="card">
-    <img src="{{ "/img/fortinet.jpeg" | relative_url }}" alt="Fortinet diagram" loading="lazy" decoding="async">
+    <img src="{{ "/img/fortinet.webp" | relative_url }}" alt="Illustration of red attack arrows hitting a Fortinet firewall appliance that guards a rack of servers and an admin console" width="1024" height="768" loading="lazy" decoding="async">
     <header class="card-header">
       <h3>VaultWarden-Services VM</h3>
       <span class="badge status status-building">building</span>

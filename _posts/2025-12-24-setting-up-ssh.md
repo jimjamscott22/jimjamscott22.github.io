@@ -2,7 +2,7 @@
 title: "Setting up SSH on a Linux Server"
 date: 2025-12-24 01:45:00 -0500
 tags: [homelab, security, linux]
-description: "A quick guide on getting SSH up and running securely."
+description: "Set up SSH on a Debian or Ubuntu server the safe way: install OpenSSH, change the port, disable root login, limit users, and lock it down with UFW rules."  # DRAFT by Claude: Jamie to review
 ---
 
 When getting a new Linux server or VM ready for remote access, setting up SSH (Secure Shell) is one of the first tasks. Here’s a quick guide to get you started securely.
@@ -60,11 +60,11 @@ Quick, easy, and essential for a secure lab environment.
 
 <div class="image-gallery">
   <figure>
-    <img src="{{ "/img/sshdiagram.png" | relative_url }}" alt="SSH diagram" loading="lazy" decoding="async" />
+    <img src="{{ "/img/sshdiagram.webp" | relative_url }}" alt="Diagram of an SSH brute-force attack: an attacker's login attempts compromise a target network, which then pulls malware from a remote host" width="1425" height="935" loading="lazy" decoding="async" />
     <figcaption>SSH overview</figcaption>
   </figure>
   <figure>
-    <img src="{{ "/img/Find-Failed-SSH-Logins.png" | relative_url }}" alt="Failed SSH logins" loading="lazy" decoding="async" />
+    <img src="{{ "/img/Find-Failed-SSH-Logins.webp" | relative_url }}" alt="Terminal output of grep on /var/log/auth.log showing repeated failed SSH passwords for root and admin from two LAN addresses" width="800" height="415" loading="lazy" decoding="async" />
     <figcaption>Finding failed logins</figcaption>
   </figure>
 </div>

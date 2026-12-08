@@ -9,8 +9,10 @@ milestone_date: 2025-06-15
 milestone_text: "Released PyTyping typing trainer application"
 weight: 4
 description: "Lightweight local typing trainer built in Python/PyQt with real-time accuracy + speed feedback and session tracking."
-image: /img/pytyping_screenshot.png
+image: /img/pytyping_screenshot.webp
 image_alt: "PyTyping application screenshot showing typing speed trainer interface"
+image_width: 1102
+image_height: 882
 ---
 
 ## Overview
@@ -20,7 +22,7 @@ PyTyping is a lightweight typing trainer focused on quick sessions, clear feedba
 ## Screenshot
 
 <figure class="content-image">
-  <img src="{{ "/img/pytyping_screenshot.png" | relative_url }}" alt="PyTyping app screenshot" loading="lazy" decoding="async">
+  <img src="{{ "/img/pytyping_screenshot.webp" | relative_url }}" alt="PyTyping lesson screen with target text, a typing box, WPM and accuracy counters, and a colour-coded on-screen keyboard showing which finger hits each key" width="1102" height="882" loading="lazy" decoding="async">
   <figcaption>PyTyping typing trainer interface</figcaption>
 </figure>
 

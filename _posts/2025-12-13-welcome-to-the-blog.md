@@ -2,7 +2,7 @@
 title: "Welcome to the blog"
 date: 2025-12-13 02:25:00 -0500
 tags: [blog, homelab, security]
-description: "Quick intro post and a template for future writeups."
+description: "What this blog covers: short homelab runbooks, Linux commands and security notes, starting with three everyday checks for updates, disk space and memory."  # DRAFT by Claude: Jamie to review
 ---
 
 I’m going to use this blog for short informational posts: quick runbooks, lab lessons learned, and small security notes I want to remember.

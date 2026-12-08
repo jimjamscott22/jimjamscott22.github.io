@@ -2,7 +2,7 @@
 title: "Setting up basic UFW rules"
 date: 2025-12-24 01:30:00 -0500
 tags: [homelab, security, linux]
-description: "A quick guide on hardening a new Linux VM with UFW."
+description: "Harden a new Linux VM with UFW: default-deny incoming, allow SSH before enabling, rate-limit logins, allow single IPs, and avoid the usual lockout mistakes."  # DRAFT by Claude: Jamie to review
 ---
 
 When spinning up a new VM in the lab, one of the first things I do is set up a basic firewall. `ufw` (Uncomplicated Firewall) is perfect for this.
@@ -71,7 +71,7 @@ Quick, easy, and essential for a secure lab environment.
     <figcaption>UFW overview</figcaption>
   </figure>
   <figure>
-    <img src="{{ "/img/tunneledHTTPSZoom.svg" | relative_url }}" alt="HTTPS tunnel diagram" loading="lazy" decoding="async" />
+    <img src="{{ "/img/tunneledHTTPSZoom.svg" | relative_url }}" alt="Diagram of SSH tunneled over HTTPS on port 443 alongside HTTP on port 80, with nginx, Caddy or Apache on the server handing the SSH stream to SSHD" width="2052" height="551" loading="lazy" decoding="async" />
     <figcaption>Hardening your Services</figcaption>
   </figure>
 </div>

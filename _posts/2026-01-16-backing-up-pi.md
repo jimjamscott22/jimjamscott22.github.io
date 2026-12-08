@@ -1,5 +1,7 @@
 ---
 title: "Backing Up a Raspberry Pi Home Directory (Without Hoarding 15 GB Forever)"
+seo_title: "Back Up a Raspberry Pi Home Directory with tar · Jamie Lab"  # DRAFT by Claude: Jamie to review
+description: "How I swapped a sloppy 15 GB copy of my Raspberry Pi home directory for a 4.6 GB timestamped tar.gz on an external drive, skipping caches and the trash."  # DRAFT by Claude: Jamie to review
 date: 2026-01-17
 categories: [linux, raspberry-pi, backups, homelab]
 tags: [raspberry-pi, linux, tar, backups, homelab]
@@ -32,3 +34,4 @@ tar --exclude=/home/jimjamscozz22/.cache \
     --exclude=/home/jimjamscozz22/.local/share/Trash \
     -czvf /media/jimjamscozz22/Pi_Backup/pi_backups/home-2026-01-16.tar.gz \
     /home/jimjamscozz22
+```

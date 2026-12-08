@@ -56,7 +56,7 @@ I recently graduated with my BA in Information Science at University at SUNY Osw
   <div class="about-visual">
     <img src="{{ "/img/hackerdog.webp" | relative_url }}" alt="Dog in a hooded shirt and pixel sunglasses lounging on a couch with a mechanical keyboard and laptops showing green code" width="1195" height="1600" loading="lazy" decoding="async" />
     <p class="about-caption">The site owner's Hacker dog Dozer</p> 
-	<img src="{{ "/img/cyberme.JPG" | relative_url }}" alt="Stylized illustration of a hooded hacker with a glowing green circuit-pattern face working at a code-filled monitor" loading="lazy" decoding="async" />
+	<img src="{{ "/img/cyberme.webp" | relative_url }}" alt="Stylized illustration of a hooded hacker with a glowing green circuit-pattern face working at a code-filled monitor" width="944" height="1248" loading="lazy" decoding="async" />
     <p class="about-caption">The site owner</p>
   </div>
 </div>
