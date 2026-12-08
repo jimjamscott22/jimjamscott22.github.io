@@ -1,5 +1,7 @@
 # Unused image cleanup
 
+**Implementation date** December 8, 2026
+
 Removed 10 unreferenced images from `img/`, reducing the site’s static assets by 3,409,414 bytes (about 3.25 MiB).
 
 The source audit and production Jekyll build found no uses for these files in published pages, stylesheets, scripts, or social preview metadata.
