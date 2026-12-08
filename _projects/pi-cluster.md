@@ -6,7 +6,7 @@ status: planned
 last_updated: 2025-11-15
 tech_stack: [k3s, arm, prometheus, raspberry-pi]
 weight: 6
-description: "Small ARM cluster for k3s experiments, lightweight services, and observability demos."
+description: "A planned Raspberry Pi cluster running k3s on ARM, for testing lightweight self-hosted services and Prometheus observability demos in the homelab."  # DRAFT by Claude: Jamie to review
 ---
 
 ## Overview

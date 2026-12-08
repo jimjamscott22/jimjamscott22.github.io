@@ -10,6 +10,8 @@ milestone_text: "Shipped EventLens v1: plain-English reports from Windows event 
 weight: 7
 description: "A read-only command-line tool that turns Windows event logs into a ranked, plain-English report of crashes, failing hardware, and broken services, with a next step for each."
 image: /img/eventlens_report.webp
+image_width: 1556
+image_height: 1606
 image_alt: "The top of an EventLens report: a verdict, then a blue screen crash finding with what it means and what to do"
 repo: https://github.com/jimjamscott22/EventLens
 ---

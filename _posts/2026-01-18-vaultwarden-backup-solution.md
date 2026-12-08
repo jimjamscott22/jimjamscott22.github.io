@@ -1,5 +1,6 @@
 ---
 title: "Self-Hosting Vaultwarden on a Raspberry Pi (With a Disaster-Recovery Fallback)"
+seo_title: "Self-Hosting Vaultwarden on a Raspberry Pi · Jamie Lab"  # DRAFT by Claude: Jamie to review
 date: 2026-01-18 09:00:00 -0500
 tags: [homelab, security, self-hosting]
 description: "Self-hosting a Bitwarden-compatible password manager on a Raspberry Pi 5, with a warm-standby second Pi as a disaster-recovery fallback."
@@ -207,11 +208,11 @@ Recovery time is measured in minutes.
 
 <div class="image-gallery">
   <figure>
-    <img src="{{ "/img/nas_part2.png" | relative_url }}" alt="NAS backup diagram" loading="lazy" decoding="async" />
+    <img src="{{ "/img/nas_part2.webp" | relative_url }}" alt="Diagram of a Raspberry Pi running Nextcloud, an NFS server and an rsync cron job that copies the data disk to a separate backup disk" width="632" height="311" loading="lazy" decoding="async" />
     <figcaption>Backup architecture overview</figcaption>
   </figure>
   <figure>
-    <img src="{{ "/img/Find-Failed-SSH-Logins.png" | relative_url }}" alt="Failed SSH logins monitoring" loading="lazy" decoding="async" />
+    <img src="{{ "/img/Find-Failed-SSH-Logins.webp" | relative_url }}" alt="Terminal output of grep on /var/log/auth.log showing repeated failed SSH passwords for root and admin from two LAN addresses" width="800" height="415" loading="lazy" decoding="async" />
     <figcaption>Finding failed logins</figcaption>
   </figure>
 </div>

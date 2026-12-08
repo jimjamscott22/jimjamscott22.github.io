@@ -78,8 +78,9 @@ description: "Jamie Lab - Experiments, networks, homelab, and code. A personal c
 <div class="profile-card">
   <img
     class="profile-photo"
-    src="{{ "img/pro-hacker-jamie-2.jpg" | relative_url }}?v={{ cache_bust }}"
-    alt="Portrait of Jamie"
+    src="{{ "img/pro-hacker-jamie-2.webp" | relative_url }}?v={{ cache_bust }}"
+    alt="Jamie typing at a backlit keyboard in front of monitors showing code and network graphs"
+    width="1024" height="1024"
     loading="lazy"
     decoding="async">
   <div class="profile-details">

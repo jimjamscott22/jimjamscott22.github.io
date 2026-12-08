@@ -11,6 +11,8 @@ weight: 2
 featured: false
 description: "Self-hosted password manager with Docker, Unbound DNS, and automated backups—bringing your own password management home."
 image: /img/byopm_schematic.webp
+image_width: 440
+image_height: 390
 image_alt: "VaultWarden password manager schematic"
 ---
 
@@ -19,7 +21,7 @@ image_alt: "VaultWarden password manager schematic"
 Self-hosted password manager built on VaultWarden (Bitwarden-compatible server), running in Docker with Unbound DNS for secure recursive lookups and automated backup systems. Moving password management in-house to maintain full control over credentials while keeping the convenience of modern password management tools.
 
 <figure class="content-image content-image--wide">
-  <img src="{{ "/img/byopm_schematic.webp" | relative_url }}" alt="VaultWarden BYOPM architecture schematic" loading="lazy" decoding="async" />
+  <img src="{{ "/img/byopm_schematic.webp" | relative_url }}" alt="VaultWarden BYOPM architecture schematic" width="440" height="390" loading="lazy" decoding="async" />
   <figcaption>System architecture diagram</figcaption>
 </figure>
 

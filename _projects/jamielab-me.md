@@ -9,8 +9,10 @@ weight: 11
 description: "This whole site: a Jekyll build constrained to only what GitHub Pages will run, with client-side search, 8 swappable themes, and CI that checks every link before it ships."
 demo: https://jamielab.org/
 repo: https://github.com/jimjamscott22/jimjamscott22.github.io
-image: /img/jamielab_prototype.png
+image: /img/jamielab_prototype.webp
 image_alt: "Early prototype of the jamielab.org interface"
+image_width: 1280
+image_height: 1440
 ---
 
 ## Overview
