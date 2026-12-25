@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Design Token Contract (SPEC §5.2)
+   Interim values mapped from Cyber Lab (dark) and Light Terminal (light).
+   Final designer values arrive in Phases 3 and 6.
+   ========================================================================== */
+
+:root {
+  /* Fluid type scale */
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-heading: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
+
+  --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.875rem);
+  --step-0: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+  --step-1: clamp(1.15rem, 1.08rem + 0.35vw, 1.35rem);
+  --step-2: clamp(1.38rem, 1.26rem + 0.6vw, 1.7rem);
+  --step-3: clamp(1.66rem, 1.48rem + 0.9vw, 2.15rem);
+  --step-4: clamp(2rem, 1.72rem + 1.4vw, 2.75rem);
+
+  --leading-body: 1.65;
+  --leading-tight: 1.2;
+
+  /* Space scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Shape & elevation */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Motion & density */
+  --motion-fast: 120ms;
+  --motion-base: 220ms;
+  --easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --density: 1;
+
+  color-scheme: light dark;
+}
+
+/* Interim dark theme (Cyber Lab palette) */
+:root[data-theme="dark"] {
+  --color-bg: #050a0e;
+  --color-surface: #0a1218;
+  --color-surface-raised: #0f1b24;
+  --color-text: #c5f5ff;
+  --color-text-muted: #9de3f5;
+  --color-border: rgba(0, 229, 255, 0.4);
+  --color-border-strong: rgba(0, 229, 255, 0.7);
+  --color-accent: #00ff88;
+  --color-accent-contrast: #050a0e;
+  --color-link: #ffd84d;
+  --color-link-visited: #e5b832;
+  --color-focus: #00ff88;
+  --color-success: #00ff88;
+  --color-warning: #ffc53d;
+  --color-danger: #ff4d4f;
+  --color-code-bg: #071017;
+  --color-code-text: #c5f5ff;
+  --color-glow: rgba(0, 229, 255, 0.5);
+  --color-shadow: rgba(0, 229, 255, 0.3);
+
+  --shadow-1: 0 2px 10px rgba(0, 229, 255, 0.15);
+  --shadow-2: 0 8px 24px rgba(0, 229, 255, 0.25);
+
+  color-scheme: dark;
+}
+
+/* Interim light theme (Light Terminal palette) */
+:root[data-theme="light"] {
+  --color-bg: #f5f7f5;
+  --color-surface: #e8ede8;
+  --color-surface-raised: #ffffff;
+  --color-text: #2d3a2d;
+  --color-text-muted: #3d523d;
+  --color-border: rgba(45, 122, 45, 0.3);
+  --color-border-strong: rgba(45, 122, 45, 0.6);
+  --color-accent: #2d7a2d;
+  --color-accent-contrast: #ffffff;
+  --color-link: #0b5cad;
+  --color-link-visited: #5b3a99;
+  --color-focus: #2d7a2d;
+  --color-success: #2d7a2d;
+  --color-warning: #b26b00;
+  --color-danger: #c62828;
+  --color-code-bg: #e8ede8;
+  --color-code-text: #2d3a2d;
+  --color-glow: rgba(61, 138, 61, 0.25);
+  --color-shadow: rgba(45, 122, 45, 0.15);
+
+  --shadow-1: 0 2px 8px rgba(45, 122, 45, 0.12);
+  --shadow-2: 0 8px 20px rgba(45, 122, 45, 0.18);
+
+  color-scheme: light;
+}
+
+/* No-JS fallback: follow OS prefers-color-scheme when data-theme is absent */
+:root:not([data-theme]) {
+  --color-bg: #f5f7f5;
+  --color-surface: #e8ede8;
+  --color-surface-raised: #ffffff;
+  --color-text: #2d3a2d;
+  --color-text-muted: #3d523d;
+  --color-border: rgba(45, 122, 45, 0.3);
+  --color-border-strong: rgba(45, 122, 45, 0.6);
+  --color-accent: #2d7a2d;
+  --color-accent-contrast: #ffffff;
+  --color-link: #0b5cad;
+  --color-link-visited: #5b3a99;
+  --color-focus: #2d7a2d;
+  --color-success: #2d7a2d;
+  --color-warning: #b26b00;
+  --color-danger: #c62828;
+  --color-code-bg: #e8ede8;
+  --color-code-text: #2d3a2d;
+  --color-glow: rgba(61, 138, 61, 0.25);
+  --color-shadow: rgba(45, 122, 45, 0.15);
+  --shadow-1: 0 2px 8px rgba(45, 122, 45, 0.12);
+  --shadow-2: 0 8px 20px rgba(45, 122, 45, 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-bg: #050a0e;
+    --color-surface: #0a1218;
+    --color-surface-raised: #0f1b24;
+    --color-text: #c5f5ff;
+    --color-text-muted: #9de3f5;
+    --color-border: rgba(0, 229, 255, 0.4);
+    --color-border-strong: rgba(0, 229, 255, 0.7);
+    --color-accent: #00ff88;
+    --color-accent-contrast: #050a0e;
+    --color-link: #ffd84d;
+    --color-link-visited: #e5b832;
+    --color-focus: #00ff88;
+    --color-success: #00ff88;
+    --color-warning: #ffc53d;
+    --color-danger: #ff4d4f;
+    --color-code-bg: #071017;
+    --color-code-text: #c5f5ff;
+    --color-glow: rgba(0, 229, 255, 0.5);
+    --color-shadow: rgba(0, 229, 255, 0.3);
+    --shadow-1: 0 2px 10px rgba(0, 229, 255, 0.15);
+    --shadow-2: 0 8px 24px rgba(0, 229, 255, 0.25);
+  }
+}
