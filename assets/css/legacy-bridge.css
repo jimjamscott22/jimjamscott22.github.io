@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Legacy Bridge (Phase 2 -> Phase 6)
+   Maps legacy CSS variables used by base.css onto the new token contract
+   and preserves dark/light surface overrides while base.css is still active.
+   Deleted in Phase 6 once all pages are migrated to site.css.
+   ========================================================================== */
+
+:root {
+  --bg-primary: var(--color-bg);
+  --bg-secondary: var(--color-surface);
+  --text-primary: var(--color-text);
+  --text-secondary: var(--color-text-muted);
+  --text-muted: var(--color-text-muted);
+  --accent-bright: var(--color-accent);
+  --accent-glow: var(--color-accent);
+  --border-color: var(--color-border);
+  --border-bright: var(--color-border-strong);
+  --glow-color: var(--color-glow);
+  --shadow-color: var(--color-shadow);
+  --link-color: var(--color-link);
+}
+
+/* Dark theme background gradient (from theme-cyber-lab.css) */
+:root[data-theme="dark"] .crt-theme {
+  background:
+    radial-gradient(circle at top left, rgba(0, 229, 255, 0.05), transparent 60%),
+    radial-gradient(circle at bottom right, rgba(0, 229, 255, 0.08), var(--bg-primary) 70%);
+}
+
+/* Light theme surface & contrast overrides (from theme-light-terminal.css) */
+:root[data-theme="light"] .crt-theme {
+  background:
+    radial-gradient(circle at top left, rgba(45, 122, 45, 0.03), transparent 60%),
+    radial-gradient(circle at bottom right, rgba(61, 138, 61, 0.04), var(--bg-primary) 75%);
+}
+
+:root[data-theme="light"] body {
+  background-color: var(--bg-primary);
+}
+
+:root[data-theme="light"] body,
+:root[data-theme="light"] .terminal-frame,
+:root[data-theme="light"] .nav-panel,
+:root[data-theme="light"] .top-bar,
+:root[data-theme="light"] .status-bar {
+  text-shadow: none;
+}
+
+:root[data-theme="light"] .accent {
+  color: var(--accent-bright);
+  text-shadow: none;
+}
+
+:root[data-theme="light"] .noise-overlay {
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+}
+
+:root[data-theme="light"] .scanlines-overlay {
+  opacity: 0.05;
+}
+
+:root[data-theme="light"] {
+  scrollbar-color: var(--accent-bright) rgba(255, 255, 255, 0.8);
+}
+
+:root[data-theme="light"] .terminal-frame {
+  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.5), rgba(245, 247, 245, 0.95));
+  box-shadow:
+    0 0 20px rgba(45, 122, 45, 0.15),
+    inset 0 0 12px rgba(255, 255, 255, 0.3);
+}
+
+:root[data-theme="light"] .terminal-body {
+  color: var(--text-primary);
+}
+
+:root[data-theme="light"] .note-field input,
+:root[data-theme="light"] .note-field textarea,
+:root[data-theme="light"] .form-group input,
+:root[data-theme="light"] .form-group textarea,
+:root[data-theme="light"] .playground-editor-container .cm-content,
+:root[data-theme="light"] #cli-terminal-input {
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--text-primary);
+}
+
+:root[data-theme="light"] .search-input {
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--text-primary);
+}
+
+:root[data-theme="light"] .search-input::placeholder {
+  color: rgba(45, 122, 45, 0.5);
+}
+
+:root[data-theme="light"] pre {
+  background-color: rgba(232, 237, 232, 0.8);
+  border-color: var(--border-color);
+}
+
+:root[data-theme="light"] .card,
+:root[data-theme="light"] .note-card,
+:root[data-theme="light"] .profile-card,
+:root[data-theme="light"] .hero-shot,
+:root[data-theme="light"] .notes-panel,
+:root[data-theme="light"] .contact-form {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), var(--bg-secondary));
+}
+
+:root[data-theme="light"] .dot-red { background: #ff4d4f; }
+:root[data-theme="light"] .dot-amber { background: #ffc53d; }
+:root[data-theme="light"] .dot-green { background: #52c41a; }
+
+/* No-JS light mode fallback */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) body {
+    background-color: var(--bg-primary);
+  }
+  :root:not([data-theme]) .terminal-frame {
+    background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.5), rgba(245, 247, 245, 0.95));
+  }
+  :root:not([data-theme]) .card,
+  :root:not([data-theme]) .note-card,
+  :root:not([data-theme]) .profile-card,
+  :root:not([data-theme]) .hero-shot,
+  :root:not([data-theme]) .notes-panel,
+  :root:not([data-theme]) .contact-form {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), var(--bg-secondary));
+  }
+}
