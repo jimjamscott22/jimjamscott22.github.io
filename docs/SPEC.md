@@ -61,7 +61,7 @@ These classes and attributes are queried by JS. The new markup must keep them, o
 |---|---|
 | `tag-filter.js` | `.tag-filter-btn` (`data-tag`), `.post-item` (`data-tags`) |
 | `search.js` | `.post-item`, `.badge-post` |
-| `tools.js` / `security-tools.js` | `.tool-card`, `.tool-cat-btn`, `.tool-cost-btn`, `[data-category]`, `[data-type]` |
+| `tools.js` / `security-tools.js` | `.tool-card`, `.tool-cat-btn`, `.tool-cost-btn`, `.copy-btn`, `[data-category]`, `[data-type]` |
 | `cve-tracker.js` | `.cve-card`, `.cve-sev-btn`, `.cve-status-btn` |
 | `info.js` | `.info-card`, `.info-filter-btn[data-category]` |
 | `wiki.js` | `.wiki-card`, `.wiki-filter-btn` |
@@ -69,11 +69,11 @@ These classes and attributes are queried by JS. The new markup must keep them, o
 | `archive.js` | `.archive-year`, `.archive-year-header` |
 | `notes.js` | `.note-submit` |
 | `terminal.js` | `.cli-terminal-close` |
-| `code-copy.js` | `.copy-btn` |
+| `code-copy.js` | `.code-copy-button` (created at runtime) |
 | `theme-switcher.js` | `#theme-select`, `[data-theme-select]`, `#mode-toggle`, `#mode-icon`, `#mode-text` (replaced in Phase 2) |
 | `matrix.js` | `#matrix-toggle-btn` |
 
-Phase 0 of the plan regenerates this table from the code (it also covers `getElementById`), so treat it as a starting list, not the final one.
+Some of these are created by JS at runtime and never appear in the built HTML (`.code-copy-button`, `.toc-link` in `toc.js`, `#theme-stylesheet-next` in `theme-switcher.js`); the Phase 0 check lists them separately. Phase 0 also regenerates this table from the code (including `getElementById`), so treat it as a starting list, not the final one.
 
 ## 5. Target architecture
 

@@ -52,7 +52,7 @@ Plus, from Phase 3 on: manual pass at 360 px and 1280 px, keyboard-only pass, re
 
 Tasks:
 1. Add `bin/url-parity` (bash or Ruby, no new gems): builds `_site`, lists every `*.html`, `*.xml`, `*.json` and `*.pdf` path, compares with `docs/redesign/baseline-urls.txt`, exits non-zero on any missing path (new paths are fine). Commit the baseline file generated from current `main`.
-2. Add `bin/selector-check`: greps `assets/js/*.js` (excluding `vendor/`, `*.bundle.js`, `project-admin.js`) for `querySelector*`, `getElementById`, `getElementsByClassName`, `closest`, `dataset.*`, writes `docs/redesign/selector-contract.txt`, then checks each class/id/attribute appears in at least one built page in `_site`. Commit the generated contract. Compare it with SPEC §4 and note differences in the PR.
+2. Add `bin/selector-check`: greps `assets/js/*.js` (excluding `vendor/`, `*.bundle.js`, `project-admin.js`) for `querySelector*`, `getElementById`, `getElementsByClassName`, `closest`, `dataset.*`, writes `docs/redesign/selector-contract.txt`, then checks each class/id/attribute appears in at least one built page in `_site`. Some selectors are created by JS at runtime and never appear in static output (for example `.code-copy-button` in `code-copy.js`, `.toc-link` in `toc.js`, `#theme-stylesheet-next` in `theme-switcher.js`). Detect these by also grepping for `className =`, `classList.add`, `.id =` and `setAttribute` in the same file, list them in a `runtime` section of the contract, and skip them in the `_site` check. Keep a short `docs/redesign/selector-exceptions.txt` for any the grep misses. Commit the generated contract. Compare it with SPEC §4 and note differences in the PR.
 3. Record a performance and accessibility baseline: Lighthouse mobile for `/`, one post (`/blog/2026/01/18/vaultwarden-backup-solution/`) and one case study (`/projects/waypoint/`). Save the scores in `docs/redesign/baseline-lighthouse.md`. If Lighthouse can't run in your environment, say so in the PR and leave the file with a TODO for Jamie.
 4. Take full-page screenshots of the five core pages at 360 px and 1280 px into `docs/redesign/baseline-screens/` (Playwright or headless Chrome, run locally, not committed as a dependency). Skip with a note if no browser is available.
 5. Add `redesign` to the `branches:` lists in `.github/workflows/link-checker.yml` for both `push` and `pull_request`, so the integration branch gets CI.
@@ -124,7 +124,7 @@ These come from Claude Design and Jamie's approval, not from Claude Code. If the
 Tasks:
 1. Write `assets/css/site.css` on tokens only: reset, layout grid, header/nav, footer, typography, links, buttons, cards, badges, tags, tables, callouts, code blocks (with `syntax.css` mapped to `--color-code-*`), forms, focus styles, utilities, reduced-motion rules. Move the print rules into `print.css`.
 2. Rewrite `default.html` and `site-header.html`/`site-footer.html` to the new layout. Remove the terminal frame, the `jamielab@console` top bar, the `online` timestamp, `user: jamie`/`access: granted` lines, and the noise/scanline overlays (D2).
-3. Add a front-matter switch `legacy_styles: true` that makes `default.html` also load `base.css`, `custom.css` and `legacy-bridge.css`. Set it in `_config.yml` defaults for every page and collection, then remove it only from pages you migrate. Nothing is migrated in this phase except the 404 page, which proves the new stylesheet works end to end.
+3. Add a front-matter switch `legacy_styles: true` that makes `default.html` also load `base.css`, `custom.css` and `legacy-bridge.css`. Set it in `_config.yml` defaults for every page and collection. To migrate a page, set `legacy_styles: false` in that page's own front matter (deleting the key is not enough, because Jekyll reapplies the `_config.yml` default). Once every page in a collection is migrated, change that collection's default to `false` instead. Nothing is migrated in this phase except the 404 page, which proves the new stylesheet works end to end.
 4. Update the theme tokens to the designer's values for the light and dark themes.
 5. Restyle `card-*`, `status-badge`, `tag-list` includes to the new component specs, keeping every class in the selector contract (add new classes alongside old ones where needed).
 
@@ -146,7 +146,7 @@ Split into two PRs if it grows past ~1,000 changed lines:
 1. Add `_data/learning_paths.yml` and `card-guide.html`.
 2. Propose a starter set: 2 or 3 learning paths built only from existing posts, notes and info pages, and which posts get `pinned: true`. Put the proposal at the top of the PR description for Jamie to edit (SPEC O8).
 3. Build `index.md` in the order from SPEC §5.4: intro, Learn (pinned guides + paths), Lab reference, Work (featured projects), About/résumé. All Liquid-driven. Remove `typewriter.js` from the home page.
-4. Remove `legacy_styles` from the home page.
+4. Set `legacy_styles: false` on the home page.
 
 **4b. Projects, case study, blog, post, about**
 1. `projects.md`: new layout, tag filter still driven by `tag-filter.js`.
@@ -154,7 +154,7 @@ Split into two PRs if it grows past ~1,000 changed lines:
 3. `blog.md`: new layout, search still driven by `search.js`.
 4. `_layouts/post.html`: reading time, tags, keep Giscus block (still disabled), keep BlogPosting JSON-LD.
 5. `about.md`: new layout; keep the Formspree form unless Jamie said otherwise (O3); apply any privacy changes (O4).
-6. Remove `legacy_styles` from these pages and the `projects` and `posts` collections.
+6. Set `legacy_styles: false` on these pages, and change the `projects` and `posts` collection defaults in `_config.yml` to `false`.
 
 Done when:
 - Standard checks pass.
@@ -173,7 +173,7 @@ Migrate one page per commit, in this order (simplest first): `lab.md`, `homelab.
 
 For each page:
 1. Rebuild the page markup on the new components, keeping every selector in the contract.
-2. Remove `legacy_styles` from it (and from its collection where relevant).
+2. Set `legacy_styles: false` on it (and change its collection's default to `false` where relevant).
 3. Exercise its JS by hand: filters, search, save, run/share, copy.
 
 Also:
