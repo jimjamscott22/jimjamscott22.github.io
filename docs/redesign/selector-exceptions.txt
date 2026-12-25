@@ -1,0 +1,5 @@
+# Selectors that are optional hooks or created dynamically in ways the static grep cannot infer.
+# Format: either a bare token (e.g. .some-class) or file.js:token.
+
+# Optional opt-out attribute checked by typewriter.js (no page currently sets it)
+typewriter.js:[data-typewriter-skip]

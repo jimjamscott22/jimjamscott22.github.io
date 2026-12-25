@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+BASELINE_FILE="$ROOT_DIR/docs/redesign/baseline-urls.txt"
+UPDATE=0
+BUILD=1
+
+for arg in "$@"; do
+  case "$arg" in
+    --update) UPDATE=1 ;;
+    --no-build) BUILD=0 ;;
+    *)
+      echo "Usage: $0 [--update] [--no-build]" >&2
+      exit 2
+      ;;
+  esac
+done
+
+cd "$ROOT_DIR"
+
+if [ "$BUILD" -eq 1 ]; then
+  export LANG="${LANG:-C.UTF-8}"
+  export LC_ALL="${LC_ALL:-C.UTF-8}"
+  JEKYLL_ENV=production bundle exec jekyll build >/dev/null
+fi
+
+if [ ! -d "_site" ]; then
+  echo "Error: _site directory not found. Run jekyll build first." >&2
+  exit 1
+fi
+
+TMP_CURRENT="$(mktemp)"
+trap 'rm -f "$TMP_CURRENT"' EXIT
+
+(
+  cd "_site"
+  find . -type f \( -name '*.html' -o -name '*.xml' -o -name '*.json' -o -name '*.pdf' \) \
+    | sed 's|^\./|/|' \
+    | LC_ALL=C sort
+) > "$TMP_CURRENT"
+
+if [ "$UPDATE" -eq 1 ]; then
+  mkdir -p "$(dirname "$BASELINE_FILE")"
+  cp "$TMP_CURRENT" "$BASELINE_FILE"
+  echo "Updated $BASELINE_FILE ($(wc -l < "$BASELINE_FILE" | tr -d ' ') URLs)."
+  exit 0
+fi
+
+if [ ! -f "$BASELINE_FILE" ]; then
+  echo "Error: baseline file not found at $BASELINE_FILE. Run '$0 --update' to generate it." >&2
+  exit 1
+fi
+
+MISSING="$(comm -23 <(LC_ALL=C sort "$BASELINE_FILE") "$TMP_CURRENT")"
+ADDED="$(comm -13 <(LC_ALL=C sort "$BASELINE_FILE") "$TMP_CURRENT")"
+
+BASELINE_COUNT="$(wc -l < "$BASELINE_FILE" | tr -d ' ')"
+CURRENT_COUNT="$(wc -l < "$TMP_CURRENT" | tr -d ' ')"
+
+if [ -n "$MISSING" ]; then
+  echo "URL parity FAILED: paths from $BASELINE_FILE are missing in _site:" >&2
+  echo "$MISSING" | sed 's/^/  - /' >&2
+  exit 1
+fi
+
+echo "URL parity OK: all $BASELINE_COUNT baseline paths present ($CURRENT_COUNT total in _site)."
+if [ -n "$ADDED" ]; then
+  ADDED_COUNT="$(printf '%s\n' "$ADDED" | wc -l | tr -d ' ')"
+  echo "New paths (+$ADDED_COUNT):"
+  echo "$ADDED" | sed 's/^/  + /'
+fi

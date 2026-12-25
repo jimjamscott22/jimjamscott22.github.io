@@ -1,0 +1,213 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "set"
+require "fileutils"
+
+ROOT = File.expand_path("..", __dir__)
+JS_DIR = File.join(ROOT, "assets", "js")
+SITE_DIR = File.join(ROOT, "_site")
+CONTRACT_FILE = File.join(ROOT, "docs", "redesign", "selector-contract.txt")
+EXCEPTIONS_FILE = File.join(ROOT, "docs", "redesign", "selector-exceptions.txt")
+
+EXCLUDED_JS = %w[project-admin.js].freeze
+
+def camel_to_kebab(str)
+  str.gsub(/([A-Z])/) { "-#{Regexp.last_match(1).downcase}" }
+end
+
+def load_exceptions
+  return Set.new unless File.exist?(EXCEPTIONS_FILE)
+
+  File.readlines(EXCEPTIONS_FILE, chomp: true).each_with_object(Set.new) do |line, set|
+    cleaned = line.sub(/#.*/, "").strip
+    set << cleaned unless cleaned.empty?
+  end
+end
+
+def extract_tokens_from_selector(selector)
+  tokens = []
+  # Strip pseudo-classes / pseudo-elements for token matching
+  # Extract #id, .class, and [attr] / [data-*]
+  selector.scan(/#([A-Za-z_][A-Za-z0-9_-]*)/) { |m| tokens << "##{m[0]}" }
+  selector.scan(/\.([A-Za-z_][A-Za-z0-9_-]*)/) { |m| tokens << ".#{m[0]}" }
+  selector.scan(/\[([A-Za-z_][A-Za-z0-9_-]*)(?:[~|^$*]?=[^\]]*)?\]/) do |m|
+    attr = m[0]
+    tokens << "[#{attr}]" if attr.start_with?("data-", "aria-") || attr == "role"
+  end
+  tokens
+end
+
+def detect_runtime_tokens(src)
+  runtime = Set.new
+
+  # className = 'foo bar' or className = `foo bar`
+  src.scan(/\.className\s*(?:\+?=)\s*['"`]([^'"`]+)['"`]/) do |m|
+    m[0].gsub(/\$\{[^}]*\}/, " ").split.each { |cls| runtime << ".#{cls}" if cls.match?(/\A[A-Za-z_][A-Za-z0-9_-]*\z/) }
+  end
+
+  # classList.add('foo', 'bar') or classList.toggle('foo')
+  src.scan(/\.classList\.(?:add|toggle)\(([^)]+)\)/) do |m|
+    m[0].scan(/['"]([A-Za-z_][A-Za-z0-9_-]*)['"]/) { |c| runtime << ".#{c[0]}" }
+  end
+
+  # .id = 'foo'
+  src.scan(/\.id\s*=\s*['"]([A-Za-z_][A-Za-z0-9_-]*)['"]/) { |m| runtime << "##{m[0]}" }
+
+  # setAttribute('id'|'class'|'data-*', 'val')
+  src.scan(/\.setAttribute\(\s*['"]([^'"]+)['"]\s*,\s*['"]([^'"]*)['"]\s*\)/) do |attr, val|
+    if attr == "id" && val.match?(/\A[A-Za-z_][A-Za-z0-9_-]*\z/)
+      runtime << "##{val}"
+    elsif attr == "class"
+      val.split.each { |cls| runtime << ".#{cls}" if cls.match?(/\A[A-Za-z_][A-Za-z0-9_-]*\z/) }
+    elsif attr.start_with?("data-", "aria-")
+      runtime << "[#{attr}]"
+    end
+  end
+
+  # innerHTML / template literals creating elements with id="..." or class="..."
+  src.scan(/(?:innerHTML|insertAdjacentHTML)[\s\S]{0,4000}?[`'"]/) do |chunk|
+    chunk.scan(/\bid=["']([A-Za-z_][A-Za-z0-9_-]*)["']/) { |m| runtime << "##{m[0]}" }
+    chunk.scan(/\bclass=["']([^"']+)["']/) do |m|
+      m[0].gsub(/\$\{[^}]*\}/, " ").split.each { |cls| runtime << ".#{cls}" if cls.match?(/\A[A-Za-z_][A-Za-z0-9_-]*\z/) }
+    end
+  end
+
+  # Also catch template literals assigned to innerHTML across multiple lines
+  src.scan(/\.innerHTML\s*(?:\+?=)\s*`([^`]*)`/) do |m|
+    html = m[0]
+    html.scan(/\bid=["']([A-Za-z_][A-Za-z0-9_-]*)["']/) { |id| runtime << "##{id[0]}" }
+    html.scan(/\bclass=["']([^"']+)["']/) do |cls_str|
+      cls_str[0].gsub(/\$\{[^}]*\}/, " ").split.each { |cls| runtime << ".#{cls}" if cls.match?(/\A[A-Za-z_][A-Za-z0-9_-]*\z/) }
+    end
+    html.scan(/\b(data-[A-Za-z0-9_-]+)=/) { |attr| runtime << "[#{attr[0]}]" }
+  end
+
+  runtime
+end
+
+def strip_comments(src)
+  # Remove /* ... */ and // ... comments (preserving URLs like https://)
+  src
+    .gsub(%r{/\*[\s\S]*?\*/}, "")
+    .gsub(%r{(?<!:)//[^\n]*}, "")
+end
+
+def scan_js_files
+  static_map = Hash.new { |h, k| h[k] = Set.new }
+  runtime_map = Hash.new { |h, k| h[k] = Set.new }
+  exceptions = load_exceptions
+
+  js_files = Dir.glob(File.join(JS_DIR, "*.js")).sort
+  js_files.each do |path|
+    base = File.basename(path)
+    next if EXCLUDED_JS.include?(base) || base.end_with?(".bundle.js")
+
+    raw = File.read(path)
+    src = strip_comments(raw)
+    file_runtime = detect_runtime_tokens(src)
+
+    queried = Set.new
+
+    # querySelector / querySelectorAll / closest
+    src.scan(/(?:querySelector(?:All)?|closest)\(\s*(['"`])([^'"`]+)\1\s*\)/) do |_, sel|
+      # Skip dynamic template expressions that break token parsing; strip ${...}
+      clean_sel = sel.gsub(/\$\{[^}]*\}/, "")
+      extract_tokens_from_selector(clean_sel).each { |t| queried << t }
+    end
+
+    # getElementById('foo')
+    src.scan(/getElementById\(\s*['"]([A-Za-z_][A-Za-z0-9_-]*)['"]\s*\)/) do |m|
+      queried << "##{m[0]}"
+    end
+
+    # getElementsByClassName('foo bar')
+    src.scan(/getElementsByClassName\(\s*['"]([^'"]+)['"]\s*\)/) do |m|
+      m[0].split.each { |cls| queried << ".#{cls}" }
+    end
+
+    # dataset.fooBar -> [data-foo-bar]
+    src.scan(/\.dataset\.([A-Za-z_][A-Za-z0-9_]*)/) do |m|
+      queried << "[data-#{camel_to_kebab(m[0])}]"
+    end
+
+    queried.each do |token|
+      if file_runtime.include?(token) || exceptions.include?(token) || exceptions.include?("#{base}:#{token}")
+        runtime_map[base] << token
+      else
+        static_map[base] << token
+      end
+    end
+  end
+
+  [static_map, runtime_map]
+end
+
+def write_contract(static_map, runtime_map)
+  FileUtils.mkdir_p(File.dirname(CONTRACT_FILE))
+  lines = []
+  lines << "# Selector contract generated by bin/selector-check"
+  lines << "# Do not edit by hand; update docs/redesign/selector-exceptions.txt for runtime-only selectors."
+  lines << ""
+  lines << "[static]"
+  static_map.keys.sort.each do |file|
+    static_map[file].to_a.sort.each do |tok|
+      lines << "#{file}: #{tok}"
+    end
+  end
+  lines << ""
+  lines << "[runtime]"
+  runtime_map.keys.sort.each do |file|
+    runtime_map[file].to_a.sort.each do |tok|
+      lines << "#{file}: #{tok}"
+    end
+  end
+  lines << ""
+  File.write(CONTRACT_FILE, lines.join("\n"))
+end
+
+def collect_site_tokens
+  unless Dir.exist?(SITE_DIR)
+    warn "Error: _site directory not found. Run 'JEKYLL_ENV=production bundle exec jekyll build' first."
+    exit 1
+  end
+
+  ids = Set.new
+  classes = Set.new
+  attrs = Set.new
+
+  Dir.glob(File.join(SITE_DIR, "**", "*.html")).each do |html_path|
+    html = File.read(html_path, encoding: "UTF-8")
+    html.scan(/\bid=["']([^"']+)["']/) { |m| ids << "##{m[0]}" }
+    html.scan(/\bclass=["']([^"']+)["']/) do |m|
+      m[0].split.each { |cls| classes << ".#{cls}" }
+    end
+    html.scan(/\b((?:data|aria)-[A-Za-z0-9_-]+|role)(?=[\s=\/>])/) { |m| attrs << "[#{m[0]}]" }
+  end
+
+  ids | classes | attrs
+end
+
+static_map, runtime_map = scan_js_files
+write_contract(static_map, runtime_map)
+
+site_tokens = collect_site_tokens
+missing = []
+
+static_map.keys.sort.each do |file|
+  static_map[file].to_a.sort.each do |tok|
+    missing << "#{file}: #{tok}" unless site_tokens.include?(tok)
+  end
+end
+
+static_count = static_map.values.sum(&:size)
+runtime_count = runtime_map.values.sum(&:size)
+
+if missing.empty?
+  puts "Selector check OK: all #{static_count} static selectors found in _site (#{runtime_count} runtime/excepted skipped)."
+  exit 0
+else
+  warn "Selector check FAILED: #{missing.size} static selector(s) not found in any built page in _site:"
+  missing.each { |m| warn "  - #{m}" }
+  exit 1
+end
