@@ -1,0 +1,40 @@
+<script>
+  (function () {
+    var THEME_COLORS = {
+      dark: "#050a0e",
+      light: "#f5f7f5"
+    };
+    var VALID = { system: true, light: true, dark: true };
+    var pref = "system";
+
+    try {
+      var stored = localStorage.getItem("jl-theme");
+      if (stored && VALID[stored]) {
+        pref = stored;
+      } else if (localStorage.getItem("theme") !== null || localStorage.getItem("lastDarkTheme") !== null) {
+        // One-time migration from legacy 8-theme keys (SPEC §5.3)
+        localStorage.removeItem("theme");
+        localStorage.removeItem("lastDarkTheme");
+        localStorage.setItem("jl-theme", "system");
+        pref = "system";
+      }
+    } catch (e) {
+      // Storage blocked; fall back to system preference
+    }
+
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var resolved = pref === "system" ? (prefersDark ? "dark" : "light") : pref;
+
+    document.documentElement.dataset.theme = resolved;
+
+    var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta && THEME_COLORS[resolved]) {
+      themeColorMeta.setAttribute("content", THEME_COLORS[resolved]);
+    }
+
+    var colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+    if (colorSchemeMeta) {
+      colorSchemeMeta.setAttribute("content", pref === "system" ? "light dark" : resolved);
+    }
+  })();
+</script>

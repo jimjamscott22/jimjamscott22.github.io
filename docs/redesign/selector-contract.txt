@@ -75,11 +75,7 @@ tag-filter.js: .tag-filter-btn
 tag-filter.js: [data-tag]
 tag-filter.js: [data-tags]
 terminal.js: #theme-select
-theme-switcher.js: #mode-icon
-theme-switcher.js: #mode-text
-theme-switcher.js: #mode-toggle
-theme-switcher.js: [data-theme-href]
-theme-switcher.js: [data-theme-select]
+theme-picker.js: [data-theme-picker]
 timeline.js: .badge-post
 timeline.js: .timeline-entries
 timeline.js: .timeline-entry
@@ -130,7 +126,6 @@ terminal.js: #cli-terminal-input
 terminal.js: #cli-terminal-modal
 terminal.js: #cli-terminal-output
 terminal.js: .cli-terminal-close
-theme-switcher.js: #theme-stylesheet
-theme-switcher.js: #theme-stylesheet-next
+theme-picker.js: [data-theme]
 toc.js: .toc-link
 typewriter.js: [data-typewriter-skip]

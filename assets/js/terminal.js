@@ -141,7 +141,7 @@
 <span class="term-header">Utilities</span>
   clear            Clear terminal output
   history          Show command history
-  theme <name>     Switch theme (cyber, matrix, neon)
+  theme <name>     Switch theme (system, light, dark)
   search <term>    Search posts
 
 <span class="term-header">Easter Eggs</span>
@@ -380,21 +380,21 @@ Building secure systems and breaking them (ethically).
       execute: (args) => {
         const themeName = args[0]?.toLowerCase();
         const themes = {
-          'cyber': 'cyber',
-          'matrix': 'matrix',
-          'neon': 'neon'
+          'system': 'system',
+          'light': 'light',
+          'dark': 'dark'
         };
 
         if (!themeName) {
-          const current = localStorage.getItem('selectedTheme') || 'cyber';
-          return `<span class="term-accent">Current theme:</span> ${current}\n<span class="term-dim">Available: cyber, matrix, neon</span>\n<span class="term-dim">Usage: theme <name></span>`;
+          const current = localStorage.getItem('jl-theme') || 'system';
+          return `<span class="term-accent">Current theme:</span> ${current}\n<span class="term-dim">Available: system, light, dark</span>\n<span class="term-dim">Usage: theme <name></span>`;
         }
 
         if (!themes[themeName]) {
-          return `<span class="term-error">Unknown theme: ${themeName}</span>\n<span class="term-dim">Available: cyber, matrix, neon</span>`;
+          return `<span class="term-error">Unknown theme: ${themeName}</span>\n<span class="term-dim">Available: system, light, dark</span>`;
         }
 
-        // Trigger theme change via the existing theme selector
+        // Trigger theme change via the theme picker
         const themeSelect = document.getElementById('theme-select');
         if (themeSelect) {
           themeSelect.value = themes[themeName];
@@ -402,7 +402,7 @@ Building secure systems and breaking them (ethically).
           return `<span class="term-success">Theme switched to ${themeName}</span>`;
         }
 
-        return '<span class="term-error">Theme switcher not found</span>';
+        return '<span class="term-error">Theme picker not found</span>';
       }
     },
 
