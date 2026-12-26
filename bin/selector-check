@@ -57,8 +57,8 @@ def detect_runtime_tokens(src)
   # .id = 'foo'
   src.scan(/\.id\s*=\s*['"]([A-Za-z_][A-Za-z0-9_-]*)['"]/) { |m| runtime << "##{m[0]}" }
 
-  # .dataset.fooBar = ...
-  src.scan(/\.dataset\.([A-Za-z_][A-Za-z0-9_]*)\s*=/) { |m| runtime << "[data-#{camel_to_kebab(m[0])}]" }
+  # .dataset.fooBar = ... (exclude == / === comparisons)
+  src.scan(/\.dataset\.([A-Za-z_][A-Za-z0-9_]*)\s*=(?!=)/) { |m| runtime << "[data-#{camel_to_kebab(m[0])}]" }
 
   # setAttribute('id'|'class'|'data-*', 'val')
   src.scan(/\.setAttribute\(\s*['"]([^'"]+)['"]\s*,\s*['"]([^'"]*)['"]\s*\)/) do |attr, val|

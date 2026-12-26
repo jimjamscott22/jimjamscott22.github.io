@@ -14,6 +14,8 @@ cve-tracker.js: .cve-sev-btn
 cve-tracker.js: .cve-status-btn
 cve-tracker.js: [data-affected]
 cve-tracker.js: [data-id]
+cve-tracker.js: [data-severity]
+cve-tracker.js: [data-status]
 cve-tracker.js: [data-tags]
 info.js: #info-count
 info.js: #info-grid
@@ -61,6 +63,8 @@ security-tools.js: #tool-search
 security-tools.js: .tool-card
 security-tools.js: .tool-cat-btn
 security-tools.js: .tool-cost-btn
+security-tools.js: [data-category]
+security-tools.js: [data-cost]
 security-tools.js: [data-name]
 security-tools.js: [data-tags]
 tag-filter.js: #filtered-post-list
@@ -118,10 +122,6 @@ wiki.js: [data-wiki-data-url]
 
 [runtime]
 code-copy.js: .code-copy-button
-cve-tracker.js: [data-severity]
-cve-tracker.js: [data-status]
-security-tools.js: [data-category]
-security-tools.js: [data-cost]
 terminal.js: #cli-terminal-input
 terminal.js: #cli-terminal-modal
 terminal.js: #cli-terminal-output
