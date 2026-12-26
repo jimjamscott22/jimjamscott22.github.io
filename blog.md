@@ -63,38 +63,7 @@ Short informational posts, lab notes, and writeups. For a chronological view of 
 
 <div class="post-list" id="filtered-post-list">
   {% for post in site.posts %}
-    {% assign __post_words = post.content | strip_html | strip_newlines | replace: "  ", " " | split: " " %}
-    {% assign __post_word_count = __post_words | size %}
-    {% assign __post_reading_mins = __post_word_count | plus: 199 | divided_by: 200 %}
-
-    <article class="card post-item" data-tags="{% if post.tags %}{{ post.tags | join: ',' | slugify: 'latin' }}{% endif %}">
-      <header class="card-header">
-        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-        <span class="badge tag">{{ post.date | date: "%Y-%m-%d" }}</span>
-      </header>
-
-      {% if __post_word_count and __post_word_count > 0 %}
-        <div class="post-meta">
-          <span class="badge tag">{{ __post_reading_mins }} min read</span>
-        </div>
-      {% endif %}
-
-      {% if post.description %}
-        <p class="post-excerpt">{{ post.description | strip_html | strip_newlines | truncate: 180 }}</p>
-      {% elsif post.excerpt %}
-        <p class="post-excerpt">{{ post.excerpt | strip_html | strip_newlines | truncate: 180 }}</p>
-      {% endif %}
-
-      {% if post.tags and post.tags.size > 0 %}
-        <div class="card-meta">
-          {% for tag in post.tags %}
-            <a class="badge tag" href="#tag-{{ tag | slugify }}">{{ tag }}</a>
-          {% endfor %}
-        </div>
-      {% endif %}
-
-      <a class="card-link" href="{{ post.url | relative_url }}">read →</a>
-    </article>
+    {% include card-post.html post=post heading_level="h3" truncate_length=180 link_label="read →" %}
   {% endfor %}
 </div>
 
@@ -107,30 +76,7 @@ Short informational posts, lab notes, and writeups. For a chronological view of 
   <h3 id="tag-{{ tag_name | slugify }}">tag: {{ tag_name }}</h3>
   <div class="post-list">
     {% for post in tag_posts %}
-      {% assign __post_words = post.content | strip_html | strip_newlines | replace: "  ", " " | split: " " %}
-      {% assign __post_word_count = __post_words | size %}
-      {% assign __post_reading_mins = __post_word_count | plus: 199 | divided_by: 200 %}
-
-      <article class="card post-item">
-        <header class="card-header">
-          <h4><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h4>
-          <span class="badge tag">{{ post.date | date: "%Y-%m-%d" }}</span>
-        </header>
-
-        {% if __post_word_count and __post_word_count > 0 %}
-          <div class="post-meta">
-            <span class="badge tag">{{ __post_reading_mins }} min read</span>
-          </div>
-        {% endif %}
-
-        {% if post.description %}
-          <p class="post-excerpt">{{ post.description | strip_html | strip_newlines | truncate: 140 }}</p>
-        {% elsif post.excerpt %}
-          <p class="post-excerpt">{{ post.excerpt | strip_html | strip_newlines | truncate: 140 }}</p>
-        {% endif %}
-
-        <a class="card-link" href="{{ post.url | relative_url }}">open →</a>
-      </article>
+      {% include card-post.html post=post heading_level="h4" include_data_tags=false show_tags=false truncate_length=140 link_label="open →" %}
     {% endfor %}
   </div>
 {% endfor %}

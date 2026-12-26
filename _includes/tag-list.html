@@ -1,0 +1,11 @@
+{% if include.tags and include.tags.size > 0 %}
+<div class="card-meta{% if include.class %} {{ include.class }}{% endif %}">
+  {% for tag in include.tags %}
+    {% if include.linked %}
+      <a class="badge tag" href="{{ include.link_prefix | default: '' }}#tag-{{ tag | slugify }}">{{ tag }}</a>
+    {% else %}
+      <span class="badge tag">{{ tag }}</span>
+    {% endif %}
+  {% endfor %}
+</div>
+{% endif %}

@@ -22,42 +22,11 @@ description: "Jamie Lab - Experiments, networks, homelab, and code. A personal c
 
 ## Featured work
 
+{% assign featured_projects = site.projects | where: "featured", true | sort: "weight" %}
 <div class="card-grid">
-  <article class="card">
-    <header class="card-header">
-      <h3><a href="{{ "/projects/codevault/" | relative_url }}">CodeVault</a></h3>
-      <span class="badge status status-building">building</span>
-    </header>
-    <p>Keeps reusable code, commands, and configs in a local desktop vault with a companion CLI.</p>
-    <div class="card-links">
-      <a class="card-link" href="{{ "/projects/codevault/" | relative_url }}">Case study →</a>
-      <a class="card-link" href="https://github.com/jimjamscott22/Code-Vault" target="_blank" rel="noopener noreferrer">Source →</a>
-    </div>
-  </article>
-
-  <article class="card">
-    <header class="card-header">
-      <h3><a href="{{ "/projects/waypoint/" | relative_url }}">Waypoint</a></h3>
-      <span class="badge status status-building">building</span>
-    </header>
-    <p>Tracks job applications, discovers new matches, and turns follow-ups into a private dashboard.</p>
-    <div class="card-links">
-      <a class="card-link" href="{{ "/projects/waypoint/" | relative_url }}">Case study →</a>
-      <a class="card-link" href="https://github.com/jimjamscott22/waypoint" target="_blank" rel="noopener noreferrer">Source →</a>
-    </div>
-  </article>
-
-  <article class="card">
-    <header class="card-header">
-      <h3><a href="{{ "/projects/villagesim/" | relative_url }}">VillageSim</a></h3>
-      <span class="badge status status-building">building</span>
-    </header>
-    <p>Simulates autonomous village life with a Rust simulation and a React + Canvas renderer.</p>
-    <div class="card-links">
-      <a class="card-link" href="{{ "/projects/villagesim/" | relative_url }}">Case study →</a>
-      <a class="card-link" href="https://github.com/jimjamscott22/Villiage-Sims" target="_blank" rel="noopener noreferrer">Source →</a>
-    </div>
-  </article>
+  {% for project in featured_projects %}
+    {% include card-project.html project=project size="compact" %}
+  {% endfor %}
 </div>
 
 ## Featured guide {#latest-write-up}
