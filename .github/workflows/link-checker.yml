@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - main
+      - redesign
   pull_request:
     branches:
       - main
+      - redesign
 
 jobs:
   check-links:
