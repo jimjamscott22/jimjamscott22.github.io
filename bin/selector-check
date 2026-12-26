@@ -20,7 +20,10 @@ def load_exceptions
   return Set.new unless File.exist?(EXCEPTIONS_FILE)
 
   File.readlines(EXCEPTIONS_FILE, chomp: true).each_with_object(Set.new) do |line, set|
-    cleaned = line.sub(/#.*/, "").strip
+    stripped = line.strip
+    next if stripped.empty? || stripped.match?(/\A#(?:\s|\z)/)
+
+    cleaned = stripped.sub(/\s+#.*\z/, "").strip
     set << cleaned unless cleaned.empty?
   end
 end
