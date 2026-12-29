@@ -14,8 +14,10 @@
 <!-- Theme picker JS (deferred to run after DOM is parsed) -->
 <script defer src="{{ '/assets/js/theme-picker.js' | relative_url }}?v={{ cache_bust }}"></script>
 
-<!-- Matrix rain toggle -->
+{% unless page.legacy_styles == false %}
+<!-- Matrix rain toggle (legacy pages until Phase 5 decision) -->
 <script defer src="{{ '/assets/js/matrix.js' | relative_url }}?v={{ cache_bust }}"></script>
+{% endunless %}
 
 <!-- Site data URLs -->
 <script>
@@ -27,7 +29,8 @@
 <!-- Interactive Terminal -->
 <script defer src="{{ '/assets/js/terminal.js' | relative_url }}?v={{ cache_bust }}"></script>
 
-<!-- Heading typewriter effect (runs once per page load) -->
+{% unless page.legacy_styles == false %}
+<!-- Heading typewriter effect (legacy pages only; removed per D2) -->
 <script defer src="{{ '/assets/js/typewriter.js' | relative_url }}?v={{ cache_bust }}"></script>
 <style>
   .terminal-body h1.typewriter-active::after {
@@ -43,6 +46,7 @@
     .terminal-body h1.typewriter-active::after { animation: none; }
   }
 </style>
+{% endunless %}
 
 {% if include.mermaid %}
 <!-- Mermaid.js for diagram rendering (token-aware, re-renders on themechange) -->
@@ -53,11 +57,11 @@
     const styles = getComputedStyle(document.documentElement);
     const tok = (name, fallback) => styles.getPropertyValue(name).trim() || fallback;
     const isLight = document.documentElement.dataset.theme === 'light';
-    const bg = tok('--color-bg', isLight ? '#f5f7f5' : '#050a0e');
-    const surface = tok('--color-surface', isLight ? '#e8ede8' : '#0a1218');
-    const raised = tok('--color-surface-raised', isLight ? '#ffffff' : '#0f1b24');
-    const text = tok('--color-text', isLight ? '#2d3a2d' : '#c5f5ff');
-    const accent = tok('--color-accent', isLight ? '#2d7a2d' : '#00ff88');
+    const bg = tok('--color-bg', isLight ? '#f7f8f7' : '#0b0f12');
+    const surface = tok('--color-surface', isLight ? '#ffffff' : '#12181d');
+    const raised = tok('--color-surface-raised', isLight ? '#eef2ef' : '#192229');
+    const text = tok('--color-text', isLight ? '#141c18' : '#e6edf3');
+    const accent = tok('--color-accent', isLight ? '#047857' : '#10b981');
     const border = tok('--color-border-strong', accent);
 
     return {

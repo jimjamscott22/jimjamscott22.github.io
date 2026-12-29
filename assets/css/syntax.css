@@ -1,30 +1,35 @@
-/* ========== ROUGE SYNTAX HIGHLIGHTING ========== */
-/* Token colours use the cyber palette. */
-/* .highlight is the wrapper div Rouge generates around every code block. */
+/* ==========================================================================
+   Rouge Syntax Highlighting (Token-driven — SPEC §5.2)
+   .highlight is the wrapper div Rouge generates around fenced code blocks.
+   ========================================================================== */
 
 .highlight {
-  background: rgba(0, 8, 3, 0.95);
-  border-radius: 3px;
+  position: relative;
+  background: var(--color-code-bg);
+  color: var(--color-code-text);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-md);
   overflow-x: auto;
-  margin: 1rem 0;
+  margin: var(--space-4) 0;
 }
 
 .highlight pre {
   margin: 0;
-  padding: 1rem 1.25rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Courier New", monospace;
-  font-size: 0.92rem;
+  padding: var(--space-4) var(--space-5);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
   line-height: 1.6;
   background: transparent;
-  border: none;
-  border-left: 3px solid var(--accent-bright);
-  border-radius: 0 3px 3px 0;
+  border: 0;
   overflow-x: auto;
+  color: var(--color-code-text);
 }
 
-/* Default token colour */
 .highlight .highlight {
-  color: #9de8b8;
+  color: var(--color-code-text);
+  border: 0;
+  margin: 0;
 }
 
 /* Comments — dimmed italic */
@@ -34,11 +39,11 @@
 .highlight .ch,
 .highlight .cs,
 .highlight .cp {
-  color: rgba(100, 200, 130, 0.45);
+  color: var(--color-code-comment);
   font-style: italic;
 }
 
-/* Keywords — cyan */
+/* Keywords — cyan / blue */
 .highlight .k,
 .highlight .kd,
 .highlight .kn,
@@ -46,7 +51,7 @@
 .highlight .kt,
 .highlight .kp,
 .highlight .kc {
-  color: #00e5ff;
+  color: var(--color-code-keyword);
   font-weight: 500;
 }
 
@@ -61,59 +66,54 @@
 .highlight .se,
 .highlight .sh,
 .highlight .sx {
-  color: #ff9966;
+  color: var(--color-code-string);
 }
 
-/* Numbers — soft purple */
+/* Numbers — purple */
 .highlight .m,
 .highlight .mi,
 .highlight .mf,
 .highlight .mh,
 .highlight .mo,
 .highlight .il {
-  color: #bd93f9;
+  color: var(--color-code-number);
 }
 
-/* Functions, method names, built-in names — bright green */
+/* Functions, commands, built-ins — green */
 .highlight .nf,
 .highlight .nc,
 .highlight .nb,
 .highlight .nd {
-  color: #4dff88;
+  color: var(--color-code-function);
 }
 
-/* Operators and punctuation — amber */
+/* Operators, punctuation, constants, attributes — amber */
 .highlight .o,
-.highlight .ow {
-  color: #ffc53d;
-}
-
-/* Named constants, class attributes — amber */
+.highlight .ow,
 .highlight .na,
 .highlight .no {
-  color: #ffc53d;
+  color: var(--color-code-operator);
 }
 
-/* Variables, generic identifiers — soft green */
+/* Variables & identifiers */
 .highlight .n,
 .highlight .nx,
 .highlight .nv,
 .highlight .nl {
-  color: #9de8b8;
+  color: var(--color-code-text);
 }
 
-/* Generic output / prompts (e.g. shell $ prompt) */
+/* Shell prompt */
 .highlight .gp {
-  color: #4dff88;
+  color: var(--color-code-function);
   font-weight: 600;
   user-select: none;
 }
 
-/* Generic emphasis, strong */
 .highlight .ge { font-style: italic; }
-.highlight .gs { font-weight: bold; }
+.highlight .gs { font-weight: 700; }
 
 /* Errors */
 .highlight .err {
-  color: #ff6b6b;
+  color: var(--color-code-error);
 }
