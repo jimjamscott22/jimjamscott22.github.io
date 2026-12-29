@@ -31,13 +31,13 @@
         <option value="dark">Dark</option>
       </select>
 
-      <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-drawer">
+      <button class="site-nav-toggle" type="button" aria-expanded="true" aria-controls="site-nav-drawer" hidden>
         Menu
       </button>
     </div>
   </div>
 
-  <div class="site-nav-drawer" id="site-nav-drawer" hidden>
+  <div class="site-nav-drawer" id="site-nav-drawer">
     <nav class="site-container site-nav-drawer-list" aria-label="Mobile navigation">
       <a class="site-nav-link" href="{{ '/blog/' | relative_url }}"{% if is_writing %} aria-current="page"{% endif %}>Writing</a>
       <a class="site-nav-link" href="{{ '/lab/' | relative_url }}"{% if is_lab %} aria-current="page"{% endif %}>Lab</a>

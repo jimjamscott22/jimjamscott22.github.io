@@ -14,6 +14,9 @@
       siteNavToggle.textContent = open ? "Close" : "Menu";
     }
 
+    siteNavToggle.hidden = false;
+    setDrawerOpen(false);
+
     siteNavToggle.addEventListener("click", () => {
       const isOpen = siteNavToggle.getAttribute("aria-expanded") === "true";
       setDrawerOpen(!isOpen);
