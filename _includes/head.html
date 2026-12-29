@@ -19,7 +19,7 @@
 
 <!-- Theme color & supported color schemes for browser UI -->
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#050a0e">
+<meta name="theme-color" content="#0b0f12">
 {% include theme-init.html %}
 
 {% if page.layout == 'post' %}
@@ -60,14 +60,19 @@
 
 <!-- Design tokens (all themes live here) -->
 <link rel="stylesheet" href="{{ '/assets/css/tokens.css' | relative_url }}?v={{ cache_bust }}">
-<!-- Base CSS (structure + layout) -->
+{% if page.legacy_styles == false %}
+<!-- Redesigned component & layout stylesheet (Phase 3) -->
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ cache_bust }}">
+{% else %}
+<!-- Legacy stylesheets (kept until each page migrates with legacy_styles: false) -->
 <link rel="stylesheet" href="{{ '/assets/css/base.css' | relative_url }}?v={{ cache_bust }}">
-<!-- Legacy bridge (maps old CSS variables to tokens until Phase 6) -->
 <link rel="stylesheet" href="{{ '/assets/css/legacy-bridge.css' | relative_url }}?v={{ cache_bust }}">
-<!-- Shared image styling (keeps images consistent across themes) -->
 <link rel="stylesheet" href="{{ '/assets/css/images.css' | relative_url }}?v={{ cache_bust }}">
+{% endif %}
 <!-- Syntax highlighting (Rouge token colours) -->
 <link rel="stylesheet" href="{{ '/assets/css/syntax.css' | relative_url }}?v={{ cache_bust }}">
+<!-- Print stylesheet -->
+<link rel="stylesheet" href="{{ '/assets/css/print.css' | relative_url }}?v={{ cache_bust }}" media="print">
 
 <!-- RSS Feed -->
 <link rel="alternate" type="application/rss+xml" title="{{ site.title }} RSS Feed" href="{{ '/feed.xml' | relative_url }}">

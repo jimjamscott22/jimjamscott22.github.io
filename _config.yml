@@ -43,25 +43,34 @@ collections:
 
 defaults:
   - scope:
+      path: ""
+    values:
+      legacy_styles: true
+
+  - scope:
       type: posts
     values:
       layout: post
       permalink: "/blog/:year/:month/:day/:title/"
+      legacy_styles: true
 
   - scope:
       type: notes
     values:
       layout: default
+      legacy_styles: true
 
   - scope:
       type: projects
     values:
       layout: default
+      legacy_styles: true
 
   - scope:
       type: info
     values:
       layout: default
+      legacy_styles: true
 
 # Giscus Comments Configuration
 giscus:

@@ -9,16 +9,35 @@
   {% include head.html cache_bust=cache_bust %}
 </head>
 
+{% if page.legacy_styles == false %}
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="site-shell">
+    {% include site-header.html current_path=page.url %}
+
+    <main class="site-main" id="main-content">
+      <div class="site-container">
+        {{ content }}
+      </div>
+    </main>
+
+    {% include site-footer.html %}
+  </div>
+
+  {% include scripts.html cache_bust=cache_bust mermaid=page.mermaid %}
+</body>
+{% else %}
 <body class="crt-theme">
 
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- Global overlays -->
+  <!-- Global overlays (legacy pages only; removed in Phase 6) -->
   <div class="noise-overlay"></div>
   <div class="scanlines-overlay"></div>
 
   <div class="page-shell">
-    {% include site-header.html cache_bust=cache_bust current_path=page.url %}
+    {% include legacy-header.html cache_bust=cache_bust current_path=page.url %}
 
     <!-- Main content region -->
     <main class="main-panel" role="main" id="main-content">
@@ -55,12 +74,13 @@
         </div>
       </section>
 
-      {% include site-footer.html %}
+      {% include legacy-footer.html %}
     </main>
   </div>
 
   {% include scripts.html cache_bust=cache_bust mermaid=page.mermaid %}
 
 </body>
+{% endif %}
 
 </html>

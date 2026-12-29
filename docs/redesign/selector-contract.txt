@@ -25,11 +25,13 @@ info.js: .info-filter-btn
 info.js: [data-category]
 info.js: [data-tags]
 info.js: [data-title]
+main.js: #site-nav-drawer
 main.js: .console-settings
 main.js: .nav-footer
 main.js: .nav-menu
 main.js: .nav-panel
 main.js: .nav-toggle
+main.js: .site-nav-toggle
 matrix.js: #matrix-toggle-btn
 notes.js: #note-body
 notes.js: #note-count

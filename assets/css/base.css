@@ -2932,55 +2932,7 @@ th {
   }
 }
 
-/* ========== PRINT STYLES ========== */
-
-@media print {
-  .noise-overlay,
-  .scanlines-overlay,
-  .nav-panel,
-  .top-bar,
-  .status-bar,
-  .back-to-top,
-  .code-copy-button,
-  .nav-toggle,
-  .cli-terminal-trigger,
-  .cli-terminal-modal {
-    display: none !important;
-  }
-
-  body {
-    background: white;
-    color: black;
-    font-family: Georgia, serif;
-  }
-
-  .terminal-frame {
-    border: 1px solid #ddd;
-    box-shadow: none;
-  }
-
-  .terminal-header {
-    display: none;
-  }
-
-  .terminal-body {
-    padding: 1rem;
-  }
-
-  a,
-  a:is(:hover, :focus-visible) {
-    color: #000 !important;
-    background: none !important;
-    text-decoration: underline !important;
-  }
-
-  pre,
-  code {
-    background: #f5f5f5;
-    border: 1px solid #ddd;
-    page-break-inside: avoid;
-  }
-}
+/* Print rules moved to assets/css/print.css in Phase 3 */
 
 /* ========== MATRIX RAIN TOGGLE ========== */
 
