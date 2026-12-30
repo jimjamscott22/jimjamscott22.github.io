@@ -27,15 +27,68 @@
     radial-gradient(circle at bottom right, rgba(0, 229, 255, 0.08), var(--bg-primary) 70%);
 }
 
-/* Light theme surface & contrast overrides (from theme-light-terminal.css) */
+/* ==========================================================================
+   Light theme on legacy pages
+   base.css hard-codes dark backgrounds and pale text, so light mode needs
+   two kinds of override:
+     1. Terminal-like blocks (code, playground, terminal overlay) stay dark
+        and get the dark tokens back.
+     2. Everything else gets a light surface and dark text.
+   ========================================================================== */
+
+/* 1. Dark blocks: same values as :root[data-theme="dark"] in tokens.css.
+      The legacy aliases are repeated because they resolve where declared. */
+:root[data-theme="light"] :is(.highlight, pre, .playground-container, .playground-resources, .cli-terminal-modal, .cli-terminal-trigger) {
+  --color-bg: #050a0e;
+  --color-surface: #0a1218;
+  --color-surface-raised: #0f1b24;
+  --color-text: #c5f5ff;
+  --color-text-muted: #9de3f5;
+  --color-border: rgba(0, 229, 255, 0.4);
+  --color-border-strong: rgba(0, 229, 255, 0.7);
+  --color-accent: #00ff88;
+  --color-link: #ffd84d;
+  --color-success: #00ff88;
+  --color-warning: #ffc53d;
+  --color-danger: #ff4d4f;
+  --color-code-bg: #071017;
+  --color-code-text: #c5f5ff;
+  --color-glow: rgba(0, 229, 255, 0.5);
+  --color-shadow: rgba(0, 229, 255, 0.3);
+
+  --bg-primary: var(--color-bg);
+  --bg-secondary: var(--color-surface);
+  --text-primary: var(--color-text);
+  --text-secondary: var(--color-text-muted);
+  --text-muted: var(--color-text-muted);
+  --accent-bright: var(--color-accent);
+  --accent-glow: var(--color-accent);
+  --border-color: var(--color-border);
+  --border-bright: var(--color-border-strong);
+  --glow-color: var(--color-glow);
+  --shadow-color: var(--color-shadow);
+  --link-color: var(--color-link);
+
+  color: var(--text-primary);
+  color-scheme: dark;
+}
+
+/* These two have no solid background of their own */
+:root[data-theme="light"] :is(.playground-container, .playground-resources) {
+  background: var(--bg-primary);
+  border-radius: 4px;
+  padding: 0.75rem;
+}
+
+/* 2. Light surfaces */
+:root[data-theme="light"] body {
+  background-color: var(--bg-primary);
+}
+
 :root[data-theme="light"] .crt-theme {
   background:
     radial-gradient(circle at top left, rgba(45, 122, 45, 0.03), transparent 60%),
     radial-gradient(circle at bottom right, rgba(61, 138, 61, 0.04), var(--bg-primary) 75%);
-}
-
-:root[data-theme="light"] body {
-  background-color: var(--bg-primary);
 }
 
 :root[data-theme="light"] body,
@@ -46,21 +99,8 @@
   text-shadow: none;
 }
 
-:root[data-theme="light"] .accent {
-  color: var(--accent-bright);
-  text-shadow: none;
-}
-
-:root[data-theme="light"] .noise-overlay {
-  opacity: 0.03;
-  mix-blend-mode: overlay;
-}
-
-:root[data-theme="light"] .scanlines-overlay {
-  opacity: 0.05;
-}
-
 :root[data-theme="light"] {
+  --legacy-light-panel: rgba(255, 255, 255, 0.85);
   scrollbar-color: var(--accent-bright) rgba(255, 255, 255, 0.8);
 }
 
@@ -75,57 +115,123 @@
   color: var(--text-primary);
 }
 
-:root[data-theme="light"] .note-field input,
-:root[data-theme="light"] .note-field textarea,
-:root[data-theme="light"] .form-group input,
-:root[data-theme="light"] .form-group textarea,
-:root[data-theme="light"] .playground-editor-container .cm-content,
-:root[data-theme="light"] #cli-terminal-input {
-  background: rgba(255, 255, 255, 0.8);
+:root[data-theme="light"] :is(.top-bar, .terminal-header, .status-bar) {
+  background: var(--color-surface);
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .top-bar-label {
   color: var(--text-primary);
 }
 
-:root[data-theme="light"] .search-input {
-  background: rgba(255, 255, 255, 0.7);
+:root[data-theme="light"] :is(.card, .note-card, .profile-card, .hero-shot, .notes-panel, .contact-form) {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), var(--bg-secondary));
+}
+
+:root[data-theme="light"] :is(.nav-link, .nav-link:hover, .nav-link[aria-current="page"], .console-settings-toggle:hover, .console-settings-toggle:focus-visible, .theme-select, .social-link, .note-form, .notes-list-shell, .note-submit, .note-delete, .search-result-item, .search-empty, .back-to-top, #toc, .contact-form button[type="submit"]) {
+  background: var(--legacy-light-panel);
+}
+
+:root[data-theme="light"] :is(.note-field input, .note-field textarea, .form-group input, .form-group textarea, .search-input) {
+  background: #ffffff;
   color: var(--text-primary);
 }
 
 :root[data-theme="light"] .search-input::placeholder {
-  color: rgba(45, 122, 45, 0.5);
+  color: var(--text-secondary);
 }
 
-:root[data-theme="light"] pre {
-  background-color: rgba(232, 237, 232, 0.8);
-  border-color: var(--border-color);
+:root[data-theme="light"] .note-delete {
+  color: #9b1c1c;
 }
 
-:root[data-theme="light"] .card,
-:root[data-theme="light"] .note-card,
-:root[data-theme="light"] .profile-card,
-:root[data-theme="light"] .hero-shot,
-:root[data-theme="light"] .notes-panel,
-:root[data-theme="light"] .contact-form {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), var(--bg-secondary));
+/* Small accent and faded text that falls under 4.5:1 on light surfaces */
+:root[data-theme="light"] :is(.accent, .toc-toggle) {
+  color: #1d5c1d;
+}
+
+:root[data-theme="light"] :is(.top-bar-time, .top-bar-separator, .nav-brand-sub, .toc-toggle) {
+  opacity: 1;
+}
+
+/* The 404 page styles this inline for a dark background */
+:root[data-theme="light"] .error-details code {
+  background: #ffffff;
+  color: var(--text-primary);
+}
+
+/* tools.js colours this label inline with bright hues, so give it a dark chip */
+:root[data-theme="light"] .pw-strength:not(:empty) {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  background: #050a0e;
+}
+
+/* Badges, status pills and active filters */
+:root[data-theme="light"] .badge {
+  background-color: var(--legacy-light-panel);
+  color: var(--text-primary);
+}
+
+:root[data-theme="light"] :is(.status-building, .status-patching, .badge.sev-medium, .badge.sev-high, .badge.cost-freemium, .badge.cost-paid) {
+  background-color: rgba(255, 197, 61, 0.2);
+  color: #6b4200;
+}
+
+:root[data-theme="light"] :is(.status-planned, .status-watching) {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: #3f473f;
+}
+
+:root[data-theme="light"] :is(.status-researching, .badge.sev-low) {
+  background-color: rgba(11, 92, 173, 0.1);
+  color: #0a4a8c;
+}
+
+:root[data-theme="light"] .badge.sev-critical {
+  background-color: rgba(198, 40, 40, 0.1);
+  color: #9b1c1c;
+}
+
+:root[data-theme="light"] :is(.status-active, .status-mitigated, .status-resolved, .badge.cost-free, .badge.cost-open-source, .tag-filter-btn.tag-filter-active, .cve-sev-btn.active, .cve-status-btn.active, .tool-cat-btn.active, .tool-cost-btn.active) {
+  background-color: rgba(45, 122, 45, 0.14);
+  color: #1d5c1d;
+}
+
+:root[data-theme="light"] .noise-overlay {
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+}
+
+:root[data-theme="light"] .scanlines-overlay {
+  opacity: 0.05;
 }
 
 :root[data-theme="light"] .dot-red { background: #ff4d4f; }
 :root[data-theme="light"] .dot-amber { background: #ffc53d; }
 :root[data-theme="light"] .dot-green { background: #52c41a; }
 
-/* No-JS light mode fallback */
+/* Without JavaScript there is no data-theme. Legacy pages then stay dark,
+   which is the design base.css was written for. */
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme]) body {
-    background-color: var(--bg-primary);
-  }
-  :root:not([data-theme]) .terminal-frame {
-    background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.5), rgba(245, 247, 245, 0.95));
-  }
-  :root:not([data-theme]) .card,
-  :root:not([data-theme]) .note-card,
-  :root:not([data-theme]) .profile-card,
-  :root:not([data-theme]) .hero-shot,
-  :root:not([data-theme]) .notes-panel,
-  :root:not([data-theme]) .contact-form {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), var(--bg-secondary));
+  :root:not([data-theme]) {
+    --color-bg: #050a0e;
+    --color-surface: #0a1218;
+    --color-surface-raised: #0f1b24;
+    --color-text: #c5f5ff;
+    --color-text-muted: #9de3f5;
+    --color-border: rgba(0, 229, 255, 0.4);
+    --color-border-strong: rgba(0, 229, 255, 0.7);
+    --color-accent: #00ff88;
+    --color-link: #ffd84d;
+    --color-success: #00ff88;
+    --color-warning: #ffc53d;
+    --color-danger: #ff4d4f;
+    --color-code-bg: #071017;
+    --color-code-text: #c5f5ff;
+    --color-glow: rgba(0, 229, 255, 0.5);
+    --color-shadow: rgba(0, 229, 255, 0.3);
+    color-scheme: dark;
   }
 }
