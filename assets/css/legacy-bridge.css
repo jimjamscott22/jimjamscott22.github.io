@@ -128,7 +128,7 @@
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), var(--bg-secondary));
 }
 
-:root[data-theme="light"] :is(.nav-link, .nav-link:hover, .nav-link[aria-current="page"], .console-settings-toggle:hover, .console-settings-toggle:focus-visible, .theme-select, .social-link, .note-form, .notes-list-shell, .note-submit, .note-delete, .search-result-item, .search-empty, .back-to-top, #toc, .contact-form button[type="submit"]) {
+:root[data-theme="light"] :is(.nav-link:not(:hover, :focus-visible), .social-link:not(:hover, :focus-visible), .console-settings-toggle:hover, .console-settings-toggle:focus-visible, .theme-select, .note-form, .notes-list-shell, .note-submit, .note-delete, .search-result-item, .search-empty, .back-to-top, #toc, .contact-form button[type="submit"]) {
   background: var(--legacy-light-panel);
 }
 
@@ -168,8 +168,13 @@
   background: #050a0e;
 }
 
+:root[data-theme="light"] .nav-link[aria-current="page"]:is(:hover, :focus-visible) .nav-prefix {
+  color: inherit;
+}
+
 /* Badges, status pills and active filters */
-:root[data-theme="light"] .badge {
+/* Linked badges and nav links keep the filled hover style from base.css */
+:root[data-theme="light"] .badge:not(a:hover, a:focus-visible) {
   background-color: var(--legacy-light-panel);
   color: var(--text-primary);
 }
