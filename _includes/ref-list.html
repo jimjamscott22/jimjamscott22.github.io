@@ -1,0 +1,5 @@
+<ul class="ref-list">
+  {% for item in include.items %}
+  <li><a class="title-link" href="{{ item.url | relative_url }}"><span>{{ item.title }}</span><span class="meta">{{ item.category }}</span></a></li>
+  {% endfor %}
+</ul>

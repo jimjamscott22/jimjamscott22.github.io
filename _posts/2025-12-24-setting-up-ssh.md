@@ -3,6 +3,8 @@ title: "Setting up SSH on a Linux Server"
 date: 2025-12-24 01:45:00 -0500
 tags: [homelab, security, linux]
 description: "Set up SSH on a Debian or Ubuntu server the safe way: install OpenSSH, change the port, disable root login, limit users, and lock it down with UFW rules."  # DRAFT by Claude: Jamie to review
+learning_paths: [lock-down-a-server]
+path_order: 1
 ---
 
 When getting a new Linux server or VM ready for remote access, setting up SSH (Secure Shell) is one of the first tasks. Here’s a quick guide to get you started securely.

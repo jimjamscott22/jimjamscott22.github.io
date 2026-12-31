@@ -5,6 +5,8 @@ description: "How I swapped a sloppy 15 GB copy of my Raspberry Pi home director
 date: 2026-01-17
 categories: [linux, raspberry-pi, backups, homelab]
 tags: [raspberry-pi, linux, tar, backups, homelab]
+learning_paths: [lock-down-a-server]
+path_order: 3
 ---
 
 Backups are one of those things everyone agrees are important—right up until disk space mysteriously vanishes and no one remembers what’s actually being backed up.

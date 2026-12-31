@@ -1,0 +1,16 @@
+{% assign path = include.path %}
+{% assign path_items = site.posts | concat: site.notes | concat: site.info | where_exp: "item", "item.learning_paths contains path.id" | sort: "path_order" %}
+{% if path_items.size > 0 %}
+<section class="path">
+  <h3>{{ path.title }}</h3>
+  <p>{{ path.summary }}</p>
+  <ol class="route">
+    {% for item in path_items %}
+    <li>
+      <a class="title-link" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+      <span class="meta">{% case item.collection %}{% when "notes" %}Note{% when "info" %}Reference{% else %}Guide{% endcase %}, {% include reading-time.html content=item.content %}</span>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}

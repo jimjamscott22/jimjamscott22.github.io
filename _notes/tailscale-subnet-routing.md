@@ -7,6 +7,8 @@ type: how-to
 category: networking
 tags: [vpn, tailscale]
 permalink: /notes/tailscale-subnet-routing/
+learning_paths: [understand-your-network]
+path_order: 4
 ---
 
 # Tailscale Subnet Routing

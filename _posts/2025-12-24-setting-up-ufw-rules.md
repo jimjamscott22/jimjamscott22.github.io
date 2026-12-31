@@ -3,6 +3,8 @@ title: "Setting up basic UFW rules"
 date: 2025-12-24 01:30:00 -0500
 tags: [homelab, security, linux]
 description: "Harden a new Linux VM with UFW: default-deny incoming, allow SSH before enabling, rate-limit logins, allow single IPs, and avoid the usual lockout mistakes."  # DRAFT by Claude: Jamie to review
+learning_paths: [lock-down-a-server]
+path_order: 2
 ---
 
 When spinning up a new VM in the lab, one of the first things I do is set up a basic firewall. `ufw` (Uncomplicated Firewall) is perfect for this.

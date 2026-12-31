@@ -3,3 +3,6 @@
 
 # Optional opt-out attribute checked by typewriter.js (no page currently sets it)
 typewriter.js:[data-typewriter-skip]
+
+# Home page typewriter hook, gone since the home page moved to the new layout (typewriter.js is removed in Phase 6)
+typewriter.js:#intro

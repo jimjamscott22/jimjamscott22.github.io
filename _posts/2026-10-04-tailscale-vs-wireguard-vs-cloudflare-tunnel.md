@@ -3,6 +3,9 @@ title: "Tailscale vs WireGuard vs Cloudflare Tunnel for Homelabs"
 date: 2026-10-04 09:00:00 -0400
 tags: [homelab, networking, self-hosting]
 description: "Tailscale, WireGuard, or Cloudflare Tunnel? Compare the three ways to reach your homelab remotely without port forwarding, and pick the right one."
+learning_paths: [self-host-safely]
+path_order: 3
+pinned: true
 ---
 
 You've got a Raspberry Pi running Pi-hole, a password manager, maybe a media server. Now you want to reach all of it from a coffee shop, a hotel, or your phone on cellular, without punching holes in your router.

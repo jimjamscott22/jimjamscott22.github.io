@@ -1,0 +1,7 @@
+# Reference pages listed on the home page: file names from _info/, without .md, in this order.
+reference:
+  - osi-model
+  - git-commands
+  - big-o-notation
+  - python-basics
+  - java-adts
