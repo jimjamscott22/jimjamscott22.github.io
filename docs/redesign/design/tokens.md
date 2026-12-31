@@ -36,36 +36,38 @@
 
 ## Color Tokens (Dark & Light)
 
+The light theme was softened on Dec 31, 2026 at Jamie's request: a muted sage canvas instead of near-white, with no pure white surfaces. Text colors were darkened to match, so every text and badge pairing still meets 4.5:1.
+
 | Token | `dark` | `light` | Notes |
 |---|---|---|---|
-| `--color-bg` | `#0b0f12` | `#f7f8f7` | Page canvas; also `<meta name="theme-color">` |
-| `--color-surface` | `#12181d` | `#ffffff` | Cards, header, panels |
-| `--color-surface-raised` | `#192229` | `#eef2ef` | Pills, table headers, hover fills |
+| `--color-bg` | `#0b0f12` | `#e4e9e5` | Page canvas; also `<meta name="theme-color">` |
+| `--color-surface` | `#12181d` | `#eff2ef` | Cards, header, panels |
+| `--color-surface-raised` | `#192229` | `#d9e1db` | Pills, table headers, hover fills |
 | `--color-text` | `#e6edf3` | `#141c18` | Primary text (> 15:1 contrast on bg) |
-| `--color-text-muted` | `#9aa8b6` | `#4a5a52` | Secondary copy (> 6.5:1 on surface) |
-| `--color-border` | `#26323c` | `#d5dfd8` | Hairline dividers & card borders |
-| `--color-border-strong` | `#3b4d5c` | `#9fb3a6` | Hover borders, inputs, active boundaries |
-| `--color-accent` | `#10b981` | `#047857` | Primary emerald accent (brand & buttons) |
-| `--color-accent-hover` | `#34d399` | `#065f46` | Primary button hover |
+| `--color-text-muted` | `#9aa8b6` | `#43524a` | Secondary copy |
+| `--color-border` | `#26323c` | `#c2cdc5` | Hairline dividers & card borders |
+| `--color-border-strong` | `#3b4d5c` | `#6f8578` | Hover borders, inputs, active boundaries |
+| `--color-accent` | `#10b981` | `#04694d` | Primary emerald accent (brand & buttons) |
+| `--color-accent-hover` | `#34d399` | `#034d39` | Primary button hover |
 | `--color-accent-contrast` | `#06130e` | `#ffffff` | Text on accent fill (> 5.5:1) |
-| `--color-accent-tint` | `rgba(16, 185, 129, 0.12)` | `rgba(4, 120, 87, 0.08)` | Subtle accent surface tint |
-| `--color-link` | `#34d399` | `#047857` | Inline links (> 5.3:1 on bg) |
+| `--color-accent-tint` | `rgba(16, 185, 129, 0.12)` | `rgba(4, 105, 77, 0.08)` | Subtle accent surface tint |
+| `--color-link` | `#34d399` | `#04694d` | Inline links |
 | `--color-link-visited` | `#a78bfa` | `#5b21b6` | Visited links (> 6.8:1 on bg) |
-| `--color-focus` | `#34d399` | `#047857` | 2px solid `:focus-visible` outline |
-| `--color-success` | `#34d399` | `#047857` | Active status, tip callouts |
-| `--color-success-tint` | `rgba(52, 211, 153, 0.12)` | `rgba(4, 120, 87, 0.10)` | Success badge/callout bg |
-| `--color-warning` | `#fbbf24` | `#a16207` | Building status, warning callouts |
-| `--color-warning-tint` | `rgba(251, 191, 36, 0.12)` | `rgba(161, 98, 7, 0.10)` | Warning badge/callout bg |
-| `--color-danger` | `#f87171` | `#b91c1c` | Error/critical status, caution callouts |
-| `--color-danger-tint` | `rgba(248, 113, 113, 0.12)` | `rgba(185, 28, 28, 0.10)` | Danger badge/callout bg |
-| `--color-code-bg` | `#0d1318` | `#f0f4f1` | Code block background |
+| `--color-focus` | `#34d399` | `#04694d` | 2px solid `:focus-visible` outline |
+| `--color-success` | `#34d399` | `#04694d` | Active status, tip callouts |
+| `--color-success-tint` | `rgba(52, 211, 153, 0.12)` | `rgba(4, 105, 77, 0.08)` | Success badge/callout bg |
+| `--color-warning` | `#fbbf24` | `#7a450c` | Building status, warning callouts |
+| `--color-warning-tint` | `rgba(251, 191, 36, 0.12)` | `rgba(122, 69, 12, 0.08)` | Warning badge/callout bg |
+| `--color-danger` | `#f87171` | `#a51616` | Error/critical status, caution callouts |
+| `--color-danger-tint` | `rgba(248, 113, 113, 0.12)` | `rgba(165, 22, 22, 0.08)` | Danger badge/callout bg |
+| `--color-code-bg` | `#0d1318` | `#dfe6e1` | Code block background |
 | `--color-code-text` | `#d6e3ee` | `#1b2822` | Default code token |
-| `--color-code-comment` | `#7d8fa0` | `#5a6e63` | Dimmed italic comments |
-| `--color-code-keyword` | `#38bdf8` | `#0369a1` | Keywords (cyan/blue) |
-| `--color-code-string` | `#fb923c` | `#c2410c` | Strings (orange) |
-| `--color-code-number` | `#c084fc` | `#7e22ce` | Numbers (purple) |
-| `--color-code-function` | `#34d399` | `#047857` | Commands & functions (green) |
-| `--color-code-operator` | `#fbbf24` | `#a16207` | Operators, flags & constants (amber) |
-| `--color-code-error` | `#f87171` | `#b91c1c` | Syntax error token |
+| `--color-code-comment` | `#7d8fa0` | `#4c5e54` | Dimmed italic comments |
+| `--color-code-keyword` | `#38bdf8` | `#075985` | Keywords (cyan/blue) |
+| `--color-code-string` | `#fb923c` | `#9a3412` | Strings (orange) |
+| `--color-code-number` | `#c084fc` | `#6b21a8` | Numbers (purple) |
+| `--color-code-function` | `#34d399` | `#04694d` | Commands & functions (green) |
+| `--color-code-operator` | `#fbbf24` | `#7a450c` | Operators, flags & constants (amber) |
+| `--color-code-error` | `#f87171` | `#a51616` | Syntax error token |
 | `--shadow-1` | `0 2px 8px rgba(0, 0, 0, 0.35)` | `0 2px 8px rgba(20, 28, 24, 0.06)` | Resting card elevation |
 | `--shadow-2` | `0 8px 24px rgba(0, 0, 0, 0.45)` | `0 8px 24px rgba(20, 28, 24, 0.10)` | Floating drawer / hover elevation |

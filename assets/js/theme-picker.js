@@ -6,7 +6,7 @@
   var VALID_PREFS = { system: true, light: true, dark: true };
   var THEME_COLORS = {
     dark: "#0b0f12",
-    light: "#f7f8f7"
+    light: "#e4e9e5"
   };
 
   var mql = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;

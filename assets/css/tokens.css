@@ -88,39 +88,39 @@
 
 /* Field Lab — Light theme */
 :root[data-theme="light"] {
-  --color-bg: #f7f8f7;
-  --color-surface: #ffffff;
-  --color-surface-raised: #eef2ef;
+  --color-bg: #e4e9e5;
+  --color-surface: #eff2ef;
+  --color-surface-raised: #d9e1db;
   --color-text: #141c18;
-  --color-text-muted: #4a5a52;
-  --color-border: #d5dfd8;
-  --color-border-strong: #9fb3a6;
-  --color-accent: #047857;
-  --color-accent-hover: #065f46;
+  --color-text-muted: #43524a;
+  --color-border: #c2cdc5;
+  --color-border-strong: #6f8578;
+  --color-accent: #04694d;
+  --color-accent-hover: #034d39;
   --color-accent-contrast: #ffffff;
-  --color-accent-tint: rgba(4, 120, 87, 0.08);
-  --color-link: #047857;
+  --color-accent-tint: rgba(4, 105, 77, 0.08);
+  --color-link: #04694d;
   --color-link-visited: #5b21b6;
-  --color-focus: #047857;
-  --color-success: #047857;
-  --color-success-tint: rgba(4, 120, 87, 0.1);
-  --color-warning: #a16207;
-  --color-warning-tint: rgba(161, 98, 7, 0.1);
-  --color-danger: #b91c1c;
-  --color-danger-tint: rgba(185, 28, 28, 0.1);
+  --color-focus: #04694d;
+  --color-success: #04694d;
+  --color-success-tint: rgba(4, 105, 77, 0.08);
+  --color-warning: #7a450c;
+  --color-warning-tint: rgba(122, 69, 12, 0.08);
+  --color-danger: #a51616;
+  --color-danger-tint: rgba(165, 22, 22, 0.08);
 
   /* Code & Rouge syntax tokens */
-  --color-code-bg: #f0f4f1;
+  --color-code-bg: #dfe6e1;
   --color-code-text: #1b2822;
-  --color-code-comment: #5a6e63;
-  --color-code-keyword: #0369a1;
-  --color-code-string: #c2410c;
-  --color-code-number: #7e22ce;
-  --color-code-function: #047857;
-  --color-code-operator: #a16207;
-  --color-code-error: #b91c1c;
+  --color-code-comment: #4c5e54;
+  --color-code-keyword: #075985;
+  --color-code-string: #9a3412;
+  --color-code-number: #6b21a8;
+  --color-code-function: #04694d;
+  --color-code-operator: #7a450c;
+  --color-code-error: #a51616;
 
-  --color-glow: rgba(4, 120, 87, 0.18);
+  --color-glow: rgba(4, 105, 77, 0.18);
   --color-shadow: rgba(20, 28, 24, 0.08);
 
   --shadow-1: 0 2px 8px rgba(20, 28, 24, 0.06);
@@ -131,36 +131,36 @@
 
 /* No-JS fallback: follow OS prefers-color-scheme when data-theme is absent */
 :root:not([data-theme]) {
-  --color-bg: #f7f8f7;
-  --color-surface: #ffffff;
-  --color-surface-raised: #eef2ef;
+  --color-bg: #e4e9e5;
+  --color-surface: #eff2ef;
+  --color-surface-raised: #d9e1db;
   --color-text: #141c18;
-  --color-text-muted: #4a5a52;
-  --color-border: #d5dfd8;
-  --color-border-strong: #9fb3a6;
-  --color-accent: #047857;
-  --color-accent-hover: #065f46;
+  --color-text-muted: #43524a;
+  --color-border: #c2cdc5;
+  --color-border-strong: #6f8578;
+  --color-accent: #04694d;
+  --color-accent-hover: #034d39;
   --color-accent-contrast: #ffffff;
-  --color-accent-tint: rgba(4, 120, 87, 0.08);
-  --color-link: #047857;
+  --color-accent-tint: rgba(4, 105, 77, 0.08);
+  --color-link: #04694d;
   --color-link-visited: #5b21b6;
-  --color-focus: #047857;
-  --color-success: #047857;
-  --color-success-tint: rgba(4, 120, 87, 0.1);
-  --color-warning: #a16207;
-  --color-warning-tint: rgba(161, 98, 7, 0.1);
-  --color-danger: #b91c1c;
-  --color-danger-tint: rgba(185, 28, 28, 0.1);
-  --color-code-bg: #f0f4f1;
+  --color-focus: #04694d;
+  --color-success: #04694d;
+  --color-success-tint: rgba(4, 105, 77, 0.08);
+  --color-warning: #7a450c;
+  --color-warning-tint: rgba(122, 69, 12, 0.08);
+  --color-danger: #a51616;
+  --color-danger-tint: rgba(165, 22, 22, 0.08);
+  --color-code-bg: #dfe6e1;
   --color-code-text: #1b2822;
-  --color-code-comment: #5a6e63;
-  --color-code-keyword: #0369a1;
-  --color-code-string: #c2410c;
-  --color-code-number: #7e22ce;
-  --color-code-function: #047857;
-  --color-code-operator: #a16207;
-  --color-code-error: #b91c1c;
-  --color-glow: rgba(4, 120, 87, 0.18);
+  --color-code-comment: #4c5e54;
+  --color-code-keyword: #075985;
+  --color-code-string: #9a3412;
+  --color-code-number: #6b21a8;
+  --color-code-function: #04694d;
+  --color-code-operator: #7a450c;
+  --color-code-error: #a51616;
+  --color-glow: rgba(4, 105, 77, 0.18);
   --color-shadow: rgba(20, 28, 24, 0.08);
   --shadow-1: 0 2px 8px rgba(20, 28, 24, 0.06);
   --shadow-2: 0 8px 24px rgba(20, 28, 24, 0.1);
