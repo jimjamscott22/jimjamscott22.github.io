@@ -43,9 +43,10 @@ The sidebar (`_layouts/default.html`) surfaces five top-level destinations — w
 
 ### Layouts
 
-Two layouts in `_layouts/`, no `_includes/` directory — layouts are self-contained:
+Layouts in `_layouts/` build on shared partials in `_includes/`:
 - `default.html` — Master layout: SEO meta tags (Open Graph, Twitter Cards, JSON-LD), cache busting via git revision, theme stylesheet loading, RSS feed link
 - `post.html` — Extends default: reading time (word count ÷ 200), tag links, Giscus comments (GitHub Discussions), Schema.org BlogPosting markup
+- `reference.html` — Extends default: pages in `_notes/` and `_info/`. Shows the title, description, date and tags from front matter, so the Markdown starts at the intro with no `# H1`
 
 ### CSS Architecture
 

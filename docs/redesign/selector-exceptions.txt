@@ -6,3 +6,11 @@ typewriter.js:[data-typewriter-skip]
 
 # Home page typewriter hook, gone since the home page moved to the new layout (typewriter.js is removed in Phase 6)
 typewriter.js:#intro
+
+# Legacy sidebar and page frame, unused since every page moved to the new layout (removed in Phase 6)
+main.js:.console-settings
+main.js:.nav-footer
+main.js:.nav-menu
+main.js:.nav-panel
+main.js:.nav-toggle
+typewriter.js:.terminal-body

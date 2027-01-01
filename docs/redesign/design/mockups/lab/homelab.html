@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Homelab Setup: Pi-hole, Tailscale & Monitoring · Jamie Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description"
+  content="Overview of my homelab: Pi-hole DNS, Tailscale VPN mesh, network infrastructure, monitoring, and self-hosted apps like Vaultwarden, with diagrams and notes.">
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="../../../../../favicon.svg">
+<!-- Canonical URL -->
+<!-- Theme color & supported color schemes for browser UI -->
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b0f12">
+<script>
+  (function () {
+    var THEME_COLORS = {
+      dark: "#0b0f12",
+      light: "#e4e9e5"
+    };
+    var VALID = { system: true, light: true, dark: true };
+    var pref = "system";
+    try {
+      var stored = localStorage.getItem("jl-theme");
+      if (stored && VALID[stored]) {
+        pref = stored;
+      } else if (localStorage.getItem("theme") !== null || localStorage.getItem("lastDarkTheme") !== null) {
+        // One-time migration from legacy 8-theme keys (SPEC §5.3)
+        localStorage.removeItem("theme");
+        localStorage.removeItem("lastDarkTheme");
+        localStorage.setItem("jl-theme", "system");
+        pref = "system";
+      }
+    } catch (e) {
+      // Storage blocked; fall back to system preference
+    }
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var resolved = pref === "system" ? (prefersDark ? "dark" : "light") : pref;
+    document.documentElement.dataset.theme = resolved;
+    // Lets site.css keep the mobile menu closed until main.js takes over (no layout shift)
+    document.documentElement.classList.add("js");
+    var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta && THEME_COLORS[resolved]) {
+      themeColorMeta.setAttribute("content", THEME_COLORS[resolved]);
+    }
+    var colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+    if (colorSchemeMeta) {
+      colorSchemeMeta.setAttribute("content", pref === "system" ? "light dark" : resolved);
+    }
+  })();
+</script>
+<!-- Open Graph meta tags for social sharing -->
+<!-- Twitter Card meta tags -->
+<!-- Design tokens (all themes live here) -->
+<link rel="stylesheet" href="../../../../../assets/css/tokens.css">
+<!-- Redesigned component & layout stylesheet (Phase 3) -->
+<link rel="stylesheet" href="../../../../../assets/css/site.css">
+<!-- Syntax highlighting (Rouge token colours) -->
+<link rel="stylesheet" href="../../../../../assets/css/syntax.css">
+<!-- Print stylesheet -->
+<link rel="stylesheet" href="../../../../../assets/css/print.css" media="print">
+<!-- RSS Feed -->
+<!-- JSON-LD Structured Data -->
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="site-shell">
+<header class="site-header">
+  <div class="site-container site-header-inner">
+    <a class="site-brand" href="https://jamielab.org/" target="_blank" rel="noopener">
+      <span class="site-brand-chevron" aria-hidden="true">&rsaquo;</span>
+      <span>jamielab</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="site-nav-link" href="https://jamielab.org/blog/" target="_blank" rel="noopener">Writing</a>
+      <a class="site-nav-link" href="lab.html" aria-current="page">Lab</a>
+      <a class="site-nav-link" href="https://jamielab.org/projects/" target="_blank" rel="noopener">Work</a>
+      <a class="site-nav-link" href="https://jamielab.org/about/" target="_blank" rel="noopener">About</a>
+      <a class="site-nav-link" href="https://jamielab.org/assets/files/resume.pdf" target="_blank" rel="noopener" target="_blank" rel="noopener noreferrer">Résumé &#8599;</a>
+    </nav>
+    <div class="site-header-actions">
+      <label class="sr-only" for="theme-select">Color theme</label>
+      <select class="site-theme-picker" id="theme-select" data-theme-picker aria-label="Color theme">
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+      <button class="site-nav-toggle" type="button" aria-expanded="true" aria-controls="site-nav-drawer" hidden>
+        Menu
+      </button>
+    </div>
+  </div>
+  <div class="site-nav-drawer" id="site-nav-drawer">
+    <nav class="site-container site-nav-drawer-list" aria-label="Mobile navigation">
+      <a class="site-nav-link" href="https://jamielab.org/blog/" target="_blank" rel="noopener">Writing</a>
+      <a class="site-nav-link" href="lab.html" aria-current="page">Lab</a>
+      <a class="site-nav-link" href="https://jamielab.org/projects/" target="_blank" rel="noopener">Work</a>
+      <a class="site-nav-link" href="https://jamielab.org/about/" target="_blank" rel="noopener">About</a>
+      <a class="site-nav-link" href="https://jamielab.org/assets/files/resume.pdf" target="_blank" rel="noopener" target="_blank" rel="noopener noreferrer">Résumé &#8599;</a>
+    </nav>
+  </div>
+</header>
+    <main class="site-main" id="main-content">
+      <div class="site-container">
+        <header class="page-head">
+  <h1>Homelab</h1>
+  <p class="verse">I forged labs where LEDs cast their glow,<br />My Fort-Knox LAN kept every flow;<br />From Pi-holes to Tailscale’s stream,<br />tinkering at last became a dream!</p>
+</header>
+<section aria-labelledby="core-title">
+  <h2 id="core-title">Core services</h2>
+  <div class="rows">
+    <article class="row row--project">
+      <div class="row-main">
+        <div class="row-title"><h3>Dashboards</h3><span class="badge status status-active">active</span></div>
+        <p>Centralized network dashboards provide real-time status, traffic insights, and alerts for homelab devices and segments.</p>
+        <div class="card-meta"><span class="badge tag">pfsense</span><span class="badge tag">vlans</span><span class="badge tag">ruleset</span></div>
+        <div class="card-links"><a class="card-link" href="https://jamielab.org/notes/pfsense-rule-tuning/" target="_blank" rel="noopener">Firewall notes →</a></div>
+      </div>
+      <img class="row-thumb" src="../../../../../img/services.webp" alt="Dashboard listing the self-hosted services running in the homelab" width="1600" height="846" loading="lazy" decoding="async" />
+    </article>
+    <article class="row row--project">
+      <div class="row-main">
+        <div class="row-title"><h3>Tailscale mesh</h3><span class="badge status status-active">active</span></div>
+        <p>Exit node, subnet router, and a few devices on the Tailnet for remote admin and quick access to files on my home network.</p>
+        <div class="card-meta"><span class="badge tag">tailscale</span><span class="badge tag">wireguard</span><span class="badge tag">acl</span></div>
+        <div class="card-links"><a class="card-link" href="https://jamielab.org/notes/tailscale-subnet-routing/" target="_blank" rel="noopener">ACL plan →</a></div>
+      </div>
+      <img class="row-thumb" src="../../../../../img/network_topology_var.webp" alt="Homelab network diagram: firewall and managed switch linking a Raspberry Pi 4 Docker host, a Synology NAS, and client devices over VLANs and a WireGuard VPN" width="1024" height="1024" loading="lazy" decoding="async" />
+    </article>
+  </div>
+</section>
+<section class="section" aria-labelledby="mon-title">
+  <h2 id="mon-title">Monitoring and services</h2>
+  <div class="rows">
+    <article class="row row--project">
+      <div class="row-main">
+        <div class="row-title"><h3>Observability stack</h3><span class="badge status status-building">building</span></div>
+        <p>Prometheus + Grafana on a small VM; exporters on switches, APs, and Proxmox nodes.</p>
+        <div class="card-meta"><span class="badge tag">prometheus</span><span class="badge tag">grafana</span><span class="badge tag">proxmox</span></div>
+        <div class="card-links"><a class="card-link" href="https://jamielab.org/notes/prometheus-scrape-configs/" target="_blank" rel="noopener">Dashboards →</a></div>
+      </div>
+      <img class="row-thumb" src="../../../../../img/monitoring.webp" alt="Neon-lit desk with six monitors showing code, graphs and a security dashboard under a glowing SECURITY sign" width="838" height="1248" loading="lazy" decoding="async" />
+    </article>
+    <article class="row row--project">
+      <div class="row-main">
+        <div class="row-title"><h3>VaultWarden-Services VM</h3><span class="badge status status-building">building</span></div>
+        <p>Primary Docker host for VaultWarden (self-hosted password manager), with Unbound and a lightweight git/CI runner; all managed via IaC.</p>
+        <div class="card-meta"><span class="badge tag">docker</span><span class="badge tag">VaultWarden</span><span class="badge tag">dns</span></div>
+        <div class="card-links"><a class="card-link" href="https://jamielab.org/notes/vaultwarden-compose-template/" target="_blank" rel="noopener">Compose template →</a></div>
+      </div>
+      <img class="row-thumb" src="../../../../../img/fortinet.webp" alt="Illustration of red attack arrows hitting a Fortinet firewall appliance that guards a rack of servers and an admin console" width="1024" height="768" loading="lazy" decoding="async" />
+    </article>
+  </div>
+</section>
+      </div>
+    </main>
+    <footer class="site-footer">
+  <div class="site-container site-footer-inner">
+    <div class="site-footer-brand">jamielab.org &middot; Experiments. Networks. Homelab. Code.</div>
+    <div class="site-footer-links">
+      <a href="https://jamielab.org/feed.xml" target="_blank" rel="noopener">RSS</a>
+      <a href="https://github.com/jimjamscott22" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="lab.html">Lab</a>
+    </div>
+  </div>
+</footer>
+  </div>
+<!-- Terminal loading states (page transitions + async spinners) -->
+<script defer src="../../../../../assets/js/loader.js"></script>
+<!-- Base JS (optional but useful later) -->
+<script defer src="../../../../../assets/js/main.js"></script>
+<script defer src="../../../../../assets/js/code-copy.js"></script>
+<script defer src="../../../../../assets/js/back-to-top.js"></script>
+<!-- Theme picker JS (deferred to run after DOM is parsed) -->
+<script defer src="../../../../../assets/js/theme-picker.js"></script>
+<!-- Site data URLs -->
+<script>
+  window.siteDataUrl = "/assets/data/site-data.json?v=1798786700";
+  // Project admin API URL
+  window.projectAdminApiUrl = "";
+</script>
+<!-- Interactive Terminal -->
+<script defer src="../../../../../assets/js/terminal.js"></script>
+<script src="mock.js"></script></body>
+</html>

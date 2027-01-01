@@ -1217,7 +1217,6 @@ textarea[aria-invalid="true"],
 }
 
 @media (max-width: 640px) {
-
   .back-to-top {
     inset-block-end: var(--space-4);
     inset-inline-end: var(--space-4);

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JamieLab lab page mockups</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;font:15px/1.4 system-ui,sans-serif;background:#59645e;color:#141c18}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:8px 16px;background:#fff;color:#141c18}
+h1{font-size:16px;margin:0}
+.g{display:flex;flex-wrap:wrap;gap:4px}
+button{font:inherit;min-height:40px;padding:0 12px;border:1px solid transparent;border-radius:4px;background:none;color:#141c18;cursor:pointer}
+button:hover{background:#eef2ef}button[aria-pressed=true]{background:#141c18;color:#fff}
+:focus-visible{outline:2px solid #047857;outline-offset:2px}
+main{flex:1;min-height:0;overflow:auto;display:flex;min-width:0}
+iframe{border:0;height:100%;background:#fff;margin:0 auto;flex:none}
+</style></head><body>
+<header><h1>Lab page mockups</h1>
+<div class="g" id="pages" role="group" aria-label="Page"><button data-v="lab">Lab hub</button><button data-v="homelab">Homelab</button><button data-v="timeline">Timeline</button><button data-v="archive">Archive</button><button data-v="notes">Notes</button><button data-v="info">Info</button><button data-v="reference">Info page</button><button data-v="security">Security tools</button><button data-v="cve">CVE tracker</button><button data-v="tools">Tools</button><button data-v="playground">Playground</button></div>
+<div class="g" id="widths" role="group" aria-label="Width"><button data-v="100%">Full width</button><button data-v="1280px">1280px</button><button data-v="360px">360px</button></div>
+<div class="g" id="themes" role="group" aria-label="Theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></header>
+<main><iframe id="view" title="Mockup"></iframe></main>
+<script>
+{
+  const view = document.getElementById('view'), names = [...document.querySelectorAll('#pages button')].map(b => b.dataset.v);
+  const mark = (id, v) => document.querySelectorAll(`#${id} button`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+  let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  const open = p => { view.src = `${p}.html`; mark('pages', p); };
+  const width = w => { view.style.width = w; mark('widths', w); };
+  const paint = t => { theme = t; view.contentWindow.postMessage({ theme }, '*'); mark('themes', t); };
+  document.getElementById('pages').onclick = e => { const v = e.target.dataset.v; if (v) open(v); };
+  document.getElementById('widths').onclick = e => { const v = e.target.dataset.v; if (v) width(v); };
+  document.getElementById('themes').onclick = e => { const v = e.target.dataset.v; if (v) paint(v); };
+  addEventListener('message', e => {
+    if (e.source !== view.contentWindow) return;
+    if (names.includes(e.data?.page)) { mark('pages', e.data.page); view.contentWindow.postMessage({ theme }, '*'); }
+  });
+  const start = location.hash.slice(1);
+  width('100%'); mark('themes', theme); open(names.includes(start) ? start : 'lab');
+}
+</script></body></html>

@@ -575,12 +575,8 @@ Building secure systems and breaking them (ethically).
           <button class="cli-terminal-close" aria-label="Close terminal">&times;</button>
         </div>
         <div class="cli-terminal-body" id="cli-terminal-output">
-          <div class="cli-terminal-line">
-            <span class="term-accent">Welcome to JamieLab Terminal v1.0</span>
-          </div>
-          <div class="cli-terminal-line">
-            <span class="term-dim">Type 'help' for available commands</span>
-          </div>
+          <div class="cli-terminal-line"><span class="term-accent">Welcome to JamieLab Terminal v1.0</span></div>
+          <div class="cli-terminal-line"><span class="term-dim">Type 'help' for available commands</span></div>
           <div class="cli-terminal-line">&nbsp;</div>
         </div>
         <div class="cli-terminal-input-line">
