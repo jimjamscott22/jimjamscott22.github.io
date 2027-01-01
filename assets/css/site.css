@@ -2252,7 +2252,106 @@ mark {
   background: var(--color-warning-tint);
 }
 
-/* 31. Utilities */
+/* 31. Tools */
+.tools-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+@media (min-width: 820px) {
+  .tools-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.tools-grid .tool-card {
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  scroll-margin-block-start: 5.5rem;
+}
+.tools-grid h2 {
+  margin: 0;
+  font-size: var(--step-1);
+}
+.tools-grid .tool-card > p {
+  color: var(--color-text-muted);
+}
+.tools-grid :is(input, textarea, select) {
+  background: var(--color-bg);
+}
+.tool-controls {
+  display: grid;
+  gap: var(--space-4);
+}
+.checkbox-group {
+  display: grid;
+  gap: var(--space-2);
+}
+.checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  min-block-size: 2rem;
+}
+.tools-grid input:is([type="checkbox"], [type="range"]) {
+  accent-color: var(--color-accent);
+}
+.tools-grid input[type="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.tools-grid input[type="range"] {
+  width: 100%;
+}
+.output-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  align-items: start;
+}
+.output-box :is(input, textarea) {
+  font-family: var(--font-mono);
+}
+.ascii-output-container {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+}
+.ascii-pre {
+  width: 100%;
+  margin: 0;
+  padding: var(--space-3);
+  min-block-size: 6rem;
+  overflow-x: auto;
+  background: var(--color-code-bg);
+  color: var(--color-code-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font: 0.75rem/1.2 var(--font-mono);
+}
+.button-row {
+  display: flex;
+  gap: var(--space-2);
+}
+.hash-results {
+  display: grid;
+  gap: var(--space-2);
+}
+.hash-row {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  align-items: center;
+}
+.hash-row label {
+  margin: 0;
+}
+.hash-row input {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+}
+
+/* 32. Utilities */
 .hidden {
   display: none !important;
 }
@@ -2286,7 +2385,7 @@ kbd {
   font-family: var(--font-mono);
 }
 
-/* 32. Forced Colors & Reduced Motion */
+/* 33. Forced Colors & Reduced Motion */
 @media (forced-colors: active) {
   .site-nav-link[aria-current="page"] {
     border-block-end: 2px solid Highlight;
