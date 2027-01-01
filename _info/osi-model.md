@@ -6,6 +6,8 @@ date: 2026-02-15
 category: networking
 tags: [networking, osi, protocols]
 permalink: /info/osi-model/
+learning_paths: [understand-your-network]
+path_order: 1
 ---
 
 # OSI Model — The 7 Layers

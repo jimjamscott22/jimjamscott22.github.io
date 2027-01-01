@@ -108,7 +108,6 @@ tools.js: .copy-btn
 tools.js: [data-copy-pre]
 tools.js: [data-copy-textarea]
 tools.js: [data-copy]
-typewriter.js: #intro
 typewriter.js: .terminal-body
 wiki.js: #wiki-count
 wiki.js: #wiki-grid
@@ -130,4 +129,5 @@ terminal.js: #cli-terminal-output
 terminal.js: .cli-terminal-close
 theme-picker.js: [data-theme]
 toc.js: .toc-link
+typewriter.js: #intro
 typewriter.js: [data-typewriter-skip]

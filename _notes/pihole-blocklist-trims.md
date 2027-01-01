@@ -7,6 +7,8 @@ type: quick-note
 category: homelab
 tags: [dns, pihole, security]
 permalink: /notes/pihole-blocklist-trims/
+learning_paths: [understand-your-network]
+path_order: 3
 ---
 
 # Pi-hole Blocklist Trims

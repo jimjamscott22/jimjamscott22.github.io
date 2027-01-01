@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vaultwarden post (mockup)</title>
+<link rel="stylesheet" href="../../../../assets/css/tokens.css"><link rel="stylesheet" href="../../../../assets/css/site.css"><link rel="stylesheet" href="../../../../assets/css/syntax.css"><link rel="stylesheet" href="pages.css"><script src="mock.js"></script></head>
+<body><a class="skip-link" href="#main-content">Skip to content</a><div class="site-shell">
+<header class="site-header"><div class="site-container site-header-inner"><a class="site-brand" href="home.html"><span class="site-brand-chevron" aria-hidden="true">›</span><span>jamielab</span></a>
+<nav class="site-nav" aria-label="Primary"><a class="site-nav-link" href="blog.html" aria-current=page>Writing</a><a class="site-nav-link" href="/lab/">Lab</a><a class="site-nav-link" href="projects.html">Work</a><a class="site-nav-link" href="about.html">About</a><a class="site-nav-link" href="/resume">Résumé ↗</a></nav><div class="site-header-actions"><select class="site-theme-picker" id="theme-select" aria-label="Color theme"><option>System</option><option value="light">Light</option><option value="dark">Dark</option></select><button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-drawer">Menu</button></div></div>
+<div class="site-nav-drawer" id="site-nav-drawer" hidden><nav class="site-container site-nav-drawer-list" aria-label="Mobile navigation"><a class="site-nav-link" href="blog.html" aria-current=page>Writing</a><a class="site-nav-link" href="/lab/">Lab</a><a class="site-nav-link" href="projects.html">Work</a><a class="site-nav-link" href="about.html">About</a><a class="site-nav-link" href="/resume">Résumé ↗</a></nav></div></header>
+<main class="site-main" id="main-content"><div class="site-container"><a class="crumb" href="blog.html">← All posts</a><header class="page-head"><h1>Self-Hosting Vaultwarden on a Raspberry Pi (With a Disaster-Recovery Fallback)</h1><p class="lead">Self-hosting a Bitwarden-compatible password manager on a Raspberry Pi 5, with a warm-standby second Pi as a disaster-recovery fallback.</p><div class="card-meta"><span class="meta">2026-01-18, 4 min read</span><a class="badge tag" href="blog.html">homelab</a><a class="badge tag" href="blog.html">security</a><a class="badge tag" href="blog.html">self-hosting</a></div></header>
+<div class="read"><aside class="aside"><details class="toc" open><summary>On this page</summary><ol class="toc-list"><li><a class="toc-link toc-active" href="#why-i-self-host-my-password-manager">Why I Self-Host My Password Manager</a></li><li><a class="toc-link" href="#architecture-overview">Architecture Overview</a></li><li><a class="toc-link" href="#why-vaultwarden">Why Vaultwarden?</a></li><li><a class="toc-link" href="#primary-deployment-headless-pi">Primary Deployment (Headless Pi)</a></li><li><a class="toc-link" href="#https-with-caddy">HTTPS With Caddy</a></li><li><a class="toc-link" href="#backup-strategy">Backup Strategy</a></li><li><a class="toc-link" href="#fallback-node-warm-standby">Fallback Node (Warm Standby)</a></li><li><a class="toc-link" href="#disaster-recovery-procedure">Disaster Recovery Procedure</a></li><li><a class="toc-link" href="#why-this-design-works">Why This Design Works</a></li><li><a class="toc-link" href="#lessons-learned">Lessons Learned</a></li><li><a class="toc-link" href="#final-thoughts">Final Thoughts</a></li></ol></details></aside><article class="post-body"><h2 id="why-i-self-host-my-password-manager">Why I Self-Host My Password Manager</h2>
+<p>Password managers sit at the very center of modern digital life. They don’t just store passwords — they store identity, trust, and access. Relying entirely on a third party for that role is convenient, but it also creates a single external point of failure I don’t control.</p>
+<p>This project documents how I self-host Vaultwarden (a lightweight Bitwarden-compatible server) on a Raspberry Pi 5, and how I designed a clean disaster-recovery fallback using a second Pi. The goal wasn’t novelty — it was reliability, security, and recoverability.</p>
+<p>This post doubles as both a guide and a recovery runbook.</p>
+<hr />
+<h2 id="architecture-overview">Architecture Overview</h2>
+<h3 id="primary-node-always-on">Primary Node (Always On)</h3>
+<ul>
+<li>Raspberry Pi 5 (headless, Ethernet)</li>
+<li>Docker + docker-compose</li>
+<li>Vaultwarden bound to localhost</li>
+<li>HTTPS enforced via Caddy</li>
+<li>Local DNS via Pi-hole</li>
+<li>Persistent data stored outside the container</li>
+</ul>
+<h3 id="secondary-node-fallback">Secondary Node (Fallback)</h3>
+<ul>
+<li>Raspberry Pi 5 (desktop Pi with 1 TB M.2 SSD)</li>
+<li>Vaultwarden installed but stopped</li>
+<li>Receives encrypted backups</li>
+<li>Can be promoted to primary in minutes</li>
+</ul>
+<p>Only one Vaultwarden instance runs at a time to avoid database corruption.</p>
+<hr />
+<h2 id="why-vaultwarden">Why Vaultwarden?</h2>
+<p>Vaultwarden is a community-maintained, Rust-based implementation of the Bitwarden server. Compared to the official server, it is:</p>
+<ul>
+<li>Extremely lightweight (ideal for ARM devices)</li>
+<li>Fully compatible with Bitwarden clients</li>
+<li>Easier to self-host securely</li>
+<li>Actively maintained</li>
+</ul>
+<p>For single-user or small homelab use, it’s an excellent fit.</p>
+<hr />
+<h2 id="primary-deployment-headless-pi">Primary Deployment (Headless Pi)</h2>
+<h3 id="directory-layout">Directory Layout</h3>
+<div class="highlight"><pre><code>/opt/vaultwarden/
+├── docker-compose.yml
+└── data/
+    ├── db.sqlite3
+    ├── attachments/
+    └── config/
+</code></pre></div>
+<p>Only /opt/vaultwarden/data is backed up. Everything else is reproducible.</p>
+<hr />
+<h3 id="docker-compose-configuration">Docker Compose Configuration</h3>
+<div class="highlight"><pre><code>version: &quot;3.8&quot;
+
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    volumes:
+      - /opt/vaultwarden/data:/data
+    ports:
+      - &quot;127.0.0.1:8080:80&quot;
+    environment:
+      WEBSOCKET_ENABLED: &quot;true&quot;
+      ADMIN_TOKEN: &quot;${ADMIN_TOKEN}&quot;
+</code></pre></div>
+<p>Key decisions:</p>
+<ul>
+<li>Vaultwarden is bound to localhost only</li>
+<li>No direct LAN exposure</li>
+<li>Secrets live in an .env file</li>
+<li>Automatic restart after reboot</li>
+</ul>
+<hr />
+<h3 id="admin-token-amp-hardening">Admin Token &amp; Hardening</h3>
+<p>Vaultwarden’s admin interface is disabled by default. I explicitly enable it using a strong token:</p>
+<div class="highlight"><pre><code>openssl rand -base64 48
+</code></pre></div>
+<p>This token is required to disable signups and manage security settings.</p>
+<hr />
+<h2 id="https-with-caddy">HTTPS With Caddy</h2>
+<p>Vaultwarden never handles TLS directly. Caddy acts as the HTTPS front door.</p>
+<h3 id="caddyfile">Caddyfile</h3>
+<div class="highlight"><pre><code>vaultwarden.local {
+    reverse_proxy 127.0.0.1:8080
+}
+</code></pre></div>
+<p>This enforces HTTPS, isolates Vaultwarden from the network, and simplifies future expansion.</p>
+<p>Local DNS (via Pi-hole) maps vaultwarden.local to the Pi’s IP.</p>
+<hr />
+<h2 id="backup-strategy">Backup Strategy</h2>
+<p>MicroSD cards are convenient — and eventually unreliable. I treat the OS as replaceable and the data as sacred.</p>
+<h3 id="what-gets-backed-up">What Gets Backed Up</h3>
+<div class="highlight"><pre><code>/opt/vaultwarden/data/
+</code></pre></div>
+<p>This includes:</p>
+<ul>
+<li>The SQLite database</li>
+<li>Attachments</li>
+<li>Configuration metadata</li>
+</ul>
+<p>No disk images. No container layers.</p>
+<hr />
+<h3 id="manual-backup-rsync">Manual Backup (rsync)</h3>
+<div class="highlight"><pre><code>rsync -av /opt/vaultwarden/data/ user@desktop-pi:/srv/backups/vaultwarden/
+</code></pre></div>
+<p>This runs over SSH and is easy to automate later with cron.</p>
+<hr />
+<h2 id="fallback-node-warm-standby">Fallback Node (Warm Standby)</h2>
+<p>The desktop Pi mirrors the primary configuration but remains offline.</p>
+<h3 id="fallback-docker-compose">Fallback Docker Compose</h3>
+<div class="highlight"><pre><code>version: &quot;3.8&quot;
+
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    volumes:
+      - /opt/vaultwarden/data:/data
+    ports:
+      - &quot;127.0.0.1:8080:80&quot;
+    environment:
+      WEBSOCKET_ENABLED: &quot;true&quot;
+      ADMIN_TOKEN: &quot;${ADMIN_TOKEN}&quot;
+</code></pre></div>
+<p>Identical configuration means no reconfiguration under stress and no client re-enrollment.</p>
+<hr />
+<h2 id="disaster-recovery-procedure">Disaster Recovery Procedure</h2>
+<p>If the primary Pi fails:</p>
+<ol>
+<li>
+<p>Restore the latest backup:</p>
+<div class="highlight"><pre><code>rsync -av user@desktop-pi:/srv/backups/vaultwarden/ /opt/vaultwarden/data/
+</code></pre></div>
+</li>
+<li>
+<p>Start Vaultwarden:</p>
+<div class="highlight"><pre><code>cd /opt/vaultwarden &amp;&amp; docker-compose up -d
+</code></pre></div>
+</li>
+<li>
+<p>Update DNS so vaultwarden.local points to the desktop Pi.</p>
+</li>
+<li>
+<p>Clients reconnect automatically.</p>
+</li>
+</ol>
+<p>Recovery time is measured in minutes.</p>
+<hr />
+<h2 id="why-this-design-works">Why This Design Works</h2>
+<ul>
+<li>No split-brain risk (single active instance)</li>
+<li>Fast recovery using SQLite + Docker</li>
+<li>Hardware-independent restores</li>
+<li>Security preserved end-to-end</li>
+<li>Easy to test periodically</li>
+</ul>
+<hr />
+<h2 id="lessons-learned">Lessons Learned</h2>
+<ul>
+<li>Infrastructure should be boring, not clever</li>
+<li>Backups are useless without restore tests</li>
+<li>Bind mounts beat full-disk images</li>
+<li>Planning recovery ahead of time reduces stress dramatically</li>
+</ul>
+<hr />
+<div class="image-gallery">
+  <figure>
+    <img src="../../../../img/nas_part2.webp" alt="Diagram of a Raspberry Pi running Nextcloud, an NFS server and an rsync cron job that copies the data disk to a separate backup disk" width="632" height="311" loading="lazy" decoding="async" />
+    <figcaption>Backup architecture overview</figcaption>
+  </figure>
+  <figure>
+    <img src="../../../../img/Find-Failed-SSH-Logins.webp" alt="Terminal output of grep on /var/log/auth.log showing repeated failed SSH passwords for root and admin from two LAN addresses" width="800" height="415" loading="lazy" decoding="async" />
+    <figcaption>Finding failed logins</figcaption>
+  </figure>
+</div>
+<h2 id="final-thoughts">Final Thoughts</h2>
+<p>Self-hosting a password manager isn’t about distrust — it’s about ownership. Ownership of data, uptime, and recovery. This setup ensures that even if hardware fails, my digital identity doesn’t disappear with it.</p>
+<p>If I never need the fallback Pi, that’s success.<br />
+If I do, I’ll be glad I treated resilience as a first-class feature.</p>
+</article></div>
+<section class="section"><h2>Related posts</h2><div class="card-grid card-grid--3"><article class="card"><header class="card-header"><h3><a href="/x">Tailscale vs WireGuard vs Cloudflare Tunnel for Homelabs</a></h3></header><p>Tailscale, WireGuard, or Cloudflare Tunnel? Compare the three ways to reach your homelab remotely without port forwarding, and pick the right one.</p><div class="card-links"><span class="meta">2026-10-04</span></div></article><article class="card"><header class="card-header"><h3><a href="/x">Backing Up a Raspberry Pi Home Directory (Without Hoarding 15 GB Forever)</a></h3></header><p>How I swapped a sloppy 15 GB copy of my Raspberry Pi home directory for a 4.6 GB timestamped tar.gz on an external drive, skipping caches and the trash.</p><div class="card-links"><span class="meta">2026-01-17</span></div></article><article class="card"><header class="card-header"><h3><a href="/x">Setting up Nginx on a Linux Server</a></h3></header><p>Set up Nginx as a reverse proxy on Ubuntu: install it, forward traffic to a local app like FastAPI, test the config, and add free HTTPS with Let&#x27;s Encrypt.</p><div class="card-links"><span class="meta">2026-01-07</span></div></article></div></section></div></main>
+<footer class="site-footer"><div class="site-container site-footer-inner"><div class="site-footer-brand">jamielab.org · Experiments. Networks. Homelab. Code.</div><div class="site-footer-links"><a href="/feed">RSS</a><a href="/gh">GitHub</a><a href="/lab/">Lab</a></div></div></footer></div></body></html>

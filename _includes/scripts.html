@@ -57,11 +57,11 @@
     const styles = getComputedStyle(document.documentElement);
     const tok = (name, fallback) => styles.getPropertyValue(name).trim() || fallback;
     const isLight = document.documentElement.dataset.theme === 'light';
-    const bg = tok('--color-bg', isLight ? '#f7f8f7' : '#0b0f12');
-    const surface = tok('--color-surface', isLight ? '#ffffff' : '#12181d');
-    const raised = tok('--color-surface-raised', isLight ? '#eef2ef' : '#192229');
+    const bg = tok('--color-bg', isLight ? '#e4e9e5' : '#0b0f12');
+    const surface = tok('--color-surface', isLight ? '#eff2ef' : '#12181d');
+    const raised = tok('--color-surface-raised', isLight ? '#d9e1db' : '#192229');
     const text = tok('--color-text', isLight ? '#141c18' : '#e6edf3');
-    const accent = tok('--color-accent', isLight ? '#047857' : '#10b981');
+    const accent = tok('--color-accent', isLight ? '#04694d' : '#10b981');
     const border = tok('--color-border-strong', accent);
 
     return {

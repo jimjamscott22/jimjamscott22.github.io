@@ -16,6 +16,7 @@
 
     siteNavToggle.hidden = false;
     setDrawerOpen(false);
+    document.documentElement.classList.add("nav-ready");
 
     siteNavToggle.addEventListener("click", () => {
       const isOpen = siteNavToggle.getAttribute("aria-expanded") === "true";

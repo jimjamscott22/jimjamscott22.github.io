@@ -1,0 +1,2 @@
+{%- assign __words = include.content | strip_html | split: " " | size -%}
+{{ __words | plus: 199 | divided_by: 200 }} min
