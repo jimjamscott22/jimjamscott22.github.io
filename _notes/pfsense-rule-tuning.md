@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: reference
 title: pfSense Rule Tuning
 description: "A pfSense firewall runbook: tuning and ordering rules, performance tweaks, common issues, verification steps, and a rollback plan for the homelab."
 date: 2024-11-05
@@ -8,11 +8,6 @@ category: networking
 tags: [firewall, pfsense, security]
 permalink: /notes/pfsense-rule-tuning/
 ---
-
-# pfSense Rule Tuning
-
-**Date:** 2024-11-05  
-**Type:** Runbook
 
 ## Overview
 

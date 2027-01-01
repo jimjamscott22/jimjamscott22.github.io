@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: reference
 title: Prometheus Scrape Configs
 description: "A Prometheus scrape-config checklist for the homelab: a basic template, common exporters, service discovery, relabeling examples, and validation steps."
 date: 2024-08-14
@@ -8,11 +8,6 @@ category: homelab
 tags: [monitoring, prometheus]
 permalink: /notes/prometheus-scrape-configs/
 ---
-
-# Prometheus Scrape Configs
-
-**Date:** 2024-08-14  
-**Type:** Checklist
 
 ## Overview
 

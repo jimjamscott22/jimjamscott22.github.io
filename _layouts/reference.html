@@ -1,0 +1,22 @@
+---
+layout: default
+---
+{% if page.collection == "notes" %}<a class="crumb" href="{{ '/notes/' | relative_url }}">← All notes</a>{% else %}<a class="crumb" href="{{ '/info/' | relative_url }}">← All reference pages</a>{% endif %}
+<article>
+  <header class="page-head">
+    <h1>{{ page.title }}</h1>
+    <p class="lead">{{ page.description }}</p>
+  </header>
+  <div class="read">
+    <aside class="aside" aria-label="Page details">
+      <dl>
+        <dt>{% if page.collection == "notes" %}Date{% else %}Updated{% endif %}</dt><dd>{{ page.date | date: "%B %-d, %Y" }}</dd>
+        {% if page.type %}<dt>Type</dt><dd>{{ page.type | replace: "-", " " | capitalize }}</dd>{% endif %}
+        <dt>Topics</dt><dd>{% include tag-list.html tags=page.tags %}</dd>
+      </dl>
+      {% include toc.html content=content %}
+    </aside>
+    <div class="post-body">{% include prose.html content=content %}</div>
+  </div>
+</article>
+<script defer src="{{ '/assets/js/toc.js' | relative_url }}"></script>

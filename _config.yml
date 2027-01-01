@@ -57,8 +57,8 @@ defaults:
   - scope:
       type: notes
     values:
-      layout: default
-      legacy_styles: true
+      layout: reference
+      legacy_styles: false
 
   - scope:
       type: projects
