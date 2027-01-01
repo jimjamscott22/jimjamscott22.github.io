@@ -312,8 +312,6 @@ function createEditor(host, initialCode, lang) {
         languageConf.of(languageExtension(lang)),
         syntaxHighlighting(cyberHighlight, { fallback: true }),
         keymap.of([
-          ...defaultKeymap,
-          indentWithTab,
           {
             key: 'Mod-Enter',
             run: () => {
@@ -328,7 +326,10 @@ function createEditor(host, initialCode, lang) {
               return true;
             },
             preventDefault: true
-          }
+          },
+          // After ours: the defaults also bind Mod-Enter, and the first match wins
+          ...defaultKeymap,
+          indentWithTab
         ]),
         EditorView.updateListener.of((update) => {
           if (update.docChanged) {
@@ -368,7 +369,7 @@ function executeJavaScript(code) {
           clearTimeout(timeoutId);
           window.removeEventListener('message', messageHandler);
           document.body.removeChild(iframe);
-          reject(new Error(event.data.message));
+          reject(Object.assign(new Error(event.data.message), { output: output.join('\n') }));
         } else if (event.data.type === 'done') {
           clearTimeout(timeoutId);
           window.removeEventListener('message', messageHandler);
@@ -503,7 +504,11 @@ sys.stderr = sys.__stderr__
       executionTime: (endTime - startTime).toFixed(2)
     };
   } catch (error) {
+    let stdout = '';
+    let stderr = '';
     try {
+      stdout = state.pyodide.runPython('sys.stdout.getvalue()');
+      stderr = state.pyodide.runPython('sys.stderr.getvalue()');
       state.pyodide.runPython(`
 sys.stdout = sys.__stdout__
 sys.stderr = sys.__stderr__
@@ -511,7 +516,10 @@ sys.stderr = sys.__stderr__
     } catch (e) {
       // Ignore cleanup errors
     }
-    throw error;
+    // Pyodide prints the traceback to sys.stderr, which we redirect, leaving error.message empty.
+    // Drop its own frames so the trace starts at the user's code.
+    const trace = (error.message || stderr).replace(/(Traceback[^\n]*\n)[\s\S]*?(?= {2}File "<exec>")/, '$1');
+    throw Object.assign(new Error(trace.trim()), { output: stdout });
   }
 }
 
@@ -660,6 +668,9 @@ async function runCode() {
 
   } catch (error) {
     clearOutput();
+    if (error.output) {
+      error.output.trimEnd().split('\n').forEach(line => appendOutput(line));
+    }
     appendOutput('Error: ' + error.message, 'error');
   } finally {
     setRunning(false);
