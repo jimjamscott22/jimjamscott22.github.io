@@ -1947,7 +1947,14 @@ mark {
   margin-block-end: var(--space-3);
 }
 
-/* 25. Utilities */
+/* 25. Homelab */
+.verse {
+  font-size: var(--step-1);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* 26. Utilities */
 .hidden {
   display: none !important;
 }
@@ -1981,7 +1988,7 @@ kbd {
   font-family: var(--font-mono);
 }
 
-/* 26. Forced Colors & Reduced Motion */
+/* 27. Forced Colors & Reduced Motion */
 @media (forced-colors: active) {
   .site-nav-link[aria-current="page"] {
     border-block-end: 2px solid Highlight;
