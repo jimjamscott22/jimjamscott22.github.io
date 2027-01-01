@@ -69,8 +69,8 @@ defaults:
   - scope:
       type: info
     values:
-      layout: default
-      legacy_styles: true
+      layout: reference
+      legacy_styles: false
 
 # Giscus Comments Configuration
 giscus:

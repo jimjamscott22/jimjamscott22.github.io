@@ -51,9 +51,9 @@ document.addEventListener('DOMContentLoaded', function() {
   filterButtons.forEach(function(btn) {
     btn.addEventListener('click', function() {
       document.querySelectorAll('.info-filter-btn[data-category]').forEach(function(b) {
-        b.classList.remove('active');
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
       });
-      this.classList.add('active');
       activeCategory = this.dataset.category;
       applyFilters();
     });

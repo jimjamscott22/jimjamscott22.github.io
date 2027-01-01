@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: reference
 title: Git Commands Cheat Sheet
 description: "A Git commands cheat sheet: setup, branching, merging, rebasing, remotes, stashing, and undoing mistakes, organized as a quick reference with examples."
 date: 2026-02-15
@@ -7,10 +7,6 @@ category: programming
 tags: [git, version-control, tools]
 permalink: /info/git-commands/
 ---
-
-# Git Commands Cheat Sheet
-
-**Category:** Programming | **Updated:** 2026-02-15
 
 Git is a distributed version control system that tracks changes in source code during software development. This cheat sheet covers essential Git commands organized by workflow, from basic operations to advanced techniques.
 

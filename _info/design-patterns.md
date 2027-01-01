@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: reference
 title: Software Design Patterns
 description: "A software design patterns reference covering creational, structural, and behavioral patterns like Singleton, Factory, Builder, and Observer, with examples."
 date: 2026-02-15
@@ -7,10 +7,6 @@ category: programming
 tags: [design-patterns, oop, software-engineering]
 permalink: /info/design-patterns/
 ---
-
-# Software Design Patterns
-
-**Category:** Programming | **Updated:** 2026-02-15
 
 Design patterns are reusable solutions to common problems in software design. They represent best practices refined over time by experienced developers. This reference covers the classic Gang of Four (GoF) patterns organized by type: Creational, Structural, and Behavioral.
 
@@ -43,17 +39,17 @@ Design patterns are reusable solutions to common problems in software design. Th
 
 ---
 
-# Creational Patterns
+## Creational Patterns
 
 Patterns for object creation mechanisms, increasing flexibility and reuse.
 
 ---
 
-## Singleton
+### Singleton
 
 **Intent**: Ensure a class has only one instance and provide global access to it.
 
-### Use Cases
+#### Use Cases
 
 - Database connections
 - Configuration managers
@@ -61,7 +57,7 @@ Patterns for object creation mechanisms, increasing flexibility and reuse.
 - Thread pools
 - Caches
 
-### Implementation (Python)
+#### Implementation (Python)
 
 ```python
 class Singleton:
@@ -87,7 +83,7 @@ db2 = DatabaseConnection()
 print(db1 is db2)  # True - same instance
 ```
 
-### Implementation (Java)
+#### Implementation (Java)
 
 ```java
 public class Singleton {
@@ -124,7 +120,7 @@ public class ThreadSafeSingleton {
 }
 ```
 
-### Pros & Cons
+#### Pros & Cons
 
 ✅ Controlled access to sole instance  
 ✅ Reduced namespace pollution  
@@ -136,17 +132,17 @@ public class ThreadSafeSingleton {
 
 ---
 
-## Factory Method
+### Factory Method
 
 **Intent**: Define an interface for creating objects, but let subclasses decide which class to instantiate.
 
-### Use Cases
+#### Use Cases
 
 - Framework libraries
 - When class can't anticipate object types to create
 - Delegating responsibility to helper subclasses
 
-### Implementation (Python)
+#### Implementation (Python)
 
 ```python
 from abc import ABC, abstractmethod
@@ -181,7 +177,7 @@ print(dog.speak())  # Woof!
 print(cat.speak())  # Meow!
 ```
 
-### Implementation (Java)
+#### Implementation (Java)
 
 ```java
 interface Animal {
@@ -224,17 +220,17 @@ class CatFactory extends AnimalFactory {
 
 ---
 
-## Abstract Factory
+### Abstract Factory
 
 **Intent**: Provide an interface for creating families of related or dependent objects without specifying concrete classes.
 
-### Use Cases
+#### Use Cases
 
 - UI toolkits (Windows, Mac, Linux)
 - Database drivers (MySQL, PostgreSQL)
 - Cross-platform applications
 
-### Implementation (Python)
+#### Implementation (Python)
 
 ```python
 from abc import ABC, abstractmethod
@@ -312,17 +308,17 @@ create_ui(factory)
 
 ---
 
-## Builder
+### Builder
 
 **Intent**: Separate construction of complex object from its representation, allowing same construction process to create different representations.
 
-### Use Cases
+#### Use Cases
 
 - Complex object construction with many optional parameters
 - Immutable objects
 - Step-by-step construction
 
-### Implementation (Python)
+#### Implementation (Python)
 
 ```python
 class Pizza:
@@ -378,7 +374,7 @@ pizza = (PizzaBuilder()
 print(pizza)  # large pizza with cheese, pepperoni, mushrooms
 ```
 
-### Implementation (Java)
+#### Implementation (Java)
 
 ```java
 public class User {
@@ -438,17 +434,17 @@ User user = new User.UserBuilder("John", "Doe")
 
 ---
 
-## Prototype
+### Prototype
 
 **Intent**: Specify kinds of objects to create using prototypical instance, and create new objects by copying this prototype.
 
-### Use Cases
+#### Use Cases
 
 - Object creation is expensive
 - Avoid subclasses of object creator
 - Keep number of classes minimal
 
-### Implementation (Python)
+#### Implementation (Python)
 
 ```python
 import copy
@@ -486,23 +482,23 @@ print(clone)     # Circle at (10, 0) - blue, radius: 5
 
 ---
 
-# Structural Patterns
+## Structural Patterns
 
 Patterns for assembling objects and classes into larger structures.
 
 ---
 
-## Adapter
+### Adapter
 
 **Intent**: Convert interface of a class into another interface clients expect. Allows classes with incompatible interfaces to work together.
 
-### Use Cases
+#### Use Cases
 
 - Legacy code integration
 - Third-party library adaptation
 - Interface standardization
 
-### Implementation (Python)
+#### Implementation (Python)
 
 ```python
 # Existing interface (Adaptee)
@@ -549,17 +545,17 @@ print(f"Voltage: {adapter.voltage()}V")  # 120V
 
 ---
 
-## Decorator
+### Decorator
 
 **Intent**: Attach additional responsibilities to object dynamically. Provides flexible alternative to subclassing for extending functionality.
 
-### Use Cases
+#### Use Cases
 
 - Add responsibilities to individual objects
 - Withdraw responsibilities
 - Avoid explosion of subclasses
 
-### Implementation (Python)
+#### Implementation (Python)
 
 ```python
 from abc import ABC, abstractmethod
@@ -617,17 +613,17 @@ print(f"{coffee_deluxe.description()}: ${coffee_deluxe.cost()}")
 
 ---
 
-## Facade
+### Facade
 
 **Intent**: Provide unified interface to set of interfaces in subsystem. Defines higher-level interface that makes subsystem easier to use.
 
-### Use Cases
+#### Use Cases
 
 - Simplify complex subsystems
 - Layer system design
 - Decouple subsystem from clients
 
-### Implementation (Python)
+#### Implementation (Python)
 
 ```python
 # Complex subsystem classes
@@ -671,18 +667,18 @@ computer.start()
 
 ---
 
-## Proxy
+### Proxy
 
 **Intent**: Provide surrogate or placeholder for another object to control access to it.
 
-### Types
+#### Types
 
 - **Virtual Proxy**: Lazy initialization
 - **Protection Proxy**: Access control
 - **Remote Proxy**: Remote object representation
 - **Smart Proxy**: Additional actions when accessing object
 
-### Implementation (Python)
+#### Implementation (Python)
 
 ```python
 from abc import ABC, abstractmethod
@@ -725,23 +721,23 @@ image.display()
 
 ---
 
-# Behavioral Patterns
+## Behavioral Patterns
 
 Patterns for algorithms and assignment of responsibilities between objects.
 
 ---
 
-## Observer
+### Observer
 
 **Intent**: Define one-to-many dependency so when one object changes state, all dependents are notified and updated automatically.
 
-### Use Cases
+#### Use Cases
 
 - Event handling systems
 - MVC frameworks
 - Pub/sub systems
 
-### Implementation (Python)
+#### Implementation (Python)
 
 ```python
 from abc import ABC, abstractmethod
@@ -798,17 +794,17 @@ subject.state = "State A"
 
 ---
 
-## Strategy
+### Strategy
 
 **Intent**: Define family of algorithms, encapsulate each one, and make them interchangeable. Strategy lets algorithm vary independently from clients.
 
-### Use Cases
+#### Use Cases
 
 - Multiple algorithms for same task
 - Conditional statements with many branches
 - Different behavior variants
 
-### Implementation (Python)
+#### Implementation (Python)
 
 ```python
 from abc import ABC, abstractmethod
@@ -868,18 +864,18 @@ cart.checkout()  # Paid $1025 with PayPal
 
 ---
 
-## Command
+### Command
 
 **Intent**: Encapsulate request as object, allowing parameterization of clients with different requests, queuing, logging, and undoable operations.
 
-### Use Cases
+#### Use Cases
 
 - Undo/redo functionality
 - Transaction systems
 - Macro recording
 - Job queues
 
-### Implementation (Python)
+#### Implementation (Python)
 
 ```python
 from abc import ABC, abstractmethod
@@ -946,11 +942,11 @@ remote.undo_last()                 # Light is ON (undo off)
 
 ---
 
-## Iterator
+### Iterator
 
 **Intent**: Provide way to access elements of aggregate object sequentially without exposing underlying representation.
 
-### Implementation (Python)
+#### Implementation (Python)
 
 ```python
 class Book:
@@ -994,11 +990,11 @@ for book in collection:
 
 ---
 
-## State
+### State
 
 **Intent**: Allow object to alter behavior when internal state changes. Object will appear to change its class.
 
-### Implementation (Python)
+#### Implementation (Python)
 
 ```python
 from abc import ABC, abstractmethod
@@ -1034,11 +1030,11 @@ phone.press_button()  # Phone is locked. Unlocking...
 
 ---
 
-## Template Method
+### Template Method
 
 **Intent**: Define skeleton of algorithm in operation, deferring some steps to subclasses. Lets subclasses redefine certain steps without changing algorithm structure.
 
-### Implementation (Python)
+#### Implementation (Python)
 
 ```python
 from abc import ABC, abstractmethod
@@ -1103,11 +1099,11 @@ csv_miner.mine("data.csv")
 
 ---
 
-## Chain of Responsibility
+### Chain of Responsibility
 
 **Intent**: Avoid coupling sender of request to receiver by giving more than one object chance to handle request. Chain receiving objects and pass request along chain until object handles it.
 
-### Implementation (Python)
+#### Implementation (Python)
 
 ```python
 from abc import ABC, abstractmethod

@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: reference
 title: Java Basics
 description: "Java basics for beginners: syntax, primitive types, variables, strings, operators, control flow, arrays, and classes and objects, with short code examples."
 date: 2026-05-22
@@ -7,10 +7,6 @@ category: programming
 tags: [java, basics, syntax, oop, reference]
 permalink: /info/java-basics/
 ---
-
-# Java Basics
-
-**Category:** Programming | **Updated:** 2026-05-22
 
 A reference for the core Java language: types, syntax, classes, control flow, and the conventions you'll use in every program.
 

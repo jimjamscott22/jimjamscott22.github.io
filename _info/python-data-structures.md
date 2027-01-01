@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: reference
 title: Python Data Structures
 description: "Python data structures compared: list, tuple, set, dict, deque, namedtuple, and dataclass, with a quick-reference table, use cases, and complexity notes."
 date: 2026-02-15
@@ -7,10 +7,6 @@ category: programming
 tags: [python, data-structures]
 permalink: /info/python-data-structures/
 ---
-
-# Python Data Structures
-
-**Category:** Programming | **Updated:** 2026-02-15
 
 Python provides a rich set of built-in data structures that are fundamental to writing efficient code. Understanding their characteristics, performance, and use cases is essential for every Python developer.
 
