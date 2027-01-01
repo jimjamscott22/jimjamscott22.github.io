@@ -10,10 +10,10 @@
 ## Learned Workspace Facts
 
 - Jekyll site hosted on GitHub Pages at jamielab.org (repo: jimjamscott22/jimjamscott22.github.io); uses kramdown as the Markdown processor.
-- CSS architecture: `base.css` owns structure, layout, and typography; `theme-*.css` files own colour variables; `custom.css` holds the default (cyber-lab) theme overrides. Keep this split clean when editing styles.
-- Default theme is `theme-cyber-lab.css` (green-on-black CRT aesthetic). Other themes: `theme-enhanced-matrix.css`, `theme-soft-matrix.css`, `theme-neon-terminal.css`, `theme-light-terminal.css`. Theme is swapped at runtime via `assets/js/theme-switcher.js`.
-- Content collections: `_posts/`, `_notes/`, `_projects/`, `_info/`. Layout template is `_layouts/default.html`; post layout is `_layouts/post.html`.
+- CSS architecture: `tokens.css` owns all colors, sizes and motion values; `site.css` owns layout, typography and components using tokens only; `syntax.css` and `print.css` cover code and print. Keep this split clean when editing styles.
+- Themes: `light` and `dark` follow the OS by default; `amber` and `solarized` are opt-in. All are `data-theme` blocks in `tokens.css`, switched by `assets/js/theme-picker.js` and saved in `localStorage["jl-theme"]`. Details are in `THEMES.md`; run `bin/contrast-check` after color changes.
+- Content collections: `_posts/`, `_notes/`, `_projects/`, `_info/`. Layouts are in `_layouts/` (`default`, `post`, `project`, `reference`), built from partials in `_includes/`.
 - Mermaid.js loaded via CDN for diagrams; Giscus used for comments; interactive CLI terminal via `assets/js/terminal.js`.
-- Approved readability design direction: glow reserved for headings and UI chrome only (not body prose); scanlines and noise overlays reduced to near-invisible; no `text-shadow` on body, nav panel, or terminal frame.
-- Approved readability design direction: body prose uses a proportional system font (`system-ui, -apple-system, 'Segoe UI', sans-serif`); monospace kept for code blocks, nav links, badges, timestamps, and all UI chrome.
-- Approved readability design direction: full syntax highlighting for code blocks using cyber palette — green for commands/functions, amber for flags/operators, orange for strings, cyan for keywords, dimmed italic for comments.
+- Approved design direction is Field Lab (`docs/redesign/design/`): no CRT frame, scanlines, noise, glow or typewriter effects.
+- Body prose and headings use a proportional system font; monospace is kept for code blocks, nav links, badges, metadata and other UI labels.
+- Code blocks have full syntax highlighting, colored per theme through the `--color-code-*` tokens, with dimmed italic comments.

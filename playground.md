@@ -3,7 +3,6 @@ layout: default
 title: Code Playground
 permalink: /playground/
 description: Interactive code editor supporting JavaScript and Python. Write, run, and share code snippets directly in your browser.
-legacy_styles: false
 ---
 
 <header class="page-head">

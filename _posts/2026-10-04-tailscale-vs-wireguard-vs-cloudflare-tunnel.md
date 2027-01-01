@@ -127,7 +127,7 @@ The setup flow is: install `cloudflared`, authenticate it, create a named tunnel
 
 ## Side-by-Side Comparison
 
-| | **Tailscale** | **WireGuard** | **Cloudflare Tunnel** |
+| **Feature** | **Tailscale** | **WireGuard** | **Cloudflare Tunnel** |
 |---|---|---|---|
 | **Model** | Private mesh VPN | Private VPN (DIY) | Public hostname via Cloudflare |
 | **Setup effort** | Low | Medium to high | Medium |

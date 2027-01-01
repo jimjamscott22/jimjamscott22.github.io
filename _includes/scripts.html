@@ -24,25 +24,6 @@
 <!-- Interactive Terminal -->
 <script defer src="{{ '/assets/js/terminal.js' | relative_url }}?v={{ cache_bust }}"></script>
 
-{% unless page.legacy_styles == false %}
-<!-- Heading typewriter effect (legacy pages only; removed per D2) -->
-<script defer src="{{ '/assets/js/typewriter.js' | relative_url }}?v={{ cache_bust }}"></script>
-<style>
-  .terminal-body h1.typewriter-active::after {
-    content: "_";
-    display: inline-block;
-    margin-left: 2px;
-    animation: typewriter-caret 0.9s steps(1) infinite;
-  }
-  @keyframes typewriter-caret {
-    50% { opacity: 0; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .terminal-body h1.typewriter-active::after { animation: none; }
-  }
-</style>
-{% endunless %}
-
 {% if include.mermaid %}
 <!-- Mermaid.js for diagram rendering (token-aware, re-renders on themechange) -->
 <script type="module">

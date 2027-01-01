@@ -11,8 +11,7 @@ A Jekyll-based personal website showcasing homelab experiments, security project
 - 🔍 Client-side search across content
 - 📋 One-click code copying
 - 📱 Mobile-responsive design
-- 🎨 **5 customizable themes** including Soft Matrix (easy on the eyes)
-- 🌓 **Dark/Light mode toggle** with preference persistence
+- 🎨 **4 themes**: Light and Dark follow your system setting, plus Amber and Solarized
 - 🔗 SEO optimized with sitemap and Open Graph tags
 - ♿ Accessibility features and print-friendly layouts
 
@@ -31,9 +30,8 @@ bundle exec jekyll build
 
 ## Documentation
 
-- [FEATURES.md](docs/FEATURES.md) - Detailed feature documentation
-- [THEMES.md](THEMES.md) - Theme customization guide and color palettes
-- [THEME_GUIDE.md](docs/THEME_GUIDE.md) - Original theme development guide
+- [THEMES.md](THEMES.md) - Theme set, token contract and how to add a theme
+- [docs/SPEC.md](docs/SPEC.md) - Redesign requirements
 
 ## License
 

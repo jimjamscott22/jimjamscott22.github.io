@@ -141,7 +141,7 @@
 <span class="term-header">Utilities</span>
   clear            Clear terminal output
   history          Show command history
-  theme <name>     Switch theme (system, light, dark)
+  theme <name>     Switch theme (system, light, dark, amber, solarized)
   search <term>    Search posts
 
 <span class="term-header">Easter Eggs</span>
@@ -381,16 +381,18 @@ Building secure systems and breaking them (ethically).
         const themes = {
           'system': 'system',
           'light': 'light',
-          'dark': 'dark'
+          'dark': 'dark',
+          'amber': 'amber',
+          'solarized': 'solarized'
         };
 
         if (!themeName) {
           const current = localStorage.getItem('jl-theme') || 'system';
-          return `<span class="term-accent">Current theme:</span> ${current}\n<span class="term-dim">Available: system, light, dark</span>\n<span class="term-dim">Usage: theme <name></span>`;
+          return `<span class="term-accent">Current theme:</span> ${current}\n<span class="term-dim">Available: system, light, dark, amber, solarized</span>\n<span class="term-dim">Usage: theme <name></span>`;
         }
 
         if (!themes[themeName]) {
-          return `<span class="term-error">Unknown theme: ${themeName}</span>\n<span class="term-dim">Available: system, light, dark</span>`;
+          return `<span class="term-error">Unknown theme: ${themeName}</span>\n<span class="term-dim">Available: system, light, dark, amber, solarized</span>`;
         }
 
         // Trigger theme change via the theme picker

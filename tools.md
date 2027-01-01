@@ -3,7 +3,6 @@ layout: default
 title: Tools
 permalink: /tools/
 description: "Interactive browser-based utilities including text converters, encoders, and other useful tools for developers and security professionals."
-legacy_styles: false
 ---
 
 <header class="page-head">

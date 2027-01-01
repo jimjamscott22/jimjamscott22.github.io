@@ -221,7 +221,7 @@ None of these block Phases 0 to 2. Defaults are what Claude Code does if Jamie h
 | O2 | Integration branch: build Phases 3 to 6 on a long-lived `redesign` branch and merge to `main` once, so the live site never shows a half-migrated look? | Yes, use `redesign` | Phase 3 |
 | O3 | Keep the Formspree contact form on `/about/`? | Keep, restyled | Phase 4 |
 | O4 | Privacy: anything to add or remove (email, location, school)? | No change | Phase 4 |
-| O5 | Personality theme moods | Claude Design proposes options for Jamie to pick | Phase 6 |
+| O5 | Personality theme moods | Decided Jan 1, 2027: Amber (from Amber Phosphor) and Solarized (from Solarized Lab) | Done |
 | O6 | Webfont? The jamielab app suite uses IBM Plex Mono | Designer's call. If a webfont is used, self-host a WOFF2 subset, `font-display: swap`, no Google Fonts | Phase 3 |
 | O7 | Matrix rain: keep in lab or retire? | Decided: retired (see 5.7) | Done |
 | O8 | Starter learning paths and pinned guides | Claude Code proposes in the Phase 4 PR; Jamie edits | Phase 4 |

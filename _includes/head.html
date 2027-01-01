@@ -60,15 +60,8 @@
 
 <!-- Design tokens (all themes live here) -->
 <link rel="stylesheet" href="{{ '/assets/css/tokens.css' | relative_url }}?v={{ cache_bust }}">
-{% if page.legacy_styles == false %}
-<!-- Redesigned component & layout stylesheet (Phase 3) -->
+<!-- Layout & components -->
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ cache_bust }}">
-{% else %}
-<!-- Legacy stylesheets (kept until each page migrates with legacy_styles: false) -->
-<link rel="stylesheet" href="{{ '/assets/css/base.css' | relative_url }}?v={{ cache_bust }}">
-<link rel="stylesheet" href="{{ '/assets/css/legacy-bridge.css' | relative_url }}?v={{ cache_bust }}">
-<link rel="stylesheet" href="{{ '/assets/css/images.css' | relative_url }}?v={{ cache_bust }}">
-{% endif %}
 <!-- Syntax highlighting (Rouge token colours) -->
 <link rel="stylesheet" href="{{ '/assets/css/syntax.css' | relative_url }}?v={{ cache_bust }}">
 <!-- Print stylesheet -->
