@@ -1954,7 +1954,71 @@ mark {
   color: var(--color-text-muted);
 }
 
-/* 26. Utilities */
+/* 26. Timeline: same route motif as the learning paths on the home page */
+.timeline-key {
+  display: flex;
+  gap: var(--space-5);
+  margin: 0;
+}
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--step--1);
+  color: var(--color-text-muted);
+}
+.key::before,
+.timeline-entry::before {
+  content: "";
+  width: 0.75rem;
+  height: 0.75rem;
+  box-sizing: border-box;
+  border: 2px solid var(--color-accent);
+  border-radius: 999px;
+  background: var(--color-bg);
+}
+.key--project::before,
+.timeline-entry--project::before {
+  background: var(--color-accent);
+}
+.timeline-entries {
+  max-width: 46rem;
+}
+.timeline-year-divider {
+  font: 700 var(--step-2)/1.2 var(--font-heading);
+  letter-spacing: -0.02em;
+  margin-block: var(--space-6) var(--space-4);
+}
+.timeline-year-divider:first-child {
+  margin-block-start: 0;
+}
+.timeline-entry {
+  position: relative;
+  padding: 0 0 var(--space-5) 2rem;
+}
+.timeline-entry::before {
+  position: absolute;
+  inset-inline-start: 0.2rem;
+  inset-block-start: 0.4rem;
+  z-index: 1;
+}
+.timeline-entry:has(+ .timeline-entry)::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(0.575rem - 1px);
+  inset-block: 0.8rem -0.5rem;
+  width: 2px;
+  background: var(--color-border-strong);
+}
+.timeline-entry h3 {
+  margin: var(--space-1) 0;
+}
+.timeline-description {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* 27. Utilities */
 .hidden {
   display: none !important;
 }
@@ -1988,7 +2052,7 @@ kbd {
   font-family: var(--font-mono);
 }
 
-/* 27. Forced Colors & Reduced Motion */
+/* 28. Forced Colors & Reduced Motion */
 @media (forced-colors: active) {
   .site-nav-link[aria-current="page"] {
     border-block-end: 2px solid Highlight;
