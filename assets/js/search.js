@@ -11,7 +11,16 @@
   const dataUrl =
     searchContainer.dataset.searchDataUrl || "/assets/data/search-data.json";
 
+  // The tag filter and full post list step aside while results are showing
+  const postBrowser = document.getElementById("post-browser");
+
   let searchIndex = [];
+
+  function clearResults() {
+    searchResults.innerHTML = "";
+    if (searchCount) searchCount.textContent = "";
+    if (postBrowser) postBrowser.hidden = false;
+  }
 
   async function loadSearchIndex() {
     if (searchIndex.length > 0) return searchIndex;
@@ -67,8 +76,7 @@
     const normalizedQuery = normalizeText(query);
 
     if (!normalizedQuery || normalizedQuery.length < 2) {
-      searchResults.innerHTML = "";
-      if (searchCount) searchCount.textContent = "";
+      clearResults();
       return;
     }
 
@@ -81,6 +89,16 @@
       : null;
     await searchIndexPromise;
     if (pending) pending.stop();
+
+    // The box may have changed while the index loaded
+    if (normalizeText(searchInput.value) !== normalizedQuery) return;
+
+    if (searchIndex.length === 0) {
+      searchIndexPromise = null;
+      clearResults();
+      if (searchCount) searchCount.textContent = "Search index unavailable";
+      return;
+    }
 
     const results = searchIndex.filter((item) => {
       const titleMatch = normalizeText(item.title).includes(normalizedQuery);
@@ -97,6 +115,7 @@
   }
 
   function displayResults(results, query) {
+    if (postBrowser) postBrowser.hidden = true;
     if (searchCount) {
       searchCount.textContent = results.length === 0
         ? "No results found"
@@ -136,42 +155,42 @@
       const highlightedExcerpt = highlightText(excerpt, query);
 
       const article = document.createElement("article");
-      article.className = "search-result-item";
+      article.className = "row row--post search-result-item";
 
-      const header = document.createElement("header");
-      header.className = "search-result-header";
+      const date = document.createElement("span");
+      date.className = "meta";
+      date.textContent = item.date;
+
+      const main = document.createElement("div");
+      main.className = "row-main";
 
       const h3 = document.createElement("h3");
       const link = document.createElement("a");
+      link.className = "title-link";
       link.href = item.url;
       link.innerHTML = highlightedTitle;
       h3.appendChild(link);
 
-      const dateBadge = document.createElement("span");
-      dateBadge.className = "badge tag";
-      dateBadge.textContent = item.date;
-
-      header.appendChild(h3);
-      header.appendChild(dateBadge);
-
       const excerptP = document.createElement("p");
-      excerptP.className = "search-result-excerpt";
       excerptP.innerHTML = highlightedExcerpt;
 
-      article.appendChild(header);
-      article.appendChild(excerptP);
+      main.appendChild(h3);
+      main.appendChild(excerptP);
 
       if (item.tags && item.tags.length > 0) {
         const tagsDiv = document.createElement("div");
-        tagsDiv.className = "search-result-tags";
+        tagsDiv.className = "card-meta";
         item.tags.forEach((tag) => {
           const tagSpan = document.createElement("span");
           tagSpan.className = "badge tag";
           tagSpan.textContent = tag;
           tagsDiv.appendChild(tagSpan);
         });
-        article.appendChild(tagsDiv);
+        main.appendChild(tagsDiv);
       }
+
+      article.appendChild(date);
+      article.appendChild(main);
 
       searchResults.appendChild(article);
     });
@@ -196,9 +215,9 @@
     // Clear search on Escape key
     searchInput.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        clearTimeout(searchTimeout);
         searchInput.value = "";
-        searchResults.innerHTML = "";
-        if (searchCount) searchCount.textContent = "";
+        clearResults();
       }
     });
   }

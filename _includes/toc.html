@@ -1,0 +1,19 @@
+{%- comment -%} "On this page" list, built from the h2s in `content`. Needs three or more. {%- endcomment -%}
+{%- assign toc_parts = include.content | split: '<h2 id="' -%}
+{%- if toc_parts.size > 3 -%}
+<details class="toc">
+  <summary>On this page</summary>
+  <ol class="toc-list">
+    {% for part in toc_parts offset: 1 %}
+    {%- assign toc_id = part | split: '"' | first -%}
+    {%- assign toc_lead = toc_id | append: '">' -%}
+    {%- assign toc_text = part | split: '</h2>' | first | remove_first: toc_lead | strip_html -%}
+    <li><a class="toc-link" href="#{{ toc_id }}">{{ toc_text }}</a></li>
+    {% endfor %}
+  </ol>
+</details>
+<script>
+  // Open beside the text on wide screens; runs here so the page never shifts
+  if (window.matchMedia("(min-width: 900px)").matches) document.querySelector(".toc").open = true;
+</script>
+{%- endif -%}
