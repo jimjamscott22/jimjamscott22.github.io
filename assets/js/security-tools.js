@@ -49,8 +49,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
   catButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      catButtons.forEach(function (b) { b.classList.remove('active'); });
-      this.classList.add('active');
+      catButtons.forEach(function (b) {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
       activeCategory = this.dataset.category;
       applyFilters();
     });
@@ -58,8 +60,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
   costButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      costButtons.forEach(function (b) { b.classList.remove('active'); });
-      this.classList.add('active');
+      costButtons.forEach(function (b) {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
       activeCost = this.dataset.cost;
       applyFilters();
     });
