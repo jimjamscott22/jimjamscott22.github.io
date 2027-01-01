@@ -2,9 +2,11 @@
   (function () {
     var THEME_COLORS = {
       dark: "#0b0f12",
-      light: "#e4e9e5"
+      light: "#e4e9e5",
+      amber: "#120c05",
+      solarized: "#002b36"
     };
-    var VALID = { system: true, light: true, dark: true };
+    var VALID = { system: true, light: true, dark: true, amber: true, solarized: true };
     var pref = "system";
 
     try {
@@ -36,7 +38,7 @@
 
     var colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
     if (colorSchemeMeta) {
-      colorSchemeMeta.setAttribute("content", pref === "system" ? "light dark" : resolved);
+      colorSchemeMeta.setAttribute("content", pref === "system" ? "light dark" : resolved === "light" ? "light" : "dark");
     }
   })();
 </script>

@@ -6,6 +6,38 @@ permalink: /project-admin/
 
 # Project Admin
 
+<style>
+  .admin-notice,
+  .admin-auth-section,
+  .admin-form-section {
+    margin-block-end: var(--space-5);
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+  .project-form,
+  .form-group { display: grid; align-content: start; gap: var(--space-2); }
+  .project-form { gap: var(--space-5); }
+  .form-row { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+  .form-group :is(input, select, textarea) { width: 100%; }
+  .form-group small { color: var(--color-text-muted); }
+  .form-group .required { color: var(--color-danger); }
+  .admin-btn {
+    margin-block-start: var(--space-3);
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-raised);
+    cursor: pointer;
+  }
+  .admin-btn-primary { background: var(--color-accent); color: var(--color-accent-contrast); }
+  .admin-btn:disabled { cursor: not-allowed; opacity: 0.6; }
+  .admin-status { margin-block-start: var(--space-3); }
+  .admin-status-success { color: var(--color-success); }
+  .admin-status-error { color: var(--color-danger); }
+</style>
+
 <div class="admin-notice">
   <span class="admin-notice-icon">🔒</span>
   <span>Admin only. Authenticate to create new projects.</span>

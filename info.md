@@ -3,7 +3,6 @@ layout: default
 title: Info
 permalink: /info/
 description: "In-depth technical information on various topics including Java ADTs, the OSI model, networking concepts, and more."
-legacy_styles: false
 ---
 
 {% assign info_cats = site.info | map: "category" | uniq | sort | join: "," %}

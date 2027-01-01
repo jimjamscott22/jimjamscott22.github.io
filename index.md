@@ -3,7 +3,6 @@ layout: default
 title: Home
 seo_title: "Jamie Scott · Homelab, Security & Software Projects"
 description: "Jamie Lab - Experiments, networks, homelab, and code. A personal cyber lab exploring security, networking, and software development."
-legacy_styles: false
 ---
 
 {% assign pinned = site.posts | where: "pinned", true %}

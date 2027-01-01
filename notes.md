@@ -4,7 +4,6 @@ title: Notes
 permalink: /notes/
 description: "Technical knowledge base with notes on networking, security, programming, and various IT concepts."
 mermaid: true
-legacy_styles: false
 ---
 
 {% assign note_cats = site.notes | map: "category" | uniq | sort | join: "," %}

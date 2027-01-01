@@ -3,7 +3,6 @@ layout: default
 title: Lab
 permalink: /lab/
 description: "Hub for the experimental corners of the site: code playground, browser tools, CVE tracker, security tools catalog, homelab, timeline, notes, and reference info."
-legacy_styles: false
 ---
 
 <header class="page-head">

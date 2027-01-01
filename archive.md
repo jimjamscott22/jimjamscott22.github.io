@@ -3,7 +3,6 @@ layout: default
 title: Archive
 permalink: /archive/
 description: "Complete chronological archive of all blog posts, notes, and updates from Jamie Lab."
-legacy_styles: false
 ---
 
 <header class="page-head">

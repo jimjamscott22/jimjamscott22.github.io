@@ -9,7 +9,6 @@
   {% include head.html cache_bust=cache_bust %}
 </head>
 
-{% if page.legacy_styles == false %}
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
@@ -27,60 +26,5 @@
 
   {% include scripts.html cache_bust=cache_bust mermaid=page.mermaid %}
 </body>
-{% else %}
-<body class="crt-theme">
-
-  <a class="skip-link" href="#main-content">Skip to content</a>
-
-  <!-- Global overlays (legacy pages only; removed in Phase 6) -->
-  <div class="noise-overlay"></div>
-  <div class="scanlines-overlay"></div>
-
-  <div class="page-shell">
-    {% include legacy-header.html cache_bust=cache_bust current_path=page.url %}
-
-    <!-- Main content region -->
-    <main class="main-panel" role="main" id="main-content">
-      <header class="top-bar" role="banner">
-        <div class="top-bar-left">
-          <span class="top-bar-label">jamielab@console</span>
-          <span class="top-bar-separator">::</span>
-          <span class="top-bar-path">
-            /{{ page.path | default: "index" }}
-          </span>
-        </div>
-        <div class="top-bar-right">
-          <span class="top-bar-status-indicator"></span>
-          <span class="top-bar-status-text">online</span>
-          <span class="top-bar-time">
-            {{ site.time | date: "%Y-%m-%d %H:%M" }}
-          </span>
-        </div>
-      </header>
-
-      <section class="content-panel">
-        <div class="terminal-frame">
-          <div class="terminal-header">
-            <span class="dot dot-red"></span>
-            <span class="dot dot-amber"></span>
-            <span class="dot dot-green"></span>
-            <span class="terminal-title">
-              {{ page.title | default: "console" }}
-            </span>
-          </div>
-          <div class="terminal-body">
-            {{ content }}
-          </div>
-        </div>
-      </section>
-
-      {% include legacy-footer.html %}
-    </main>
-  </div>
-
-  {% include scripts.html cache_bust=cache_bust mermaid=page.mermaid %}
-
-</body>
-{% endif %}
 
 </html>

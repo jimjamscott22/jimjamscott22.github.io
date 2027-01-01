@@ -1,7 +1,8 @@
 /* ==========================================================================
-   Design Token Contract — Field Lab (Approved Phase 3)
+   Design Token Contract
    All visual values come from CSS custom properties (SPEC §5.2).
-   Personality themes arrive in Phase 6.
+   Four themes: Field Lab light and dark (follow the OS), Amber, Solarized.
+   Run bin/contrast-check after changing any color.
    ========================================================================== */
 
 :root {
@@ -127,6 +128,92 @@
   --shadow-2: 0 8px 24px rgba(20, 28, 24, 0.1);
 
   color-scheme: light;
+}
+
+/* Amber Phosphor: warm monochrome, like an old amber monitor. Links are cyan so they stand out. */
+:root[data-theme="amber"] {
+  --color-bg: #120c05;
+  --color-surface: #1b1309;
+  --color-surface-raised: #291d0e;
+  --color-text: #ffdf9e;
+  --color-text-muted: #d3a65c;
+  --color-border: #3d2c14;
+  --color-border-strong: #74541f;
+  --color-accent: #ffb000;
+  --color-accent-hover: #ffc64d;
+  --color-accent-contrast: #1a1000;
+  --color-accent-tint: rgba(255, 176, 0, 0.12);
+  --color-link: #7fd9f5;
+  --color-link-visited: #d3b2f0;
+  --color-focus: #ffc64d;
+  --color-success: #b9d977;
+  --color-success-tint: rgba(185, 217, 119, 0.12);
+  --color-warning: #ffc64d;
+  --color-warning-tint: rgba(255, 198, 77, 0.12);
+  --color-danger: #ff8f73;
+  --color-danger-tint: rgba(255, 143, 115, 0.12);
+
+  /* Code & Rouge syntax tokens */
+  --color-code-bg: #0d0803;
+  --color-code-text: #ffdf9e;
+  --color-code-comment: #a98449;
+  --color-code-keyword: #ffb000;
+  --color-code-string: #e8c98f;
+  --color-code-number: #ff9f6b;
+  --color-code-function: #ffd166;
+  --color-code-operator: #d3a65c;
+  --color-code-error: #ff8f73;
+
+  --color-glow: rgba(255, 176, 0, 0.28);
+  --color-shadow: rgba(0, 0, 0, 0.4);
+
+  --shadow-1: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.5);
+
+  color-scheme: dark;
+}
+
+/* Solarized: the dark palette by Ethan Schoonover, accents lightened where the originals miss AA. */
+:root[data-theme="solarized"] {
+  --color-bg: #002b36;
+  --color-surface: #073642;
+  --color-surface-raised: #0b3e4b;
+  --color-text: #eee8d5;
+  --color-text-muted: #a9b7b7;
+  --color-border: #1a4c5a;
+  --color-border-strong: #4d7480;
+  --color-accent: #e0ae20;
+  --color-accent-hover: #e6b93a;
+  --color-accent-contrast: #00212b;
+  --color-accent-tint: rgba(224, 174, 32, 0.12);
+  --color-link: #72bdf2;
+  --color-link-visited: #b3b6ee;
+  --color-focus: #e6b93a;
+  --color-success: #b4c83c;
+  --color-success-tint: rgba(180, 200, 60, 0.12);
+  --color-warning: #e6b93a;
+  --color-warning-tint: rgba(230, 185, 58, 0.12);
+  --color-danger: #ffa598;
+  --color-danger-tint: rgba(255, 165, 152, 0.12);
+
+  /* Code & Rouge syntax tokens */
+  --color-code-bg: #00242e;
+  --color-code-text: #d5dcd3;
+  --color-code-comment: #7f9499;
+  --color-code-keyword: #a3b81c;
+  --color-code-string: #3cb8ae;
+  --color-code-number: #ec86b8;
+  --color-code-function: #5cb0ee;
+  --color-code-operator: #d6a412;
+  --color-code-error: #ff8a7a;
+
+  --color-glow: rgba(42, 161, 152, 0.26);
+  --color-shadow: rgba(0, 20, 26, 0.4);
+
+  --shadow-1: 0 2px 8px rgba(0, 20, 26, 0.4);
+  --shadow-2: 0 8px 24px rgba(0, 20, 26, 0.5);
+
+  color-scheme: dark;
 }
 
 /* No-JS fallback: follow OS prefers-color-scheme when data-theme is absent */

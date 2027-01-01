@@ -1,7 +1,7 @@
 // assets/js/main.js
 
 (function () {
-  // Redesigned Sticky Top Bar mobile navigation drawer (Phase 3+)
+  // Mobile navigation drawer
   const siteNavToggle = document.querySelector(".site-nav-toggle");
   const siteNavDrawer = document.getElementById("site-nav-drawer");
 
@@ -44,33 +44,6 @@
       if (matches && !siteNavDrawer.hidden) {
         setDrawerOpen(false);
       }
-    });
-  }
-
-  // Legacy sidebar nav collapse (used while legacy_styles: true pages exist)
-  const navPanel = document.querySelector(".nav-panel");
-  const navToggle = document.querySelector(".nav-toggle");
-
-  if (navPanel && navToggle) {
-    const narrowViewport = window.matchMedia("(max-width: 900px)");
-
-    function setExpanded(expanded) {
-      navPanel.classList.toggle("nav-collapsed", !expanded);
-      navToggle.setAttribute("aria-expanded", String(expanded));
-    }
-
-    setExpanded(!narrowViewport.matches);
-    navToggle.hidden = false;
-
-    navToggle.addEventListener("click", () => {
-      setExpanded(navToggle.getAttribute("aria-expanded") === "false");
-    });
-
-    narrowViewport.addEventListener("change", ({ matches }) => {
-      if (matches && document.activeElement && document.activeElement.closest(".nav-menu, .console-settings, .nav-footer")) {
-        navToggle.focus();
-      }
-      setExpanded(!matches);
     });
   }
 })();

@@ -8,7 +8,10 @@ web
 
 ## Users
 
-Learners exploring homelab, networking, and cybersecurity topics, and employers or collaborators reviewing technical projects. The audiences are equally important.
+1. Learners exploring homelab, networking, and cybersecurity topics.
+2. Employers or collaborators reviewing technical projects.
+
+Learners come first when the two audiences need different things.
 
 ## Product Purpose
 
@@ -26,7 +29,7 @@ The site is a Jekyll project hosted on GitHub Pages at jamielab.org. Visitors br
 
 - Jekyll with kramdown and Rouge powers the site.
 - Content is organized as posts and the `notes`, `projects`, and `info` collections.
-- The site supports mobile layouts, accessibility features, print-friendly layouts, five selectable themes, and a dark/light mode toggle.
+- The site supports mobile layouts, accessibility features, print-friendly layouts, and four themes: light and dark, which follow the system setting by default, plus Amber and Solarized.
 - The Giscus comments integration is configured but disabled.
 - Preserve the current JamieLab name and keep published project, experiment, and technical content accurate.
 - The repository is licensed under the MIT License.

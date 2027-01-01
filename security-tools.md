@@ -3,7 +3,6 @@ layout: default
 title: Security Tools
 permalink: /security-tools/
 description: "A curated catalog of the security tools I use and recommend — recon, scanning, exploitation, web, forensics, and more."
-legacy_styles: false
 ---
 
 {% assign tool_cats = site.data.security_tools | map: "category" | uniq | sort | join: "," %}

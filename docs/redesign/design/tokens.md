@@ -1,8 +1,8 @@
 # Design Tokens — Field Lab (Approved)
 
 **Direction:** A — Field Lab (approved Dec 28, 2026)  
-**Scope:** Base `light` and `dark` themes for Phase 3. Personality themes arrive in Phase 6.  
-**Accessibility:** All text, muted text, link, accent-on-contrast, and status combinations meet WCAG 2.2 AA contrast (≥ 4.5:1 for normal text, ≥ 3:1 for UI borders/indicators).
+**Scope:** Base `light` and `dark` themes, plus the `amber` and `solarized` personality themes.  
+**Accessibility:** All text, muted text, link, accent-on-contrast, and status combinations meet WCAG 2.2 AA contrast (≥ 4.5:1 for normal text, ≥ 3:1 for the focus ring). Measured results are in `../contrast.md`. Border tokens are decorative and are not held to 3:1, so never use a border as the only cue for a control or a state.
 
 ---
 
@@ -71,3 +71,48 @@ The light theme was softened on Dec 31, 2026 at Jamie's request: a muted sage ca
 | `--color-code-error` | `#f87171` | `#a51616` | Syntax error token |
 | `--shadow-1` | `0 2px 8px rgba(0, 0, 0, 0.35)` | `0 2px 8px rgba(20, 28, 24, 0.06)` | Resting card elevation |
 | `--shadow-2` | `0 8px 24px rgba(0, 0, 0, 0.45)` | `0 8px 24px rgba(20, 28, 24, 0.10)` | Floating drawer / hover elevation |
+
+---
+
+## Personality themes (Amber & Solarized)
+
+Approved by Jamie on Jan 1, 2027 (O5). Both are dark themes that a visitor has to choose; "System" never selects them.
+
+- **Amber** comes from the old Amber Phosphor theme: a warm monochrome CRT. Links are cyan so they stand out from amber headings and labels.
+- **Solarized** comes from the old Solarized Lab theme. Some original accents are lightened, because they miss 4.5:1 on the Solarized base.
+
+| Token | `amber` | `solarized` |
+|---|---|---|
+| `--color-bg` | `#120c05` | `#002b36` |
+| `--color-surface` | `#1b1309` | `#073642` |
+| `--color-surface-raised` | `#291d0e` | `#0b3e4b` |
+| `--color-text` | `#ffdf9e` | `#eee8d5` |
+| `--color-text-muted` | `#d3a65c` | `#a9b7b7` |
+| `--color-border` | `#3d2c14` | `#1a4c5a` |
+| `--color-border-strong` | `#74541f` | `#4d7480` |
+| `--color-accent` | `#ffb000` | `#e0ae20` |
+| `--color-accent-hover` | `#ffc64d` | `#e6b93a` |
+| `--color-accent-contrast` | `#1a1000` | `#00212b` |
+| `--color-accent-tint` | `rgba(255, 176, 0, 0.12)` | `rgba(224, 174, 32, 0.12)` |
+| `--color-link` | `#7fd9f5` | `#72bdf2` |
+| `--color-link-visited` | `#d3b2f0` | `#b3b6ee` |
+| `--color-focus` | `#ffc64d` | `#e6b93a` |
+| `--color-success` | `#b9d977` | `#b4c83c` |
+| `--color-success-tint` | `rgba(185, 217, 119, 0.12)` | `rgba(180, 200, 60, 0.12)` |
+| `--color-warning` | `#ffc64d` | `#e6b93a` |
+| `--color-warning-tint` | `rgba(255, 198, 77, 0.12)` | `rgba(230, 185, 58, 0.12)` |
+| `--color-danger` | `#ff8f73` | `#ffa598` |
+| `--color-danger-tint` | `rgba(255, 143, 115, 0.12)` | `rgba(255, 165, 152, 0.12)` |
+| `--color-code-bg` | `#0d0803` | `#00242e` |
+| `--color-code-text` | `#ffdf9e` | `#d5dcd3` |
+| `--color-code-comment` | `#a98449` | `#7f9499` |
+| `--color-code-keyword` | `#ffb000` | `#a3b81c` |
+| `--color-code-string` | `#e8c98f` | `#3cb8ae` |
+| `--color-code-number` | `#ff9f6b` | `#ec86b8` |
+| `--color-code-function` | `#ffd166` | `#5cb0ee` |
+| `--color-code-operator` | `#d3a65c` | `#d6a412` |
+| `--color-code-error` | `#ff8f73` | `#ff8a7a` |
+| `--color-glow` | `rgba(255, 176, 0, 0.28)` | `rgba(42, 161, 152, 0.26)` |
+| `--color-shadow` | `rgba(0, 0, 0, 0.4)` | `rgba(0, 20, 26, 0.4)` |
+| `--shadow-1` | `0 2px 8px rgba(0, 0, 0, 0.4)` | `0 2px 8px rgba(0, 20, 26, 0.4)` |
+| `--shadow-2` | `0 8px 24px rgba(0, 0, 0, 0.5)` | `0 8px 24px rgba(0, 20, 26, 0.5)` |

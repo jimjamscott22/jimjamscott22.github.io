@@ -1,6 +1,5 @@
 /* ==========================================================================
-   Print Stylesheet (moved from base.css in Phase 3)
-   Supports both redesigned pages and legacy pages during migration.
+   Print Stylesheet
    ========================================================================== */
 
 @media print {
@@ -8,14 +7,8 @@
   .site-header,
   .site-nav-drawer,
   .site-footer,
-  .noise-overlay,
-  .scanlines-overlay,
-  .nav-panel,
-  .top-bar,
-  .status-bar,
   .back-to-top,
   .code-copy-button,
-  .nav-toggle,
   .cli-terminal-trigger,
   .cli-terminal-modal,
   .term-loader-bar,
@@ -41,22 +34,9 @@
     margin: 0 !important;
   }
 
-  .terminal-frame {
-    border: 1px solid #dddddd;
-    box-shadow: none;
-  }
-
   .read,
   .about-grid {
     display: block;
-  }
-
-  .terminal-header {
-    display: none;
-  }
-
-  .terminal-body {
-    padding: 1rem;
   }
 
   a,

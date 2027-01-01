@@ -116,16 +116,8 @@ wiki.js: [data-wiki-data-url]
 
 [runtime]
 code-copy.js: .code-copy-button
-main.js: .console-settings
-main.js: .nav-footer
-main.js: .nav-menu
-main.js: .nav-panel
-main.js: .nav-toggle
 terminal.js: #cli-terminal-input
 terminal.js: #cli-terminal-modal
 terminal.js: #cli-terminal-output
 terminal.js: .cli-terminal-close
 theme-picker.js: [data-theme]
-typewriter.js: #intro
-typewriter.js: .terminal-body
-typewriter.js: [data-typewriter-skip]

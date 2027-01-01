@@ -4,7 +4,6 @@ title: Projects
 seo_title: "Homelab, Security & Software Projects · Jamie Lab"
 permalink: /projects/
 description: "Explore CodeVault, Waypoint, and VillageSim alongside my developer tools, full-stack apps, and homelab projects."
-legacy_styles: false
 ---
 
 {% assign all_projects = site.projects | sort: "weight" %}
