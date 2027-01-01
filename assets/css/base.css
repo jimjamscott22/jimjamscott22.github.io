@@ -415,7 +415,7 @@ body,
   letter-spacing: 0.05em;
 }
 
-/* Console settings popover (theme, rain, light/dark) */
+/* Console settings popover (theme, light/dark) */
 
 .console-settings {
   margin-top: 0.75rem;
@@ -452,10 +452,6 @@ body,
 
 .console-settings[open] .console-settings-toggle {
   margin-bottom: 0.5rem;
-}
-
-.console-settings .matrix-rain-toggle {
-  margin-top: 0;
 }
 
 /* Skip link */
@@ -2933,35 +2929,6 @@ th {
 }
 
 /* Print rules moved to assets/css/print.css in Phase 3 */
-
-/* ========== MATRIX RAIN TOGGLE ========== */
-
-.matrix-rain-toggle {
-  padding-bottom: 0.5rem;
-  border-bottom: 1px dashed var(--border-color);
-}
-
-.matrix-toggle-btn {
-  background: transparent;
-  border: 1px solid var(--border-color);
-  color: var(--text-primary);
-  font: inherit;
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
-  padding: 0.2rem 0.45rem;
-  cursor: pointer;
-  border-radius: 2px;
-  opacity: 0.75;
-  transition: opacity 0.12s, border-color 0.12s, box-shadow 0.12s;
-}
-
-.matrix-toggle-btn:hover,
-.matrix-toggle-btn[aria-pressed="true"] {
-  opacity: 1;
-  border-color: var(--accent-bright);
-  box-shadow: 0 0 6px var(--glow-color);
-  color: var(--accent-bright);
-}
 
 /* ========== RELATED POSTS ========== */
 
