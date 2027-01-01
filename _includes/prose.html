@@ -1,0 +1,9 @@
+{%- comment -%}
+  Rendered Markdown, made safe for narrow screens and keyboards: tables scroll inside a wrapper,
+  scrolling code blocks can take focus, and task-list checkboxes get a name.
+{%- endcomment -%}
+{{ include.content
+  | replace: '<table>', '<div class="table-wrap" tabindex="0" role="group" aria-label="Table"><table>'
+  | replace: '</table>', '</table></div>'
+  | replace: '<pre class="highlight">', '<pre class="highlight" tabindex="0">'
+  | replace: 'class="task-list-item-checkbox"', 'class="task-list-item-checkbox" aria-label="Task"' }}

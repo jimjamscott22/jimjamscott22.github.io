@@ -18,7 +18,13 @@
   .nav-toggle,
   .cli-terminal-trigger,
   .cli-terminal-modal,
-  .term-loader-bar {
+  .term-loader-bar,
+  #reading-progress-bar,
+  .crumb,
+  .toc,
+  .related-posts,
+  .comments-section,
+  .contact-form {
     display: none !important;
   }
 
@@ -38,6 +44,11 @@
   .terminal-frame {
     border: 1px solid #dddddd;
     box-shadow: none;
+  }
+
+  .read,
+  .about-grid {
+    display: block;
   }
 
   .terminal-header {

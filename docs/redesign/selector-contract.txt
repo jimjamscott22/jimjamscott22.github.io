@@ -54,6 +54,7 @@ playground.js: #pyodide-status
 playground.js: #run-code
 playground.js: #share-code
 reading-progress.js: #reading-progress-bar
+search.js: #post-browser
 search.js: #search-container
 search.js: #search-count
 search.js: #search-input
@@ -81,7 +82,7 @@ theme-picker.js: [data-theme-picker]
 timeline.js: .badge-post
 timeline.js: .timeline-entries
 timeline.js: .timeline-entry
-toc.js: .post-body
+toc.js: .toc-link
 tools.js: #ascii-font
 tools.js: #ascii-input
 tools.js: #ascii-output
@@ -128,6 +129,5 @@ terminal.js: #cli-terminal-modal
 terminal.js: #cli-terminal-output
 terminal.js: .cli-terminal-close
 theme-picker.js: [data-theme]
-toc.js: .toc-link
 typewriter.js: #intro
 typewriter.js: [data-typewriter-skip]

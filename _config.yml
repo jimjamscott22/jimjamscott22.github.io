@@ -52,7 +52,7 @@ defaults:
     values:
       layout: post
       permalink: "/blog/:year/:month/:day/:title/"
-      legacy_styles: true
+      legacy_styles: false
 
   - scope:
       type: notes
@@ -64,7 +64,7 @@ defaults:
       type: projects
     values:
       layout: default
-      legacy_styles: true
+      legacy_styles: false
 
   - scope:
       type: info
