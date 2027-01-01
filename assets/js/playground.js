@@ -214,41 +214,41 @@ function initElements() {
 // ========================================
 
 const cyberHighlight = HighlightStyle.define([
-  { tag: tags.content, color: '#9de8b8' },
-  { tag: tags.comment, color: 'rgba(100, 200, 130, 0.45)', fontStyle: 'italic' },
-  { tag: tags.lineComment, color: 'rgba(100, 200, 130, 0.45)', fontStyle: 'italic' },
-  { tag: tags.blockComment, color: 'rgba(100, 200, 130, 0.45)', fontStyle: 'italic' },
-  { tag: tags.keyword, color: '#00e5ff', fontWeight: '500' },
-  { tag: tags.controlKeyword, color: '#00e5ff', fontWeight: '500' },
-  { tag: tags.definitionKeyword, color: '#00e5ff', fontWeight: '500' },
-  { tag: tags.modifier, color: '#00e5ff', fontWeight: '500' },
-  { tag: tags.string, color: '#ff9966' },
-  { tag: tags.special(tags.string), color: '#ff9966' },
-  { tag: tags.number, color: '#bd93f9' },
-  { tag: tags.integer, color: '#bd93f9' },
-  { tag: tags.float, color: '#bd93f9' },
-  { tag: tags.function(tags.variableName), color: '#4dff88' },
-  { tag: tags.function(tags.propertyName), color: '#4dff88' },
-  { tag: tags.definition(tags.variableName), color: '#4dff88' },
-  { tag: tags.className, color: '#4dff88' },
-  { tag: tags.operator, color: '#ffc53d' },
-  { tag: tags.punctuation, color: '#ffc53d' },
-  { tag: tags.bracket, color: '#ffc53d' },
-  { tag: tags.variableName, color: '#9de8b8' },
-  { tag: tags.propertyName, color: '#9de8b8' },
-  { tag: tags.bool, color: '#bd93f9' },
-  { tag: tags.null, color: '#bd93f9' },
-  { tag: tags.self, color: '#00e5ff' },
-  { tag: tags.meta, color: 'rgba(100, 200, 130, 0.45)', fontStyle: 'italic' }
+  { tag: tags.content, color: 'var(--color-code-text)' },
+  { tag: tags.comment, color: 'var(--color-code-comment)', fontStyle: 'italic' },
+  { tag: tags.lineComment, color: 'var(--color-code-comment)', fontStyle: 'italic' },
+  { tag: tags.blockComment, color: 'var(--color-code-comment)', fontStyle: 'italic' },
+  { tag: tags.keyword, color: 'var(--color-code-keyword)', fontWeight: '500' },
+  { tag: tags.controlKeyword, color: 'var(--color-code-keyword)', fontWeight: '500' },
+  { tag: tags.definitionKeyword, color: 'var(--color-code-keyword)', fontWeight: '500' },
+  { tag: tags.modifier, color: 'var(--color-code-keyword)', fontWeight: '500' },
+  { tag: tags.string, color: 'var(--color-code-string)' },
+  { tag: tags.special(tags.string), color: 'var(--color-code-string)' },
+  { tag: tags.number, color: 'var(--color-code-number)' },
+  { tag: tags.integer, color: 'var(--color-code-number)' },
+  { tag: tags.float, color: 'var(--color-code-number)' },
+  { tag: tags.function(tags.variableName), color: 'var(--color-code-function)' },
+  { tag: tags.function(tags.propertyName), color: 'var(--color-code-function)' },
+  { tag: tags.definition(tags.variableName), color: 'var(--color-code-function)' },
+  { tag: tags.className, color: 'var(--color-code-function)' },
+  { tag: tags.operator, color: 'var(--color-code-operator)' },
+  { tag: tags.punctuation, color: 'var(--color-code-operator)' },
+  { tag: tags.bracket, color: 'var(--color-code-operator)' },
+  { tag: tags.variableName, color: 'var(--color-code-text)' },
+  { tag: tags.propertyName, color: 'var(--color-code-text)' },
+  { tag: tags.bool, color: 'var(--color-code-number)' },
+  { tag: tags.null, color: 'var(--color-code-number)' },
+  { tag: tags.self, color: 'var(--color-code-keyword)' },
+  { tag: tags.meta, color: 'var(--color-code-comment)', fontStyle: 'italic' }
 ]);
 
 const editorTheme = EditorView.theme({
   '&': {
     backgroundColor: 'transparent',
-    color: '#9de8b8'
+    color: 'var(--color-code-text)'
   },
   '.cm-content': {
-    caretColor: 'var(--accent-bright)',
+    caretColor: 'var(--color-accent)',
     fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, monospace',
     fontSize: '0.9rem',
     lineHeight: '1.5',
@@ -259,26 +259,25 @@ const editorTheme = EditorView.theme({
     fontFamily: 'inherit'
   },
   '.cm-gutters': {
-    backgroundColor: 'rgba(0, 0, 0, 0.25)',
-    borderRight: '1px solid var(--border-color)',
-    color: 'var(--text-secondary)',
-    opacity: '0.45',
+    backgroundColor: 'transparent',
+    borderRight: '1px solid var(--color-border)',
+    color: 'var(--color-text-muted)',
     fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, monospace',
     fontSize: '0.9rem'
   },
   '.cm-activeLineGutter': {
-    backgroundColor: 'rgba(0, 255, 136, 0.06)'
+    backgroundColor: 'var(--color-accent-tint)'
   },
   '.cm-activeLine': {
-    backgroundColor: 'rgba(0, 255, 136, 0.04)'
+    backgroundColor: 'var(--color-accent-tint)'
   },
   '&.cm-focused .cm-selectionBackground, .cm-selectionBackground': {
-    backgroundColor: 'rgba(0, 255, 136, 0.15) !important'
+    backgroundColor: 'var(--color-border-strong) !important'
   },
   '.cm-cursor': {
-    borderLeftColor: 'var(--accent-bright)'
+    borderLeftColor: 'var(--color-accent)'
   }
-}, { dark: true });
+}, {});
 
 function languageExtension(lang) {
   return lang === 'python' ? python() : javascript();
@@ -309,6 +308,7 @@ function createEditor(host, initialCode, lang) {
         indentOnInput(),
         drawSelection(),
         editorTheme,
+        EditorView.contentAttributes.of({ 'aria-label': 'Code editor' }),
         languageConf.of(languageExtension(lang)),
         syntaxHighlighting(cyberHighlight, { fallback: true }),
         keymap.of([
@@ -648,7 +648,7 @@ async function runCode() {
     }
 
     if (elements.executionTime) {
-      elements.executionTime.textContent = `Executed in ${result.executionTime}ms`;
+      elements.executionTime.textContent = `${result.executionTime}ms`;
     }
 
     state.history.push({
