@@ -181,7 +181,7 @@ Home, projects index (tag filter), project case study, blog index (search), blog
 
 - Typewriter heading: removed (D2 and readability).
 - Noise/scanline overlays and the fake status lines: removed (D2).
-- Matrix rain: design decision. If kept, it lives in the lab only, off by default, and is honest about being decoration.
+- Matrix rain: retired (Jamie, Jan 1, 2027).
 - `loader.js` transition bar: keep if the design keeps it, restyled through tokens.
 - `terminal.js`: stays as a lab feature (D2), restyled through tokens.
 
@@ -223,7 +223,7 @@ None of these block Phases 0 to 2. Defaults are what Claude Code does if Jamie h
 | O4 | Privacy: anything to add or remove (email, location, school)? | No change | Phase 4 |
 | O5 | Personality theme moods | Claude Design proposes options for Jamie to pick | Phase 6 |
 | O6 | Webfont? The jamielab app suite uses IBM Plex Mono | Designer's call. If a webfont is used, self-host a WOFF2 subset, `font-display: swap`, no Google Fonts | Phase 3 |
-| O7 | Matrix rain: keep in lab or retire? | Designer's call (see 5.7) | Phase 5 |
+| O7 | Matrix rain: keep in lab or retire? | Decided: retired (see 5.7) | Done |
 | O8 | Starter learning paths and pinned guides | Claude Code proposes in the Phase 4 PR; Jamie edits | Phase 4 |
 
 ## 9. Corrections to the design doc

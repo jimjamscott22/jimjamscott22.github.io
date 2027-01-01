@@ -32,7 +32,6 @@ main.js: .nav-menu
 main.js: .nav-panel
 main.js: .nav-toggle
 main.js: .site-nav-toggle
-matrix.js: #matrix-toggle-btn
 notes.js: #note-body
 notes.js: #note-count
 notes.js: #note-form

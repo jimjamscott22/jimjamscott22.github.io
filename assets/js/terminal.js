@@ -148,7 +148,6 @@
   cowsay <msg>     Make the cow say something
   fortune          Random tech quote
   hack             ???
-  matrix           ???
 
 <span class="term-dim">Press \` or Ctrl+\` to toggle terminal</span>
 <span class="term-dim">Press Esc to close | Up/Down for history</span>`;
@@ -464,21 +463,9 @@ Building secure systems and breaking them (ethically).
     hack: {
       description: 'Hack the mainframe',
       execute: () => {
-        // Trigger matrix rain effect if available
-        const event = new CustomEvent('triggerMatrixRain');
-        document.dispatchEvent(event);
         return `<span class="term-success">ACCESSING MAINFRAME...</span>
 <span class="term-dim">Initializing hack sequence...</span>
-<span class="term-warning">Just kidding. But check out the matrix effect!</span>`;
-      }
-    },
-
-    matrix: {
-      description: 'Toggle matrix rain',
-      execute: () => {
-        const event = new CustomEvent('triggerMatrixRain');
-        document.dispatchEvent(event);
-        return '<span class="term-success">Matrix rain activated</span>';
+<span class="term-warning">Just kidding.</span>`;
       }
     },
 

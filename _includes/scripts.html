@@ -14,11 +14,6 @@
 <!-- Theme picker JS (deferred to run after DOM is parsed) -->
 <script defer src="{{ '/assets/js/theme-picker.js' | relative_url }}?v={{ cache_bust }}"></script>
 
-{% unless page.legacy_styles == false %}
-<!-- Matrix rain toggle (legacy pages until Phase 5 decision) -->
-<script defer src="{{ '/assets/js/matrix.js' | relative_url }}?v={{ cache_bust }}"></script>
-{% endunless %}
-
 <!-- Site data URLs -->
 <script>
   window.siteDataUrl = "{{ '/assets/data/site-data.json' | relative_url }}?v={{ cache_bust }}";
