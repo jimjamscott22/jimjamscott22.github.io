@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: reference
 title: Big-O Notation & Algorithm Complexity
 description: "Big-O cheat sheet with a growth-rate comparison and plain-English explanations of O(1), O(log n), O(n), O(n log n), O(n²), and slower, with code examples."
 date: 2026-02-15
@@ -7,10 +7,6 @@ category: programming
 tags: [algorithms, complexity, big-o]
 permalink: /info/big-o-notation/
 ---
-
-# Big-O Notation & Algorithm Complexity
-
-**Category:** Programming | **Updated:** 2026-02-15
 
 Big-O notation describes the upper bound of an algorithm's time or space complexity, expressing how runtime or memory grows relative to input size. Understanding complexity analysis is essential for writing efficient code and choosing the right algorithms.
 

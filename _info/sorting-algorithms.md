@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: reference
 title: Sorting Algorithms
 description: "Sorting algorithms explained: bubble, selection, insertion, merge, quick, heap, and counting sort, with a comparison table, complexity, and code examples."
 date: 2026-02-15
@@ -7,10 +7,6 @@ category: programming
 tags: [algorithms, sorting, data-structures]
 permalink: /info/sorting-algorithms/
 ---
-
-# Sorting Algorithms
-
-**Category:** Programming | **Updated:** 2026-02-15
 
 Sorting algorithms arrange elements in a particular order (typically ascending or descending). Understanding their time/space complexity and stability characteristics is crucial for choosing the right algorithm for your use case.
 

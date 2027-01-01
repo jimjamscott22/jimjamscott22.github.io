@@ -4,89 +4,66 @@ title: Notes
 permalink: /notes/
 description: "Technical knowledge base with notes on networking, security, programming, and various IT concepts."
 mermaid: true
+legacy_styles: false
 ---
 
-# Knowledge Base
+{% assign note_cats = site.notes | map: "category" | uniq | sort | join: "," %}
+{% assign note_types = site.notes | map: "type" | uniq | sort | join: "," %}
 
-{% assign cache_bust = site.github.build_revision %}
-{% if cache_bust == nil or cache_bust == "" %}
-{% assign cache_bust = site.time | date: "%s" %}
-{% endif %}
+<header class="page-head">
+  <h1>Knowledge base</h1>
+  <p class="lead">Runbooks, how-tos, and technical notes from the lab.</p>
+</header>
 
-Searchable knowledge base of runbooks, how-tos, and technical notes. For project-specific documentation, see [Projects](/projects/).
-
-<div class="wiki-controls">
-  <div class="search-container">
-    <input type="text" id="wiki-search" class="search-input" placeholder="Search knowledge base...">
+<div class="lab-filter">
+  <div>
+    <label for="wiki-search">Search notes</label>
+    <input type="search" id="wiki-search" class="search-input" placeholder="Title, tag, or content" autocomplete="off">
   </div>
-
-  <div class="wiki-filters">
-    <div class="filter-group">
-      <label>Category:</label>
-      <button class="wiki-filter-btn active" data-category="all">All</button>
-      <button class="wiki-filter-btn" data-category="networking">Networking</button>
-      <button class="wiki-filter-btn" data-category="homelab">Homelab</button>
-      <button class="wiki-filter-btn" data-category="development">Development</button>
-      <button class="wiki-filter-btn" data-category="security">Security</button>
-    </div>
-    <div class="filter-group">
-      <label>Type:</label>
-      <button class="wiki-filter-btn active" data-type="all">All</button>
-      <button class="wiki-filter-btn" data-type="runbook">Runbook</button>
-      <button class="wiki-filter-btn" data-type="how-to">How-To</button>
-      <button class="wiki-filter-btn" data-type="quick-note">Quick Note</button>
-      <button class="wiki-filter-btn" data-type="checklist">Checklist</button>
-    </div>
-  </div>
-
-  <div id="wiki-count" class="search-count"></div>
+  {% include filter-row.html label="Category" class="wiki-filter-btn" attr="category" values=note_cats %}
+  {% include filter-row.html label="Type" class="wiki-filter-btn" attr="type" values=note_types %}
+  <p id="wiki-count" class="search-count" aria-live="polite"></p>
 </div>
 
 <h2 class="sr-only">All notes</h2>
-<div class="wiki-grid" id="wiki-grid" data-wiki-data-url="{{ '/assets/data/wiki-data.json' | relative_url }}">
+<div class="rows" id="wiki-grid" data-wiki-data-url="{{ '/assets/data/wiki-data.json' | relative_url }}">
   {% for note in site.notes %}
-    <div class="wiki-card card"
-         data-category="{{ note.category | default: 'uncategorized' }}"
-         data-type="{{ note.type }}"
-         data-url="{{ note.url | relative_url }}"
-         data-title="{{ note.title | downcase }}"
-         data-tags="{{ note.tags | join: ',' | downcase }}">
-      <div class="card-header">
-        <h3><a href="{{ note.url | relative_url }}">{{ note.title }}</a></h3>
-        <div class="wiki-meta">
-          <span class="badge">{{ note.type }}</span>
-          {% if note.category %}
-            <span class="badge tag">{{ note.category }}</span>
-          {% endif %}
-        </div>
-      </div>
-      {% if note.date %}
-        <div class="wiki-date">{{ note.date | date: "%Y-%m-%d" }}</div>
-      {% endif %}
-      {% if note.tags %}
-        <div class="wiki-tags">
-          {% for tag in note.tags %}
-            <span class="badge tag">{{ tag }}</span>
-          {% endfor %}
-        </div>
-      {% endif %}
-      {% if note.excerpt %}
-        <p class="wiki-excerpt">{{ note.excerpt | strip_html | truncate: 150 }}</p>
-      {% endif %}
+  <article class="row row--entry wiki-card" data-category="{{ note.category | default: 'uncategorized' }}" data-type="{{ note.type }}" data-url="{{ note.url | relative_url }}" data-title="{{ note.title | downcase }}" data-tags="{{ note.tags | join: ',' | downcase }}">
+    <span class="meta">{{ note.type | replace: "-", " " | capitalize }}<span class="sep">, </span><br>{{ note.category | capitalize }}</span>
+    <div class="row-main">
+      <h3><a class="title-link" href="{{ note.url | relative_url }}">{{ note.title }}</a></h3>
+      <p>{{ note.description }}</p>
+      {% include tag-list.html tags=note.tags %}
     </div>
+  </article>
   {% endfor %}
 </div>
 
----
+<section class="section" aria-labelledby="pad-title">
+  <h2 id="pad-title">Your notes</h2>
+  <p class="muted">A scratchpad stored only in your browser. No sync, no server.</p>
+  <div class="notes-panel" id="notes-app">
+    <form id="note-form" class="note-form" autocomplete="off">
+      <div><label for="note-title">Title</label><input id="note-title" name="note-title" type="text" maxlength="80" required></div>
+      <div><label for="note-body">Body</label><textarea id="note-body" name="note-body" rows="4" required placeholder="Details, commands, links, or TODOs"></textarea></div>
+      <div class="actions"><button type="submit" class="btn btn-primary note-submit">Save note</button><span id="note-status" class="term-status" role="status" aria-live="polite"></span></div>
+    </form>
+    <div>
+      <div class="notes-list-header"><h3>Saved here</h3><span id="note-count" class="meta"></span></div>
+      <div id="notes-list" class="notes-list" aria-live="polite"></div>
+      <p id="notes-empty" class="muted">No notes yet.</p>
+    </div>
+  </div>
+</section>
 
-## Scratchpad
-
-Working space for rough thinking, fast sketches, and ideas that haven't earned their own page yet.
-
-### Diagrams
-
-<div class="mermaid">
-
+<section class="section" aria-labelledby="scratch-title">
+  <div class="section-head">
+    <h2 id="scratch-title">Scratchpad</h2>
+    <p>Rough thinking, fast sketches, and ideas that haven’t earned their own page yet.</p>
+  </div>
+  <div class="scratch">
+    <figure class="scratch-diagram">
+      <div class="mermaid">
 flowchart TD
     A[💡 Idea Spark] --> B[Scope the Lab]
     B --> C[System Sketch]
@@ -94,55 +71,25 @@ flowchart TD
     D --> E[Test & Break]
     E --> F[Harden & Observe]
     F --> B
-
-</div>
-
-Low-friction visual thinking. If it survives iteration, it graduates to a project page.
-
----
-
-### Commands
-
-- `ip a && ip r` — quick sanity check on network state
-- `journalctl -u service --since "10 min ago"` — recent service logs
-- `git status && git diff` — reality check before committing
-
----
-
-### Ideas
-
-- Convert recurring diagrams into reusable templates
-- Add a "threat-awareness" branch to app design flows
-- Tie Scratchpad diagrams directly to project changelogs
-
-## Interactive notes
-
-<div class="notes-panel" id="notes-app">
-  <form id="note-form" class="note-form" autocomplete="off">
-    <div class="note-field">
-      <label for="note-title">Title</label>
-      <input id="note-title" name="note-title" type="text" maxlength="80" required placeholder="New note title">
+      </div>
+      <figcaption>Low-friction visual thinking. If it survives iteration, it graduates to a project page.</figcaption>
+    </figure>
+    <div>
+      <h3>Commands</h3>
+      <dl class="cmds">
+        <dt><code>ip a &amp;&amp; ip r</code></dt><dd>Quick sanity check on network state</dd>
+        <dt><code>journalctl -u service --since "10 min ago"</code></dt><dd>Recent service logs</dd>
+        <dt><code>git status &amp;&amp; git diff</code></dt><dd>Reality check before committing</dd>
+      </dl>
+      <h3>Ideas</h3>
+      <ul>
+        <li>Convert recurring diagrams into reusable templates</li>
+        <li>Add a "threat-awareness" branch to app design flows</li>
+        <li>Tie Scratchpad diagrams directly to project changelogs</li>
+      </ul>
     </div>
-    <div class="note-field">
-      <label for="note-body">Body</label>
-      <textarea id="note-body" name="note-body" rows="4" required placeholder="Details, commands, links, or TODOs"></textarea>
-    </div>
-    <div class="note-actions">
-      <button type="submit" class="note-submit">Save note</button>
-      <span class="note-hint">Stored locally in your browser. No sync, no server.</span>
-      <span id="note-status" class="term-status" role="status" aria-live="polite"></span>
-    </div>
-  </form>
-
-  <div class="notes-list-shell">
-    <div class="notes-list-header">
-      <div class="notes-list-title">stored notes</div>
-      <div id="note-count" class="note-count"></div>
-    </div>
-    <div id="notes-list" class="notes-list" aria-live="polite"></div>
-    <div id="notes-empty" class="notes-empty">No notes yet. Add one above.</div>
   </div>
-</div>
+</section>
 
-<script src="{{ "/assets/js/wiki.js" | relative_url }}?v={{ cache_bust }}"></script>
-<script src="{{ "/assets/js/notes.js" | relative_url }}?v={{ cache_bust }}"></script>
+<script defer src="{{ '/assets/js/wiki.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/notes.js' | relative_url }}"></script>

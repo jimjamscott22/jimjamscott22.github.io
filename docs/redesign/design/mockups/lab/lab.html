@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lab · Jamie Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description"
+  content="Hub for the experimental corners of the site: code playground, browser tools, CVE tracker, security tools catalog, homelab, timeline, notes, and reference info.">
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="../../../../../favicon.svg">
+<!-- Canonical URL -->
+<!-- Theme color & supported color schemes for browser UI -->
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b0f12">
+<script>
+  (function () {
+    var THEME_COLORS = {
+      dark: "#0b0f12",
+      light: "#e4e9e5"
+    };
+    var VALID = { system: true, light: true, dark: true };
+    var pref = "system";
+    try {
+      var stored = localStorage.getItem("jl-theme");
+      if (stored && VALID[stored]) {
+        pref = stored;
+      } else if (localStorage.getItem("theme") !== null || localStorage.getItem("lastDarkTheme") !== null) {
+        // One-time migration from legacy 8-theme keys (SPEC §5.3)
+        localStorage.removeItem("theme");
+        localStorage.removeItem("lastDarkTheme");
+        localStorage.setItem("jl-theme", "system");
+        pref = "system";
+      }
+    } catch (e) {
+      // Storage blocked; fall back to system preference
+    }
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var resolved = pref === "system" ? (prefersDark ? "dark" : "light") : pref;
+    document.documentElement.dataset.theme = resolved;
+    // Lets site.css keep the mobile menu closed until main.js takes over (no layout shift)
+    document.documentElement.classList.add("js");
+    var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta && THEME_COLORS[resolved]) {
+      themeColorMeta.setAttribute("content", THEME_COLORS[resolved]);
+    }
+    var colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+    if (colorSchemeMeta) {
+      colorSchemeMeta.setAttribute("content", pref === "system" ? "light dark" : resolved);
+    }
+  })();
+</script>
+<!-- Open Graph meta tags for social sharing -->
+<!-- Twitter Card meta tags -->
+<!-- Design tokens (all themes live here) -->
+<link rel="stylesheet" href="../../../../../assets/css/tokens.css">
+<!-- Redesigned component & layout stylesheet (Phase 3) -->
+<link rel="stylesheet" href="../../../../../assets/css/site.css">
+<!-- Syntax highlighting (Rouge token colours) -->
+<link rel="stylesheet" href="../../../../../assets/css/syntax.css">
+<!-- Print stylesheet -->
+<link rel="stylesheet" href="../../../../../assets/css/print.css" media="print">
+<!-- RSS Feed -->
+<!-- JSON-LD Structured Data -->
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="site-shell">
+<header class="site-header">
+  <div class="site-container site-header-inner">
+    <a class="site-brand" href="https://jamielab.org/" target="_blank" rel="noopener">
+      <span class="site-brand-chevron" aria-hidden="true">&rsaquo;</span>
+      <span>jamielab</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="site-nav-link" href="https://jamielab.org/blog/" target="_blank" rel="noopener">Writing</a>
+      <a class="site-nav-link" href="lab.html" aria-current="page">Lab</a>
+      <a class="site-nav-link" href="https://jamielab.org/projects/" target="_blank" rel="noopener">Work</a>
+      <a class="site-nav-link" href="https://jamielab.org/about/" target="_blank" rel="noopener">About</a>
+      <a class="site-nav-link" href="https://jamielab.org/assets/files/resume.pdf" target="_blank" rel="noopener" target="_blank" rel="noopener noreferrer">Résumé &#8599;</a>
+    </nav>
+    <div class="site-header-actions">
+      <label class="sr-only" for="theme-select">Color theme</label>
+      <select class="site-theme-picker" id="theme-select" data-theme-picker aria-label="Color theme">
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+      <button class="site-nav-toggle" type="button" aria-expanded="true" aria-controls="site-nav-drawer" hidden>
+        Menu
+      </button>
+    </div>
+  </div>
+  <div class="site-nav-drawer" id="site-nav-drawer">
+    <nav class="site-container site-nav-drawer-list" aria-label="Mobile navigation">
+      <a class="site-nav-link" href="https://jamielab.org/blog/" target="_blank" rel="noopener">Writing</a>
+      <a class="site-nav-link" href="lab.html" aria-current="page">Lab</a>
+      <a class="site-nav-link" href="https://jamielab.org/projects/" target="_blank" rel="noopener">Work</a>
+      <a class="site-nav-link" href="https://jamielab.org/about/" target="_blank" rel="noopener">About</a>
+      <a class="site-nav-link" href="https://jamielab.org/assets/files/resume.pdf" target="_blank" rel="noopener" target="_blank" rel="noopener noreferrer">Résumé &#8599;</a>
+    </nav>
+  </div>
+</header>
+    <main class="site-main" id="main-content">
+      <div class="site-container">
+        <header class="page-head">
+  <h1>Lab</h1>
+  <p class="lead">The experimental side of the site: interactive tools, reference material, and the homelab itself.</p>
+</header>
+<section aria-labelledby="try-title">
+  <h2 id="try-title" class="sr-only">Try something</h2>
+  <div class="lab-try">
+    <article class="lab-panel lab-panel--play">
+      <h3><a class="title-link" href="playground.html">Code Playground</a></h3>
+      <p>Write, run, and share JavaScript and Python directly in your browser.</p>
+      <div class="lab-screen" aria-hidden="true">
+        <pre><span class="k">def</span> <span class="f">hosts</span>(bits):
+    <span class="k">return</span> <span class="n">2</span> ** (<span class="n">32</span> - bits) - <span class="n">2</span>
+<span class="f">print</span>(<span class="f">hosts</span>(<span class="n">24</span>))</pre>
+        <pre class="lab-screen-out">254</pre>
+      </div>
+      <a class="btn btn-primary" href="playground.html">Open playground</a>
+    </article>
+    <article class="lab-panel">
+      <h3><a class="title-link" href="tools.html">Tools</a></h3>
+      <p>Utilities that run entirely in your browser. No data is sent anywhere.</p>
+      <ul class="ref-list">
+        <li><a class="title-link" href="tools.html#password-generator"><span>Password generator</span></a></li>
+        <li><a class="title-link" href="tools.html#encoder"><span>Text encoder and decoder</span></a></li>
+        <li><a class="title-link" href="tools.html#hash-generator"><span>Hash generator</span></a></li>
+        <li><a class="title-link" href="tools.html#ascii-art"><span>ASCII art generator</span></a></li>
+      </ul>
+      <a class="btn btn-secondary" href="tools.html">Browse tools</a>
+    </article>
+  </div>
+</section>
+<section class="section" aria-labelledby="look-title">
+  <h2 id="look-title">Look something up</h2>
+  <div class="ref-cols">
+    <div>
+      <h3>Notes</h3>
+      <p class="muted">Runbooks, how-tos, and quick notes.</p>
+      <ul class="ref-list">
+  <li><a class="title-link" href="https://jamielab.org/notes/vaultwarden-compose-template/" target="_blank" rel="noopener"><span>VaultWarden Services Compose Template</span><span class="meta">homelab</span></a></li>
+  <li><a class="title-link" href="https://jamielab.org/notes/pfsense-rule-tuning/" target="_blank" rel="noopener"><span>pfSense Rule Tuning</span><span class="meta">networking</span></a></li>
+  <li><a class="title-link" href="https://jamielab.org/notes/pihole-blocklist-trims/" target="_blank" rel="noopener"><span>Pi-hole Blocklist Trims</span><span class="meta">homelab</span></a></li>
+</ul>
+      <a href="notes.html">All 5 notes</a>
+    </div>
+    <div>
+      <h3>Reference pages</h3>
+      <p class="muted">In-depth sheets on networking and programming.</p>
+      <ul class="ref-list">
+  <li><a class="title-link" href="https://jamielab.org/info/python-basics/" target="_blank" rel="noopener"><span>Python Basics</span><span class="meta">programming</span></a></li>
+  <li><a class="title-link" href="https://jamielab.org/info/python-advanced/" target="_blank" rel="noopener"><span>Python Advanced</span><span class="meta">programming</span></a></li>
+  <li><a class="title-link" href="https://jamielab.org/info/java-basics/" target="_blank" rel="noopener"><span>Java Basics</span><span class="meta">programming</span></a></li>
+</ul>
+      <a href="info.html">All 11 reference pages</a>
+    </div>
+    <div>
+      <h3>Security tools</h3>
+      <p class="muted">The tools I use and recommend.</p>
+      <ul class="ref-list">
+        <li><a class="title-link" href="https://portswigger.net/burp" target="_blank" rel="noopener noreferrer"><span>Burp Suite</span><span class="meta">web</span></a></li><li><a class="title-link" href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener noreferrer"><span>CyberChef</span><span class="meta">misc</span></a></li><li><a class="title-link" href="https://ghidra-sre.org/" target="_blank" rel="noopener noreferrer"><span>Ghidra</span><span class="meta">forensics</span></a></li>
+      </ul>
+      <a href="security.html">All 8 tools</a>
+    </div>
+    <div>
+      <h3>CVE tracker</h3>
+      <p class="muted">Vulnerabilities I’m researching, patching, or mitigating.</p>
+      <ul class="ref-list">
+        <li><a class="title-link" href="cve.html"><span>XZ Utils backdoor (liblzma)</span><span class="meta">critical</span></a></li><li><a class="title-link" href="cve.html"><span>WebP heap buffer overflow (libwebp)</span><span class="meta">high</span></a></li><li><a class="title-link" href="cve.html"><span>Log4Shell (Log4j JNDI RCE)</span><span class="meta">critical</span></a></li>
+      </ul>
+      <a href="cve.html">All 3 CVEs</a>
+    </div>
+  </div>
+</section>
+<section class="section" aria-labelledby="runs-title">
+  <h2 id="runs-title">See what’s running</h2>
+  <div class="rows">
+    <article class="row row--project">
+      <div class="row-main">
+        <h3><a class="title-link" href="homelab.html">Homelab</a></h3>
+        <p>Pi-hole DNS, a Tailscale mesh, network infrastructure, and the self-hosted apps on top.</p>
+        <div class="card-links"><a class="card-link" href="homelab.html">View homelab →</a></div>
+      </div>
+      <img class="row-thumb" src="../../../../../img/network_topology_var.webp" alt="Homelab network diagram with a firewall, managed switch, Raspberry Pi and NAS" width="1024" height="1024" loading="lazy" decoding="async" />
+    </article>
+    <article class="row row--project">
+      <div class="row-main">
+        <h3><a class="title-link" href="timeline.html">Timeline</a></h3>
+        <p>Projects, blog posts, and milestones in the order they happened.</p>
+        <div class="card-links"><a class="card-link" href="timeline.html">View timeline →</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+<p class="lab-hint">There’s a small terminal on every page. Press <kbd>Ctrl</kbd> + <kbd>`</kbd> to open it, then type <code>help</code>.</p>
+      </div>
+    </main>
+    <footer class="site-footer">
+  <div class="site-container site-footer-inner">
+    <div class="site-footer-brand">jamielab.org &middot; Experiments. Networks. Homelab. Code.</div>
+    <div class="site-footer-links">
+      <a href="https://jamielab.org/feed.xml" target="_blank" rel="noopener">RSS</a>
+      <a href="https://github.com/jimjamscott22" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="lab.html">Lab</a>
+    </div>
+  </div>
+</footer>
+  </div>
+<!-- Terminal loading states (page transitions + async spinners) -->
+<script defer src="../../../../../assets/js/loader.js"></script>
+<!-- Base JS (optional but useful later) -->
+<script defer src="../../../../../assets/js/main.js"></script>
+<script defer src="../../../../../assets/js/code-copy.js"></script>
+<script defer src="../../../../../assets/js/back-to-top.js"></script>
+<!-- Theme picker JS (deferred to run after DOM is parsed) -->
+<script defer src="../../../../../assets/js/theme-picker.js"></script>
+<!-- Site data URLs -->
+<script>
+  window.siteDataUrl = "/assets/data/site-data.json?v=1798786700";
+  // Project admin API URL
+  window.projectAdminApiUrl = "";
+</script>
+<!-- Interactive Terminal -->
+<script defer src="../../../../../assets/js/terminal.js"></script>
+<script src="mock.js"></script></body>
+</html>

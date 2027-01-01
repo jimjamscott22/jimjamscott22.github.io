@@ -81,16 +81,16 @@
     let strength, color;
     if (score <= 3) {
       strength = 'Weak';
-      color = '#ff4444';
+      color = 'var(--color-danger)';
     } else if (score <= 5) {
       strength = 'Fair';
-      color = '#ffaa00';
+      color = 'var(--color-warning)';
     } else if (score <= 7) {
       strength = 'Strong';
-      color = '#00ff88';
+      color = 'var(--color-success)';
     } else {
       strength = 'Very Strong';
-      color = '#00e5ff';
+      color = 'var(--color-success)';
     }
 
     pwStrength.textContent = `Strength: ${strength}`;

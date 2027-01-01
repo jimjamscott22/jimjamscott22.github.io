@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CVE Tracker · Jamie Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description"
+  content="Vulnerabilities I'm actively researching, patching, or mitigating in the homelab — with severity, status, and references.">
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="../../../../../favicon.svg">
+<!-- Canonical URL -->
+<!-- Theme color & supported color schemes for browser UI -->
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b0f12">
+<script>
+  (function () {
+    var THEME_COLORS = {
+      dark: "#0b0f12",
+      light: "#e4e9e5"
+    };
+    var VALID = { system: true, light: true, dark: true };
+    var pref = "system";
+    try {
+      var stored = localStorage.getItem("jl-theme");
+      if (stored && VALID[stored]) {
+        pref = stored;
+      } else if (localStorage.getItem("theme") !== null || localStorage.getItem("lastDarkTheme") !== null) {
+        // One-time migration from legacy 8-theme keys (SPEC §5.3)
+        localStorage.removeItem("theme");
+        localStorage.removeItem("lastDarkTheme");
+        localStorage.setItem("jl-theme", "system");
+        pref = "system";
+      }
+    } catch (e) {
+      // Storage blocked; fall back to system preference
+    }
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var resolved = pref === "system" ? (prefersDark ? "dark" : "light") : pref;
+    document.documentElement.dataset.theme = resolved;
+    // Lets site.css keep the mobile menu closed until main.js takes over (no layout shift)
+    document.documentElement.classList.add("js");
+    var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta && THEME_COLORS[resolved]) {
+      themeColorMeta.setAttribute("content", THEME_COLORS[resolved]);
+    }
+    var colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+    if (colorSchemeMeta) {
+      colorSchemeMeta.setAttribute("content", pref === "system" ? "light dark" : resolved);
+    }
+  })();
+</script>
+<!-- Open Graph meta tags for social sharing -->
+<!-- Twitter Card meta tags -->
+<!-- Design tokens (all themes live here) -->
+<link rel="stylesheet" href="../../../../../assets/css/tokens.css">
+<!-- Redesigned component & layout stylesheet (Phase 3) -->
+<link rel="stylesheet" href="../../../../../assets/css/site.css">
+<!-- Syntax highlighting (Rouge token colours) -->
+<link rel="stylesheet" href="../../../../../assets/css/syntax.css">
+<!-- Print stylesheet -->
+<link rel="stylesheet" href="../../../../../assets/css/print.css" media="print">
+<!-- RSS Feed -->
+<!-- JSON-LD Structured Data -->
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="site-shell">
+<header class="site-header">
+  <div class="site-container site-header-inner">
+    <a class="site-brand" href="https://jamielab.org/" target="_blank" rel="noopener">
+      <span class="site-brand-chevron" aria-hidden="true">&rsaquo;</span>
+      <span>jamielab</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="site-nav-link" href="https://jamielab.org/blog/" target="_blank" rel="noopener">Writing</a>
+      <a class="site-nav-link" href="lab.html" aria-current="page">Lab</a>
+      <a class="site-nav-link" href="https://jamielab.org/projects/" target="_blank" rel="noopener">Work</a>
+      <a class="site-nav-link" href="https://jamielab.org/about/" target="_blank" rel="noopener">About</a>
+      <a class="site-nav-link" href="https://jamielab.org/assets/files/resume.pdf" target="_blank" rel="noopener" target="_blank" rel="noopener noreferrer">Résumé &#8599;</a>
+    </nav>
+    <div class="site-header-actions">
+      <label class="sr-only" for="theme-select">Color theme</label>
+      <select class="site-theme-picker" id="theme-select" data-theme-picker aria-label="Color theme">
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+      <button class="site-nav-toggle" type="button" aria-expanded="true" aria-controls="site-nav-drawer" hidden>
+        Menu
+      </button>
+    </div>
+  </div>
+  <div class="site-nav-drawer" id="site-nav-drawer">
+    <nav class="site-container site-nav-drawer-list" aria-label="Mobile navigation">
+      <a class="site-nav-link" href="https://jamielab.org/blog/" target="_blank" rel="noopener">Writing</a>
+      <a class="site-nav-link" href="lab.html" aria-current="page">Lab</a>
+      <a class="site-nav-link" href="https://jamielab.org/projects/" target="_blank" rel="noopener">Work</a>
+      <a class="site-nav-link" href="https://jamielab.org/about/" target="_blank" rel="noopener">About</a>
+      <a class="site-nav-link" href="https://jamielab.org/assets/files/resume.pdf" target="_blank" rel="noopener" target="_blank" rel="noopener noreferrer">Résumé &#8599;</a>
+    </nav>
+  </div>
+</header>
+    <main class="site-main" id="main-content">
+      <div class="site-container">
+<header class="page-head">
+  <h1>CVE tracker</h1>
+  <p class="lead">Vulnerabilities I’m researching, patching, or mitigating across the homelab.</p>
+</header>
+<div class="lab-filter">
+  <div>
+    <label for="cve-search">Search CVEs</label>
+    <input type="search" id="cve-search" class="search-input" placeholder="ID, product, or tag" autocomplete="off" />
+  </div>
+  <div class="filter-row" role="group" aria-label="Severity">
+  <span class="filter-name" aria-hidden="true">Severity</span>
+  <button class="cve-sev-btn active" type="button" data-severity="all">All</button>
+  <button class="cve-sev-btn" type="button" data-severity="critical">Critical</button>
+  <button class="cve-sev-btn" type="button" data-severity="high">High</button>
+  <button class="cve-sev-btn" type="button" data-severity="medium">Medium</button>
+  <button class="cve-sev-btn" type="button" data-severity="low">Low</button>
+</div>
+  <div class="filter-row" role="group" aria-label="Status">
+  <span class="filter-name" aria-hidden="true">Status</span>
+  <button class="cve-status-btn active" type="button" data-status="all">All</button>
+  <button class="cve-status-btn" type="button" data-status="mitigated">Mitigated</button>
+  <button class="cve-status-btn" type="button" data-status="resolved">Resolved</button>
+  <button class="cve-status-btn" type="button" data-status="watching">Watching</button>
+</div>
+  <p id="cve-count" class="search-count" aria-live="polite"></p>
+</div>
+<h2 class="sr-only">Tracked CVEs</h2>
+<div class="rows" id="cve-grid">
+  <article class="row row--cve cve-card" data-severity="critical" data-status="mitigated" data-id="cve-2024-3094" data-affected="xz-utils 5.6.0 / 5.6.1" data-tags="supply-chain,ssh,backdoor,linux">
+    <div class="cvss cvss--critical"><strong>10.0</strong><span>Critical</span></div>
+    <div class="row-main">
+      <div class="row-title"><h3>XZ Utils backdoor (liblzma)</h3><span class="badge status status-mitigated">mitigated</span></div>
+      <p>Malicious code injected into the xz/liblzma build process creating an SSH backdoor. Audited homelab hosts and confirmed no affected versions deployed.
+</p>
+      <dl class="facts">
+        <div><dt>Affected</dt><dd>xz-utils 5.6.0 / 5.6.1</dd></div>
+        <div><dt>Tracked since</dt><dd>2026-03-30</dd></div>
+      </dl>
+<div class="card-meta">
+      <span class="badge tag">supply-chain</span>
+      <span class="badge tag">ssh</span>
+      <span class="badge tag">backdoor</span>
+      <span class="badge tag">linux</span>
+</div>
+      <div class="card-links"><a class="card-link" href="https://nvd.nist.gov/vuln/detail/CVE-2024-3094" target="_blank" rel="noopener noreferrer">CVE-2024-3094 ↗</a><a class="card-link" href="https://www.openwall.com/lists/oss-security/2024/03/29/4" target="_blank" rel="noopener noreferrer">Advisory ↗</a></div>
+    </div>
+  </article>
+  <article class="row row--cve cve-card" data-severity="high" data-status="watching" data-id="cve-2023-4863" data-affected="libwebp (chrome, electron, many apps)" data-tags="browser,heap-overflow,image-parsing">
+    <div class="cvss cvss--high"><strong>8.8</strong><span>High</span></div>
+    <div class="row-main">
+      <div class="row-title"><h3>WebP heap buffer overflow (libwebp)</h3><span class="badge status status-watching">watching</span></div>
+      <p>Heap buffer overflow in libwebp's Huffman decoding, widely exploitable through any app that decodes WebP images. Tracking patch propagation.
+</p>
+      <dl class="facts">
+        <div><dt>Affected</dt><dd>libwebp (Chrome, Electron, many apps)</dd></div>
+        <div><dt>Tracked since</dt><dd>2026-02-05</dd></div>
+      </dl>
+<div class="card-meta">
+      <span class="badge tag">browser</span>
+      <span class="badge tag">heap-overflow</span>
+      <span class="badge tag">image-parsing</span>
+</div>
+      <div class="card-links"><a class="card-link" href="https://nvd.nist.gov/vuln/detail/CVE-2023-4863" target="_blank" rel="noopener noreferrer">CVE-2023-4863 ↗</a></div>
+    </div>
+  </article>
+  <article class="row row--cve cve-card" data-severity="critical" data-status="resolved" data-id="cve-2021-44228" data-affected="apache log4j 2 &lt; 2.17.0" data-tags="java,rce,jndi,logging">
+    <div class="cvss cvss--critical"><strong>10.0</strong><span>Critical</span></div>
+    <div class="row-main">
+      <div class="row-title"><h3>Log4Shell (Log4j JNDI RCE)</h3><span class="badge status status-resolved">resolved</span></div>
+      <p>Unauthenticated remote code execution via JNDI lookups in Log4j 2. Reviewing as part of a Java security study; reproduced in an isolated lab VM.
+</p>
+      <dl class="facts">
+        <div><dt>Affected</dt><dd>Apache Log4j 2 &lt; 2.17.0</dd></div>
+        <div><dt>Tracked since</dt><dd>2026-01-12</dd></div>
+      </dl>
+<div class="card-meta">
+      <span class="badge tag">java</span>
+      <span class="badge tag">rce</span>
+      <span class="badge tag">jndi</span>
+      <span class="badge tag">logging</span>
+</div>
+      <div class="card-links"><a class="card-link" href="https://nvd.nist.gov/vuln/detail/CVE-2021-44228" target="_blank" rel="noopener noreferrer">CVE-2021-44228 ↗</a></div>
+    </div>
+  </article>
+</div>
+<script defer="" src="../../../../../assets/js/cve-tracker.js"></script>
+      </div>
+    </main>
+    <footer class="site-footer">
+  <div class="site-container site-footer-inner">
+    <div class="site-footer-brand">jamielab.org &middot; Experiments. Networks. Homelab. Code.</div>
+    <div class="site-footer-links">
+      <a href="https://jamielab.org/feed.xml" target="_blank" rel="noopener">RSS</a>
+      <a href="https://github.com/jimjamscott22" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="lab.html">Lab</a>
+    </div>
+  </div>
+</footer>
+  </div>
+<!-- Terminal loading states (page transitions + async spinners) -->
+<script defer src="../../../../../assets/js/loader.js"></script>
+<!-- Base JS (optional but useful later) -->
+<script defer src="../../../../../assets/js/main.js"></script>
+<script defer src="../../../../../assets/js/code-copy.js"></script>
+<script defer src="../../../../../assets/js/back-to-top.js"></script>
+<!-- Theme picker JS (deferred to run after DOM is parsed) -->
+<script defer src="../../../../../assets/js/theme-picker.js"></script>
+<!-- Site data URLs -->
+<script>
+  window.siteDataUrl = "/assets/data/site-data.json?v=1798786700";
+  // Project admin API URL
+  window.projectAdminApiUrl = "";
+</script>
+<!-- Interactive Terminal -->
+<script defer src="../../../../../assets/js/terminal.js"></script>
+<script src="mock.js"></script></body>
+</html>

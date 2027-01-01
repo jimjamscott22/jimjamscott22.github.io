@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tools · Jamie Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description"
+  content="Interactive browser-based utilities including text converters, encoders, and other useful tools for developers and security professionals.">
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="../../../../../favicon.svg">
+<!-- Canonical URL -->
+<!-- Theme color & supported color schemes for browser UI -->
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b0f12">
+<script>
+  (function () {
+    var THEME_COLORS = {
+      dark: "#0b0f12",
+      light: "#e4e9e5"
+    };
+    var VALID = { system: true, light: true, dark: true };
+    var pref = "system";
+    try {
+      var stored = localStorage.getItem("jl-theme");
+      if (stored && VALID[stored]) {
+        pref = stored;
+      } else if (localStorage.getItem("theme") !== null || localStorage.getItem("lastDarkTheme") !== null) {
+        // One-time migration from legacy 8-theme keys (SPEC §5.3)
+        localStorage.removeItem("theme");
+        localStorage.removeItem("lastDarkTheme");
+        localStorage.setItem("jl-theme", "system");
+        pref = "system";
+      }
+    } catch (e) {
+      // Storage blocked; fall back to system preference
+    }
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var resolved = pref === "system" ? (prefersDark ? "dark" : "light") : pref;
+    document.documentElement.dataset.theme = resolved;
+    // Lets site.css keep the mobile menu closed until main.js takes over (no layout shift)
+    document.documentElement.classList.add("js");
+    var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta && THEME_COLORS[resolved]) {
+      themeColorMeta.setAttribute("content", THEME_COLORS[resolved]);
+    }
+    var colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+    if (colorSchemeMeta) {
+      colorSchemeMeta.setAttribute("content", pref === "system" ? "light dark" : resolved);
+    }
+  })();
+</script>
+<!-- Open Graph meta tags for social sharing -->
+<!-- Twitter Card meta tags -->
+<!-- Design tokens (all themes live here) -->
+<link rel="stylesheet" href="../../../../../assets/css/tokens.css">
+<!-- Redesigned component & layout stylesheet (Phase 3) -->
+<link rel="stylesheet" href="../../../../../assets/css/site.css">
+<!-- Syntax highlighting (Rouge token colours) -->
+<link rel="stylesheet" href="../../../../../assets/css/syntax.css">
+<!-- Print stylesheet -->
+<link rel="stylesheet" href="../../../../../assets/css/print.css" media="print">
+<!-- RSS Feed -->
+<!-- JSON-LD Structured Data -->
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="site-shell">
+<header class="site-header">
+  <div class="site-container site-header-inner">
+    <a class="site-brand" href="https://jamielab.org/" target="_blank" rel="noopener">
+      <span class="site-brand-chevron" aria-hidden="true">&rsaquo;</span>
+      <span>jamielab</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="site-nav-link" href="https://jamielab.org/blog/" target="_blank" rel="noopener">Writing</a>
+      <a class="site-nav-link" href="lab.html" aria-current="page">Lab</a>
+      <a class="site-nav-link" href="https://jamielab.org/projects/" target="_blank" rel="noopener">Work</a>
+      <a class="site-nav-link" href="https://jamielab.org/about/" target="_blank" rel="noopener">About</a>
+      <a class="site-nav-link" href="https://jamielab.org/assets/files/resume.pdf" target="_blank" rel="noopener" target="_blank" rel="noopener noreferrer">Résumé &#8599;</a>
+    </nav>
+    <div class="site-header-actions">
+      <label class="sr-only" for="theme-select">Color theme</label>
+      <select class="site-theme-picker" id="theme-select" data-theme-picker aria-label="Color theme">
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+      <button class="site-nav-toggle" type="button" aria-expanded="true" aria-controls="site-nav-drawer" hidden>
+        Menu
+      </button>
+    </div>
+  </div>
+  <div class="site-nav-drawer" id="site-nav-drawer">
+    <nav class="site-container site-nav-drawer-list" aria-label="Mobile navigation">
+      <a class="site-nav-link" href="https://jamielab.org/blog/" target="_blank" rel="noopener">Writing</a>
+      <a class="site-nav-link" href="lab.html" aria-current="page">Lab</a>
+      <a class="site-nav-link" href="https://jamielab.org/projects/" target="_blank" rel="noopener">Work</a>
+      <a class="site-nav-link" href="https://jamielab.org/about/" target="_blank" rel="noopener">About</a>
+      <a class="site-nav-link" href="https://jamielab.org/assets/files/resume.pdf" target="_blank" rel="noopener" target="_blank" rel="noopener noreferrer">Résumé &#8599;</a>
+    </nav>
+  </div>
+</header>
+    <main class="site-main" id="main-content">
+      <div class="site-container">
+        <header class="page-head">
+  <h1>Tools</h1>
+  <p class="lead">Everything here runs in your browser. No data is sent anywhere.</p>
+</header>
+<div class="tools-grid">
+<div class="tool-card" id="password-generator">
+<h2>Password generator</h2>
+<p>Generate secure, customizable passwords.</p>
+<div class="tool-controls">
+<div class="control-row">
+<label for="pw-length">Length: <span id="pw-length-display">16</span></label>
+<input type="range" id="pw-length" min="8" max="64" value="16" />
+</div>
+<div class="control-row checkbox-group">
+<label><input type="checkbox" id="pw-upper" checked="" /> Uppercase (A-Z)</label>
+<label><input type="checkbox" id="pw-lower" checked="" /> Lowercase (a-z)</label>
+<label><input type="checkbox" id="pw-numbers" checked="" /> Numbers (0-9)</label>
+<label><input type="checkbox" id="pw-symbols" checked="" /> Symbols (!@#$...)</label>
+</div>
+<div class="output-box">
+<input type="text" id="pw-output" aria-label="Generated password" readonly="" placeholder="Click Generate" />
+<button type="button" class="btn btn-secondary copy-btn" data-copy="pw-output" aria-label="Copy password">Copy</button>
+</div>
+<div class="button-row">
+<button type="button" class="btn btn-primary" id="pw-generate">Generate</button>
+</div>
+<div class="pw-strength" id="pw-strength"></div>
+</div>
+</div>
+<div class="tool-card" id="ascii-art">
+<h2>ASCII art generator</h2>
+<p>Transform text into ASCII art banners.</p>
+<div class="tool-controls">
+<div class="control-row">
+<label for="ascii-input">Text</label>
+<input type="text" id="ascii-input" placeholder="Enter text..." maxlength="20" />
+</div>
+<div class="control-row">
+<label for="ascii-font">Style</label>
+<select id="ascii-font">
+<option value="block">Block</option>
+<option value="banner">Banner</option>
+<option value="mini">Mini</option>
+<option value="slant">Slant</option>
+<option value="digital">Digital</option>
+</select>
+</div>
+<div class="output-box ascii-output-container">
+<pre id="ascii-output" class="ascii-pre">Type something above...</pre>
+<button type="button" class="btn btn-secondary copy-btn" data-copy-pre="ascii-output" aria-label="Copy ASCII art">Copy</button>
+</div>
+</div>
+</div>
+<div class="tool-card" id="encoder">
+<h2>Text encoder and decoder</h2>
+<p>Convert text between different encodings.</p>
+<div class="tool-controls">
+<div class="control-row">
+<label for="encoder-input">Input</label>
+<textarea id="encoder-input" rows="3" placeholder="Enter text to encode/decode..."></textarea>
+</div>
+<div class="control-row">
+<label for="encoder-mode">Mode</label>
+<select id="encoder-mode">
+<option value="base64-encode">Base64 Encode</option>
+<option value="base64-decode">Base64 Decode</option>
+<option value="binary">Text → Binary</option>
+<option value="binary-decode">Binary → Text</option>
+<option value="hex">Text → Hex</option>
+<option value="hex-decode">Hex → Text</option>
+<option value="rot13">ROT13</option>
+<option value="reverse">Reverse</option>
+<option value="url-encode">URL Encode</option>
+<option value="url-decode">URL Decode</option>
+</select>
+</div>
+<div class="output-box">
+<textarea id="encoder-output" aria-label="Output" rows="3" readonly="" placeholder="Output will appear here..."></textarea>
+<button type="button" class="btn btn-secondary copy-btn" data-copy-textarea="encoder-output" aria-label="Copy output">Copy</button>
+</div>
+<div class="button-row">
+<button type="button" class="btn btn-primary" id="encoder-convert">Convert</button>
+<button type="button" class="btn btn-secondary" id="encoder-swap">Swap ↔</button>
+</div>
+</div>
+</div>
+<div class="tool-card" id="hash-generator">
+<h2>Hash generator</h2>
+<p>Generate cryptographic hashes of text.</p>
+<div class="tool-controls">
+<div class="control-row">
+<label for="hash-input">Input</label>
+<textarea id="hash-input" rows="2" placeholder="Enter text to hash..."></textarea>
+</div>
+<div class="hash-results">
+<div class="hash-row">
+<label class="hash-label" for="hash-md5">MD5</label>
+<input type="text" id="hash-md5" readonly="" />
+<button type="button" class="btn btn-secondary copy-btn" data-copy="hash-md5" aria-label="Copy MD5">Copy</button>
+</div>
+<div class="hash-row">
+<label class="hash-label" for="hash-sha1">SHA-1</label>
+<input type="text" id="hash-sha1" readonly="" />
+<button type="button" class="btn btn-secondary copy-btn" data-copy="hash-sha1" aria-label="Copy SHA-1">Copy</button>
+</div>
+<div class="hash-row">
+<label class="hash-label" for="hash-sha256">SHA-256</label>
+<input type="text" id="hash-sha256" readonly="" />
+<button type="button" class="btn btn-secondary copy-btn" data-copy="hash-sha256" aria-label="Copy SHA-256">Copy</button>
+</div>
+<div class="hash-row">
+<label class="hash-label" for="hash-sha512">SHA-512</label>
+<input type="text" id="hash-sha512" readonly="" />
+<button type="button" class="btn btn-secondary copy-btn" data-copy="hash-sha512" aria-label="Copy SHA-512">Copy</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script defer="" src="../../../../../assets/js/tools.js"></script>
+      </div>
+    </main>
+    <footer class="site-footer">
+  <div class="site-container site-footer-inner">
+    <div class="site-footer-brand">jamielab.org &middot; Experiments. Networks. Homelab. Code.</div>
+    <div class="site-footer-links">
+      <a href="https://jamielab.org/feed.xml" target="_blank" rel="noopener">RSS</a>
+      <a href="https://github.com/jimjamscott22" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="lab.html">Lab</a>
+    </div>
+  </div>
+</footer>
+  </div>
+<!-- Terminal loading states (page transitions + async spinners) -->
+<script defer src="../../../../../assets/js/loader.js"></script>
+<!-- Base JS (optional but useful later) -->
+<script defer src="../../../../../assets/js/main.js"></script>
+<script defer src="../../../../../assets/js/code-copy.js"></script>
+<script defer src="../../../../../assets/js/back-to-top.js"></script>
+<!-- Theme picker JS (deferred to run after DOM is parsed) -->
+<script defer src="../../../../../assets/js/theme-picker.js"></script>
+<!-- Site data URLs -->
+<script>
+  window.siteDataUrl = "/assets/data/site-data.json?v=1798786700";
+  // Project admin API URL
+  window.projectAdminApiUrl = "";
+</script>
+<!-- Interactive Terminal -->
+<script defer src="../../../../../assets/js/terminal.js"></script>
+<script src="mock.js"></script></body>
+</html>

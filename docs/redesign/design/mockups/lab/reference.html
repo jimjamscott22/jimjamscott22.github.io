@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OSI Model — The 7 Layers · Jamie Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description"
+  content="The OSI model explained layer by layer, from Physical to Application, with protocols, devices, and data units for each layer plus a quick-reference table.">
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="../../../../../favicon.svg">
+<!-- Canonical URL -->
+<!-- Theme color & supported color schemes for browser UI -->
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b0f12">
+<script>
+  (function () {
+    var THEME_COLORS = {
+      dark: "#0b0f12",
+      light: "#e4e9e5"
+    };
+    var VALID = { system: true, light: true, dark: true };
+    var pref = "system";
+    try {
+      var stored = localStorage.getItem("jl-theme");
+      if (stored && VALID[stored]) {
+        pref = stored;
+      } else if (localStorage.getItem("theme") !== null || localStorage.getItem("lastDarkTheme") !== null) {
+        // One-time migration from legacy 8-theme keys (SPEC §5.3)
+        localStorage.removeItem("theme");
+        localStorage.removeItem("lastDarkTheme");
+        localStorage.setItem("jl-theme", "system");
+        pref = "system";
+      }
+    } catch (e) {
+      // Storage blocked; fall back to system preference
+    }
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var resolved = pref === "system" ? (prefersDark ? "dark" : "light") : pref;
+    document.documentElement.dataset.theme = resolved;
+    // Lets site.css keep the mobile menu closed until main.js takes over (no layout shift)
+    document.documentElement.classList.add("js");
+    var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta && THEME_COLORS[resolved]) {
+      themeColorMeta.setAttribute("content", THEME_COLORS[resolved]);
+    }
+    var colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+    if (colorSchemeMeta) {
+      colorSchemeMeta.setAttribute("content", pref === "system" ? "light dark" : resolved);
+    }
+  })();
+</script>
+<!-- Open Graph meta tags for social sharing -->
+<!-- Twitter Card meta tags -->
+<!-- Design tokens (all themes live here) -->
+<link rel="stylesheet" href="../../../../../assets/css/tokens.css">
+<!-- Redesigned component & layout stylesheet (Phase 3) -->
+<link rel="stylesheet" href="../../../../../assets/css/site.css">
+<!-- Syntax highlighting (Rouge token colours) -->
+<link rel="stylesheet" href="../../../../../assets/css/syntax.css">
+<!-- Print stylesheet -->
+<link rel="stylesheet" href="../../../../../assets/css/print.css" media="print">
+<!-- RSS Feed -->
+<!-- JSON-LD Structured Data -->
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="site-shell">
+<header class="site-header">
+  <div class="site-container site-header-inner">
+    <a class="site-brand" href="https://jamielab.org/" target="_blank" rel="noopener">
+      <span class="site-brand-chevron" aria-hidden="true">&rsaquo;</span>
+      <span>jamielab</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="site-nav-link" href="https://jamielab.org/blog/" target="_blank" rel="noopener">Writing</a>
+      <a class="site-nav-link" href="lab.html" aria-current="page">Lab</a>
+      <a class="site-nav-link" href="https://jamielab.org/projects/" target="_blank" rel="noopener">Work</a>
+      <a class="site-nav-link" href="https://jamielab.org/about/" target="_blank" rel="noopener">About</a>
+      <a class="site-nav-link" href="https://jamielab.org/assets/files/resume.pdf" target="_blank" rel="noopener" target="_blank" rel="noopener noreferrer">Résumé &#8599;</a>
+    </nav>
+    <div class="site-header-actions">
+      <label class="sr-only" for="theme-select">Color theme</label>
+      <select class="site-theme-picker" id="theme-select" data-theme-picker aria-label="Color theme">
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+      <button class="site-nav-toggle" type="button" aria-expanded="true" aria-controls="site-nav-drawer" hidden>
+        Menu
+      </button>
+    </div>
+  </div>
+  <div class="site-nav-drawer" id="site-nav-drawer">
+    <nav class="site-container site-nav-drawer-list" aria-label="Mobile navigation">
+      <a class="site-nav-link" href="https://jamielab.org/blog/" target="_blank" rel="noopener">Writing</a>
+      <a class="site-nav-link" href="lab.html" aria-current="page">Lab</a>
+      <a class="site-nav-link" href="https://jamielab.org/projects/" target="_blank" rel="noopener">Work</a>
+      <a class="site-nav-link" href="https://jamielab.org/about/" target="_blank" rel="noopener">About</a>
+      <a class="site-nav-link" href="https://jamielab.org/assets/files/resume.pdf" target="_blank" rel="noopener" target="_blank" rel="noopener noreferrer">Résumé &#8599;</a>
+    </nav>
+  </div>
+</header>
+    <main class="site-main" id="main-content">
+      <div class="site-container">
+        <a class="crumb" href="info.html">← All reference pages</a>
+<article>
+  <header class="page-head">
+    <h1>OSI Model — The 7 Layers</h1>
+    <p class="lead">The OSI model explained layer by layer, from Physical to Application, with protocols, devices, and data units for each layer plus a quick-reference table.</p>
+  </header>
+  <div class="read">
+    <aside class="aside" aria-label="Page details">
+      <dl>
+        <dt>Updated</dt><dd>February 15, 2026</dd>
+        <dt>Topics</dt><dd>
+<div class="card-meta">
+      <span class="badge tag">networking</span>
+      <span class="badge tag">osi</span>
+      <span class="badge tag">protocols</span>
+</div>
+</dd>
+      </dl>
+      <details class="toc">
+  <summary>On this page</summary>
+  <ol class="toc-list">
+    <li><a class="toc-link" href="#quick-reference">Quick Reference</a></li>
+    <li><a class="toc-link" href="#layer-1--physical">Layer 1 — Physical</a></li>
+    <li><a class="toc-link" href="#layer-2--data-link">Layer 2 — Data Link</a></li>
+    <li><a class="toc-link" href="#layer-3--network">Layer 3 — Network</a></li>
+    <li><a class="toc-link" href="#layer-4--transport">Layer 4 — Transport</a></li>
+    <li><a class="toc-link" href="#layer-5--session">Layer 5 — Session</a></li>
+    <li><a class="toc-link" href="#layer-6--presentation">Layer 6 — Presentation</a></li>
+    <li><a class="toc-link" href="#layer-7--application">Layer 7 — Application</a></li>
+    <li><a class="toc-link" href="#mnemonic">Mnemonic</a></li>
+    <li><a class="toc-link" href="#osi-vs-tcpip-model">OSI vs TCP/IP Model</a></li>
+    <li><a class="toc-link" href="#troubleshooting-by-layer">Troubleshooting by Layer</a></li>
+  </ol>
+</details>
+<script>
+  // Open beside the text on wide screens; runs here so the page never shifts
+  if (window.matchMedia("(min-width: 900px)").matches) document.querySelector(".toc").open = true;
+</script>
+    </aside>
+    <div class="post-body"><p>The Open Systems Interconnection (OSI) model is a conceptual framework that standardises how network communication is structured. It divides networking into seven distinct layers, each with a specific responsibility.</p><!--more-->
+<hr />
+<figure class="content-image content-image--wide">
+  <img src="../../../../../img/7osi_layers2.webp" alt="The seven OSI model layers from physical to application, stacked and labeled" width="784" height="1168" loading="lazy" decoding="async" />
+  <figcaption>The 7 OSI layers</figcaption>
+</figure>
+<h2 id="quick-reference">Quick Reference</h2>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight" tabindex="0"><code>Layer 7  Application    ← User-facing (HTTP, DNS, FTP)
+Layer 6  Presentation   ← Data format &amp; encryption (SSL/TLS, JPEG)
+Layer 5  Session        ← Connection management (NetBIOS, RPC)
+Layer 4  Transport      ← Reliable delivery (TCP, UDP)
+Layer 3  Network        ← Routing &amp; addressing (IP, ICMP)
+Layer 2  Data Link      ← Framing &amp; MAC addressing (Ethernet, Wi-Fi)
+Layer 1  Physical       ← Bits on the wire (cables, signals)
+</code></pre></div></div>
+<hr />
+<h2 id="layer-1--physical">Layer 1 — Physical</h2>
+<p>The lowest layer. Deals with the physical transmission of raw bits over a communication channel.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table"><table>
+  <thead>
+    <tr>
+      <th>Aspect</th>
+      <th>Detail</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Unit</strong></td>
+      <td>Bit</td>
+    </tr>
+    <tr>
+      <td><strong>Function</strong></td>
+      <td>Transmits raw binary data over physical media</td>
+    </tr>
+    <tr>
+      <td><strong>Examples</strong></td>
+      <td>Ethernet cables (Cat5e/6), fibre optic, radio waves, USB</td>
+    </tr>
+    <tr>
+      <td><strong>Devices</strong></td>
+      <td>Hubs, repeaters, network adapters, cables</td>
+    </tr>
+  </tbody>
+</table></div>
+<p><strong>Key concepts:</strong></p>
+<ul>
+  <li>Voltage levels, signal timing, data rates</li>
+  <li>Connector types (RJ45, SFP, coaxial)</li>
+  <li>Transmission modes: simplex, half-duplex, full-duplex</li>
+  <li>Encoding schemes (Manchester, NRZ)</li>
+</ul>
+<hr />
+<h2 id="layer-2--data-link">Layer 2 — Data Link</h2>
+<p>Provides node-to-node data transfer and handles error detection at the frame level. Split into two sub-layers: <strong>LLC</strong> (Logical Link Control) and <strong>MAC</strong> (Media Access Control).</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table"><table>
+  <thead>
+    <tr>
+      <th>Aspect</th>
+      <th>Detail</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Unit</strong></td>
+      <td>Frame</td>
+    </tr>
+    <tr>
+      <td><strong>Function</strong></td>
+      <td>Framing, MAC addressing, error detection</td>
+    </tr>
+    <tr>
+      <td><strong>Protocols</strong></td>
+      <td>Ethernet (802.3), Wi-Fi (802.11), PPP, ARP</td>
+    </tr>
+    <tr>
+      <td><strong>Devices</strong></td>
+      <td>Switches, bridges, NICs</td>
+    </tr>
+  </tbody>
+</table></div>
+<p><strong>Key concepts:</strong></p>
+<ul>
+  <li>MAC addresses (48-bit hardware addresses, e.g. <code class="language-plaintext highlighter-rouge">AA:BB:CC:DD:EE:FF</code>)</li>
+  <li>Frame structure: preamble, destination MAC, source MAC, type, payload, FCS</li>
+  <li>Error detection via CRC (Cyclic Redundancy Check)</li>
+  <li>VLANs (802.1Q) for logical network segmentation</li>
+  <li>STP (Spanning Tree Protocol) to prevent switching loops</li>
+</ul>
+<hr />
+<h2 id="layer-3--network">Layer 3 — Network</h2>
+<p>Handles routing and logical addressing. Determines the best path for data to travel from source to destination across multiple networks.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table"><table>
+  <thead>
+    <tr>
+      <th>Aspect</th>
+      <th>Detail</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Unit</strong></td>
+      <td>Packet</td>
+    </tr>
+    <tr>
+      <td><strong>Function</strong></td>
+      <td>Logical addressing, routing, path determination</td>
+    </tr>
+    <tr>
+      <td><strong>Protocols</strong></td>
+      <td>IPv4, IPv6, ICMP, OSPF, BGP, RIP</td>
+    </tr>
+    <tr>
+      <td><strong>Devices</strong></td>
+      <td>Routers, Layer 3 switches</td>
+    </tr>
+  </tbody>
+</table></div>
+<p><strong>Key concepts:</strong></p>
+<ul>
+  <li>IP addressing (IPv4: 32-bit, e.g. <code class="language-plaintext highlighter-rouge">192.168.1.1</code>; IPv6: 128-bit)</li>
+  <li>Subnetting and CIDR notation (<code class="language-plaintext highlighter-rouge">/24</code>, <code class="language-plaintext highlighter-rouge">/16</code>, etc.)</li>
+  <li>Routing tables and routing protocols (static vs dynamic)</li>
+  <li>TTL (Time To Live) to prevent infinite loops</li>
+  <li>NAT (Network Address Translation) for private-to-public IP mapping</li>
+  <li>Fragmentation and reassembly of packets</li>
+</ul>
+<hr />
+<h2 id="layer-4--transport">Layer 4 — Transport</h2>
+<p>Ensures reliable (or fast) end-to-end data delivery between applications. Manages flow control, segmentation, and error recovery.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table"><table>
+  <thead>
+    <tr>
+      <th>Aspect</th>
+      <th>Detail</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Unit</strong></td>
+      <td>Segment (TCP) / Datagram (UDP)</td>
+    </tr>
+    <tr>
+      <td><strong>Function</strong></td>
+      <td>End-to-end delivery, flow control, error recovery</td>
+    </tr>
+    <tr>
+      <td><strong>Protocols</strong></td>
+      <td>TCP, UDP, SCTP</td>
+    </tr>
+    <tr>
+      <td><strong>Concepts</strong></td>
+      <td>Ports, sockets, windowing</td>
+    </tr>
+  </tbody>
+</table></div>
+<h3 id="tcp-vs-udp">TCP vs UDP</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table"><table>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>TCP</th>
+      <th>UDP</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Connection</td>
+      <td>Connection-oriented (3-way handshake)</td>
+      <td>Connectionless</td>
+    </tr>
+    <tr>
+      <td>Reliability</td>
+      <td>Guaranteed delivery, ordering</td>
+      <td>Best-effort, no guarantees</td>
+    </tr>
+    <tr>
+      <td>Speed</td>
+      <td>Slower (overhead)</td>
+      <td>Faster (minimal overhead)</td>
+    </tr>
+    <tr>
+      <td>Use cases</td>
+      <td>Web (HTTP), email, file transfer</td>
+      <td>DNS, streaming, gaming, VoIP</td>
+    </tr>
+    <tr>
+      <td>Header size</td>
+      <td>20-60 bytes</td>
+      <td>8 bytes</td>
+    </tr>
+  </tbody>
+</table></div>
+<p><strong>Key concepts:</strong></p>
+<ul>
+  <li>Port numbers (0-65535): well-known (0-1023), registered (1024-49151), dynamic (49152-65535)</li>
+  <li>TCP three-way handshake: SYN → SYN-ACK → ACK</li>
+  <li>Flow control via sliding window</li>
+  <li>Congestion control (slow start, congestion avoidance)</li>
+</ul>
+<hr />
+<h2 id="layer-5--session">Layer 5 — Session</h2>
+<p>Manages sessions (connections) between applications. Handles setup, maintenance, and teardown of communication sessions.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table"><table>
+  <thead>
+    <tr>
+      <th>Aspect</th>
+      <th>Detail</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Unit</strong></td>
+      <td>Data</td>
+    </tr>
+    <tr>
+      <td><strong>Function</strong></td>
+      <td>Session establishment, maintenance, termination</td>
+    </tr>
+    <tr>
+      <td><strong>Protocols</strong></td>
+      <td>NetBIOS, RPC, PPTP, SMB</td>
+    </tr>
+    <tr>
+      <td><strong>Concepts</strong></td>
+      <td>Session tokens, synchronisation, checkpointing</td>
+    </tr>
+  </tbody>
+</table></div>
+<p><strong>Key concepts:</strong></p>
+<ul>
+  <li>Session management: opening, maintaining, closing connections</li>
+  <li>Synchronisation points for long data transfers (recovery after failure)</li>
+  <li>Dialog control: full-duplex vs half-duplex communication</li>
+  <li>Authentication and authorisation at session level</li>
+</ul>
+<hr />
+<h2 id="layer-6--presentation">Layer 6 — Presentation</h2>
+<p>Translates data between the application layer and the network. Handles data formatting, encryption/decryption, and compression.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table"><table>
+  <thead>
+    <tr>
+      <th>Aspect</th>
+      <th>Detail</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Unit</strong></td>
+      <td>Data</td>
+    </tr>
+    <tr>
+      <td><strong>Function</strong></td>
+      <td>Data translation, encryption, compression</td>
+    </tr>
+    <tr>
+      <td><strong>Protocols/Standards</strong></td>
+      <td>SSL/TLS, JPEG, GIF, PNG, MPEG, ASCII, Unicode</td>
+    </tr>
+    <tr>
+      <td><strong>Concepts</strong></td>
+      <td>Serialisation, encoding, character sets</td>
+    </tr>
+  </tbody>
+</table></div>
+<p><strong>Key concepts:</strong></p>
+<ul>
+  <li>Data format translation (e.g. EBCDIC ↔ ASCII)</li>
+  <li>Encryption/decryption (SSL/TLS handshake happens here conceptually)</li>
+  <li>Data compression to reduce bandwidth</li>
+  <li>Serialisation formats (JSON, XML, Protocol Buffers)</li>
+</ul>
+<hr />
+<h2 id="layer-7--application">Layer 7 — Application</h2>
+<p>The layer closest to the end user. Provides network services directly to user applications.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table"><table>
+  <thead>
+    <tr>
+      <th>Aspect</th>
+      <th>Detail</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Unit</strong></td>
+      <td>Data</td>
+    </tr>
+    <tr>
+      <td><strong>Function</strong></td>
+      <td>Network services for applications</td>
+    </tr>
+    <tr>
+      <td><strong>Protocols</strong></td>
+      <td>HTTP/HTTPS, FTP, SMTP, DNS, SSH, DHCP, SNMP, LDAP</td>
+    </tr>
+    <tr>
+      <td><strong>Concepts</strong></td>
+      <td>APIs, web services, email clients</td>
+    </tr>
+  </tbody>
+</table></div>
+<p><strong>Key concepts:</strong></p>
+<ul>
+  <li>HTTP methods: GET, POST, PUT, DELETE, PATCH</li>
+  <li>DNS resolution: domain name → IP address</li>
+  <li>DHCP: automatic IP assignment</li>
+  <li>SMTP/IMAP/POP3: email protocols</li>
+  <li>SSH: secure remote access</li>
+  <li>REST APIs and web services</li>
+</ul>
+<hr />
+<h2 id="mnemonic">Mnemonic</h2>
+<p>A common way to remember the layers from bottom to top:</p>
+<blockquote>
+  <p><strong>P</strong>lease <strong>D</strong>o <strong>N</strong>ot <strong>T</strong>hrow <strong>S</strong>ausage <strong>P</strong>izza <strong>A</strong>way</p>
+</blockquote>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table"><table>
+  <thead>
+    <tr>
+      <th>Letter</th>
+      <th>Layer</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>P</td>
+      <td>Physical</td>
+    </tr>
+    <tr>
+      <td>D</td>
+      <td>Data Link</td>
+    </tr>
+    <tr>
+      <td>N</td>
+      <td>Network</td>
+    </tr>
+    <tr>
+      <td>T</td>
+      <td>Transport</td>
+    </tr>
+    <tr>
+      <td>S</td>
+      <td>Session</td>
+    </tr>
+    <tr>
+      <td>P</td>
+      <td>Presentation</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>Application</td>
+    </tr>
+  </tbody>
+</table></div>
+<hr />
+<h2 id="osi-vs-tcpip-model">OSI vs TCP/IP Model</h2>
+<p>The TCP/IP model is the practical implementation used on the internet. It combines several OSI layers:</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight" tabindex="0"><code>OSI Model              TCP/IP Model
+─────────              ────────────
+7. Application    ┐
+6. Presentation   ├──→  Application
+5. Session        ┘
+4. Transport      ───→  Transport
+3. Network        ───→  Internet
+2. Data Link      ┐
+1. Physical       ┘──→  Network Access
+</code></pre></div></div>
+<hr />
+<h2 id="troubleshooting-by-layer">Troubleshooting by Layer</h2>
+<p>When diagnosing network issues, work from the bottom up:</p>
+<ol>
+  <li><strong>Physical</strong> — Is the cable plugged in? Link light on?</li>
+  <li><strong>Data Link</strong> — Can you see MAC addresses? ARP working?</li>
+  <li><strong>Network</strong> — Can you ping the gateway? Routes correct?</li>
+  <li><strong>Transport</strong> — Is the port open? Firewall blocking?</li>
+  <li><strong>Session</strong> — Can a session be established?</li>
+  <li><strong>Presentation</strong> — Certificate errors? Encoding issues?</li>
+  <li><strong>Application</strong> — Does the app respond? Correct config?</li>
+</ol>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight" tabindex="0"><code><span class="c"># Layer 1: check interface status</span>
+ip <span class="nb">link </span>show
+<span class="c"># Layer 2: check ARP table</span>
+arp <span class="nt">-a</span>
+<span class="c"># Layer 3: test connectivity</span>
+ping 8.8.8.8
+traceroute 8.8.8.8
+<span class="c"># Layer 4: test port connectivity</span>
+nc <span class="nt">-zv</span> example.com 443
+ss <span class="nt">-tulnp</span>
+<span class="c"># Layer 7: test application</span>
+curl <span class="nt">-I</span> https://example.com
+</code></pre></div></div>
+</div>
+  </div>
+</article>
+<script defer src="../../../../../assets/js/toc.js"></script>
+      </div>
+    </main>
+    <footer class="site-footer">
+  <div class="site-container site-footer-inner">
+    <div class="site-footer-brand">jamielab.org &middot; Experiments. Networks. Homelab. Code.</div>
+    <div class="site-footer-links">
+      <a href="https://jamielab.org/feed.xml" target="_blank" rel="noopener">RSS</a>
+      <a href="https://github.com/jimjamscott22" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="lab.html">Lab</a>
+    </div>
+  </div>
+</footer>
+  </div>
+<!-- Terminal loading states (page transitions + async spinners) -->
+<script defer src="../../../../../assets/js/loader.js"></script>
+<!-- Base JS (optional but useful later) -->
+<script defer src="../../../../../assets/js/main.js"></script>
+<script defer src="../../../../../assets/js/code-copy.js"></script>
+<script defer src="../../../../../assets/js/back-to-top.js"></script>
+<!-- Theme picker JS (deferred to run after DOM is parsed) -->
+<script defer src="../../../../../assets/js/theme-picker.js"></script>
+<!-- Site data URLs -->
+<script>
+  window.siteDataUrl = "/assets/data/site-data.json?v=1798786700";
+  // Project admin API URL
+  window.projectAdminApiUrl = "";
+</script>
+<!-- Interactive Terminal -->
+<script defer src="../../../../../assets/js/terminal.js"></script>
+<script src="mock.js"></script></body>
+</html>

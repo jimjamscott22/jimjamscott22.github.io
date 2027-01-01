@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: reference
 title: Python Advanced
 description: "Advanced Python reference: closures, decorators, generators, context managers, iterators, dunder methods, dataclasses, and modern type hints, with examples."
 date: 2026-05-22
@@ -7,10 +7,6 @@ category: programming
 tags: [python, advanced, decorators, async, generators]
 permalink: /info/python-advanced/
 ---
-
-# Python Advanced
-
-**Category:** Programming | **Updated:** 2026-05-22
 
 Beyond the basics: decorators, generators, context managers, async, typing, descriptors, and the language internals that make Python powerful (and occasionally surprising).
 

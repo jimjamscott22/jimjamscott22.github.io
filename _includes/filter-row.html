@@ -1,0 +1,8 @@
+{%- comment -%} One row of filter buttons. `values` is a comma-separated list. {%- endcomment -%}
+<div class="filter-row" role="group" aria-label="{{ include.label }}">
+  <span class="filter-name" aria-hidden="true">{{ include.label }}</span>
+  <button class="{{ include.class }} active" type="button" data-{{ include.attr }}="all" aria-pressed="true">All</button>
+  {% assign filter_values = include.values | split: "," %}
+  {% for v in filter_values %}<button class="{{ include.class }}" type="button" data-{{ include.attr }}="{{ v }}" aria-pressed="false">{{ v | replace: "-", " " | capitalize }}</button>
+  {% endfor %}
+</div>

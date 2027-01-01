@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Timeline · Jamie Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description"
+  content="A chronological view of projects, blog posts, and technical milestones in the Jamie Lab journey.">
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="../../../../../favicon.svg">
+<!-- Canonical URL -->
+<!-- Theme color & supported color schemes for browser UI -->
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b0f12">
+<script>
+  (function () {
+    var THEME_COLORS = {
+      dark: "#0b0f12",
+      light: "#e4e9e5"
+    };
+    var VALID = { system: true, light: true, dark: true };
+    var pref = "system";
+    try {
+      var stored = localStorage.getItem("jl-theme");
+      if (stored && VALID[stored]) {
+        pref = stored;
+      } else if (localStorage.getItem("theme") !== null || localStorage.getItem("lastDarkTheme") !== null) {
+        // One-time migration from legacy 8-theme keys (SPEC §5.3)
+        localStorage.removeItem("theme");
+        localStorage.removeItem("lastDarkTheme");
+        localStorage.setItem("jl-theme", "system");
+        pref = "system";
+      }
+    } catch (e) {
+      // Storage blocked; fall back to system preference
+    }
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var resolved = pref === "system" ? (prefersDark ? "dark" : "light") : pref;
+    document.documentElement.dataset.theme = resolved;
+    // Lets site.css keep the mobile menu closed until main.js takes over (no layout shift)
+    document.documentElement.classList.add("js");
+    var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta && THEME_COLORS[resolved]) {
+      themeColorMeta.setAttribute("content", THEME_COLORS[resolved]);
+    }
+    var colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+    if (colorSchemeMeta) {
+      colorSchemeMeta.setAttribute("content", pref === "system" ? "light dark" : resolved);
+    }
+  })();
+</script>
+<!-- Open Graph meta tags for social sharing -->
+<!-- Twitter Card meta tags -->
+<!-- Design tokens (all themes live here) -->
+<link rel="stylesheet" href="../../../../../assets/css/tokens.css">
+<!-- Redesigned component & layout stylesheet (Phase 3) -->
+<link rel="stylesheet" href="../../../../../assets/css/site.css">
+<!-- Syntax highlighting (Rouge token colours) -->
+<link rel="stylesheet" href="../../../../../assets/css/syntax.css">
+<!-- Print stylesheet -->
+<link rel="stylesheet" href="../../../../../assets/css/print.css" media="print">
+<!-- RSS Feed -->
+<!-- JSON-LD Structured Data -->
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="site-shell">
+<header class="site-header">
+  <div class="site-container site-header-inner">
+    <a class="site-brand" href="https://jamielab.org/" target="_blank" rel="noopener">
+      <span class="site-brand-chevron" aria-hidden="true">&rsaquo;</span>
+      <span>jamielab</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="site-nav-link" href="https://jamielab.org/blog/" target="_blank" rel="noopener">Writing</a>
+      <a class="site-nav-link" href="lab.html" aria-current="page">Lab</a>
+      <a class="site-nav-link" href="https://jamielab.org/projects/" target="_blank" rel="noopener">Work</a>
+      <a class="site-nav-link" href="https://jamielab.org/about/" target="_blank" rel="noopener">About</a>
+      <a class="site-nav-link" href="https://jamielab.org/assets/files/resume.pdf" target="_blank" rel="noopener" target="_blank" rel="noopener noreferrer">Résumé &#8599;</a>
+    </nav>
+    <div class="site-header-actions">
+      <label class="sr-only" for="theme-select">Color theme</label>
+      <select class="site-theme-picker" id="theme-select" data-theme-picker aria-label="Color theme">
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+      <button class="site-nav-toggle" type="button" aria-expanded="true" aria-controls="site-nav-drawer" hidden>
+        Menu
+      </button>
+    </div>
+  </div>
+  <div class="site-nav-drawer" id="site-nav-drawer">
+    <nav class="site-container site-nav-drawer-list" aria-label="Mobile navigation">
+      <a class="site-nav-link" href="https://jamielab.org/blog/" target="_blank" rel="noopener">Writing</a>
+      <a class="site-nav-link" href="lab.html" aria-current="page">Lab</a>
+      <a class="site-nav-link" href="https://jamielab.org/projects/" target="_blank" rel="noopener">Work</a>
+      <a class="site-nav-link" href="https://jamielab.org/about/" target="_blank" rel="noopener">About</a>
+      <a class="site-nav-link" href="https://jamielab.org/assets/files/resume.pdf" target="_blank" rel="noopener" target="_blank" rel="noopener noreferrer">Résumé &#8599;</a>
+    </nav>
+  </div>
+</header>
+    <main class="site-main" id="main-content">
+      <div class="site-container">
+        <header class="page-head">
+  <h1>Timeline</h1>
+  <p class="lead">Projects, posts, and milestones in the order they happened.</p>
+  <p class="timeline-key"><span class="key key--post">Post</span><span class="key key--project">Project milestone</span></p>
+</header>
+<div class="timeline-container">
+  <div class="timeline-entries">
+      <div class="timeline-entry timeline-entry--post" data-date="2026-10-04">
+        <div class="timeline-content">
+          <span class="meta badge-post">Oct 4, post</span>
+          <h3><a class="title-link" href="https://jamielab.org/blog/2026/10/04/tailscale-vs-wireguard-vs-cloudflare-tunnel/" target="_blank" rel="noopener">Tailscale vs WireGuard vs Cloudflare Tunnel for Homelabs</a></h3>
+            <p class="timeline-description">Tailscale, WireGuard, or Cloudflare Tunnel? Compare the three ways to reach your homelab remotely without port forwarding, and pick the right one.</p>
+        </div>
+      </div>
+      <div class="timeline-entry timeline-entry--post" data-date="2026-01-19">
+        <div class="timeline-content">
+          <span class="meta badge-post">Jan 19, post</span>
+          <h3><a class="title-link" href="https://jamielab.org/blog/2026/01/19/reverse-proxy-setup/" target="_blank" rel="noopener">Setting up a reverse proxy</a></h3>
+            <p class="timeline-description">Step-by-step guide to setting up a reverse proxy with Nginx, Apache, and Traefik, including Let's Encrypt SSL/TLS, advanced options, and troubleshooting tips.</p>
+        </div>
+      </div>
+      <div class="timeline-entry timeline-entry--post" data-date="2026-01-18">
+        <div class="timeline-content">
+          <span class="meta badge-post">Jan 18, post</span>
+          <h3><a class="title-link" href="https://jamielab.org/blog/2026/01/18/vaultwarden-backup-solution/" target="_blank" rel="noopener">Self-Hosting Vaultwarden on a Raspberry Pi (With a Disaster-Recovery Fallback)</a></h3>
+            <p class="timeline-description">Self-hosting a Bitwarden-compatible password manager on a Raspberry Pi 5, with a warm-standby second Pi as a disaster-recovery fallback.</p>
+        </div>
+      </div>
+      <div class="timeline-entry timeline-entry--post" data-date="2026-01-17">
+        <div class="timeline-content">
+          <span class="meta badge-post">Jan 17, post</span>
+          <h3><a class="title-link" href="https://jamielab.org/blog/2026/01/17/backing-up-pi/" target="_blank" rel="noopener">Backing Up a Raspberry Pi Home Directory (Without Hoarding 15 GB Forever)</a></h3>
+            <p class="timeline-description">How I swapped a sloppy 15 GB copy of my Raspberry Pi home directory for a 4.6 GB timestamped tar.gz on an external drive, skipping caches and the trash.</p>
+        </div>
+      </div>
+      <div class="timeline-entry timeline-entry--post" data-date="2026-01-11">
+        <div class="timeline-content">
+          <span class="meta badge-post">Jan 11, post</span>
+          <h3><a class="title-link" href="https://jamielab.org/blog/2026/01/11/troubleshooting-dns-issues/" target="_blank" rel="noopener">Troubleshooting DNS Issues</a></h3>
+            <p class="timeline-description">Diagnose DNS problems step by step: check resolv.conf, query with dig and nslookup, flush caches, and fix NXDOMAIN errors, slow lookups and failed resolution.</p>
+        </div>
+      </div>
+      <div class="timeline-entry timeline-entry--post" data-date="2026-01-10">
+        <div class="timeline-content">
+          <span class="meta badge-post">Jan 10, post</span>
+          <h3><a class="title-link" href="https://jamielab.org/blog/2026/01/10/setting-up-coding/" target="_blank" rel="noopener">Setting up a new dev device</a></h3>
+            <p class="timeline-description">My repeatable checklist for a new Ubuntu dev machine: core packages, Git and SSH keys, an editor, Python and Node, Docker, dotfiles, and a quick security pass.</p>
+        </div>
+      </div>
+      <div class="timeline-entry timeline-entry--post" data-date="2026-01-07">
+        <div class="timeline-content">
+          <span class="meta badge-post">Jan 7, post</span>
+          <h3><a class="title-link" href="https://jamielab.org/blog/2026/01/07/setting-up-nginx/" target="_blank" rel="noopener">Setting up Nginx on a Linux Server</a></h3>
+            <p class="timeline-description">Set up Nginx as a reverse proxy on Ubuntu: install it, forward traffic to a local app like FastAPI, test the config, and add free HTTPS with Let's Encrypt.</p>
+        </div>
+      </div>
+      <div class="timeline-entry timeline-entry--post" data-date="2025-12-24">
+        <div class="timeline-content">
+          <span class="meta badge-post">Dec 24, post</span>
+          <h3><a class="title-link" href="https://jamielab.org/blog/2025/12/24/setting-up-ssh/" target="_blank" rel="noopener">Setting up SSH on a Linux Server</a></h3>
+            <p class="timeline-description">Set up SSH on a Debian or Ubuntu server the safe way: install OpenSSH, change the port, disable root login, limit users, and lock it down with UFW rules.</p>
+        </div>
+      </div>
+      <div class="timeline-entry timeline-entry--post" data-date="2025-12-24">
+        <div class="timeline-content">
+          <span class="meta badge-post">Dec 24, post</span>
+          <h3><a class="title-link" href="https://jamielab.org/blog/2025/12/24/setting-up-ufw-rules/" target="_blank" rel="noopener">Setting up basic UFW rules</a></h3>
+            <p class="timeline-description">Harden a new Linux VM with UFW: default-deny incoming, allow SSH before enabling, rate-limit logins, allow single IPs, and avoid the usual lockout mistakes.</p>
+        </div>
+      </div>
+      <div class="timeline-entry timeline-entry--post" data-date="2025-12-13">
+        <div class="timeline-content">
+          <span class="meta badge-post">Dec 13, post</span>
+          <h3><a class="title-link" href="https://jamielab.org/blog/2025/12/13/welcome-to-the-blog/" target="_blank" rel="noopener">Welcome to the blog</a></h3>
+            <p class="timeline-description">What this blog covers: short homelab runbooks, Linux commands and security notes, starting with three everyday checks for updates, disk space and memory.</p>
+        </div>
+      </div>
+      <div class="timeline-entry timeline-entry--project" data-date="2025-11-01">
+        <div class="timeline-content">
+          <span class="meta badge-project">Nov 1, project</span>
+          <h3><a class="title-link" href="https://jamielab.org/projects/chatarchive/" target="_blank" rel="noopener">ChatArchive</a></h3>
+            <p class="timeline-description">Started ChatArchive conversation management app</p>
+        </div>
+      </div>
+      <div class="timeline-entry timeline-entry--project" data-date="2026-10-17">
+        <div class="timeline-content">
+          <span class="meta badge-project">Oct 17, project</span>
+          <h3><a class="title-link" href="https://jamielab.org/projects/eventlens/" target="_blank" rel="noopener">EventLens</a></h3>
+            <p class="timeline-description">Shipped EventLens v1: plain-English reports from Windows event logs</p>
+        </div>
+      </div>
+      <div class="timeline-entry timeline-entry--project" data-date="2024-07-20">
+        <div class="timeline-content">
+          <span class="meta badge-project">Jul 20, project</span>
+          <h3><a class="title-link" href="https://jamielab.org/projects/pihole-dns/" target="_blank" rel="noopener">Pi-hole + DNS toys</a></h3>
+            <p class="timeline-description">Deployed Pi-hole DNS sinkhole for network-wide ad blocking</p>
+        </div>
+      </div>
+      <div class="timeline-entry timeline-entry--project" data-date="2025-06-15">
+        <div class="timeline-content">
+          <span class="meta badge-project">Jun 15, project</span>
+          <h3><a class="title-link" href="https://jamielab.org/projects/pytyping/" target="_blank" rel="noopener">PyTyping</a></h3>
+            <p class="timeline-description">Released PyTyping typing trainer application</p>
+        </div>
+      </div>
+      <div class="timeline-entry timeline-entry--project" data-date="2024-09-15">
+        <div class="timeline-content">
+          <span class="meta badge-project">Sep 15, project</span>
+          <h3><a class="title-link" href="https://jamielab.org/projects/threatstream-lite/" target="_blank" rel="noopener">ThreatStream Lite</a></h3>
+            <p class="timeline-description">Launched ThreatStream Lite threat intel aggregator</p>
+        </div>
+      </div>
+      <div class="timeline-entry timeline-entry--project" data-date="2025-12-01">
+        <div class="timeline-content">
+          <span class="meta badge-project">Dec 1, project</span>
+          <h3><a class="title-link" href="https://jamielab.org/projects/vaultwarden-byopm/" target="_blank" rel="noopener">VaultWarden BYOPM</a></h3>
+            <p class="timeline-description">Started self-hosted password manager migration</p>
+        </div>
+      </div>
+  </div>
+</div>
+<script defer="" src="../../../../../assets/js/timeline.js"></script>
+      </div>
+    </main>
+    <footer class="site-footer">
+  <div class="site-container site-footer-inner">
+    <div class="site-footer-brand">jamielab.org &middot; Experiments. Networks. Homelab. Code.</div>
+    <div class="site-footer-links">
+      <a href="https://jamielab.org/feed.xml" target="_blank" rel="noopener">RSS</a>
+      <a href="https://github.com/jimjamscott22" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="lab.html">Lab</a>
+    </div>
+  </div>
+</footer>
+  </div>
+<!-- Terminal loading states (page transitions + async spinners) -->
+<script defer src="../../../../../assets/js/loader.js"></script>
+<!-- Base JS (optional but useful later) -->
+<script defer src="../../../../../assets/js/main.js"></script>
+<script defer src="../../../../../assets/js/code-copy.js"></script>
+<script defer src="../../../../../assets/js/back-to-top.js"></script>
+<!-- Theme picker JS (deferred to run after DOM is parsed) -->
+<script defer src="../../../../../assets/js/theme-picker.js"></script>
+<!-- Site data URLs -->
+<script>
+  window.siteDataUrl = "/assets/data/site-data.json?v=1798786700";
+  // Project admin API URL
+  window.projectAdminApiUrl = "";
+</script>
+<!-- Interactive Terminal -->
+<script defer src="../../../../../assets/js/terminal.js"></script>
+<script src="mock.js"></script></body>
+</html>

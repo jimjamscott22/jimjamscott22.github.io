@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: reference
 title: Java Abstract Data Types
 description: "A guide to Java abstract data types and the Collections Framework: List, Set, Map, Queue, Deque, and Stack, with when to use each and example code."
 date: 2026-02-15
@@ -7,10 +7,6 @@ category: programming
 tags: [java, data-structures, adt]
 permalink: /info/java-adts/
 ---
-
-# Java Abstract Data Types
-
-**Category:** Programming | **Updated:** 2026-02-15
 
 An Abstract Data Type (ADT) defines a data structure by its behaviour (operations) rather than its implementation. Java's Collections Framework provides interfaces (the ADTs) and concrete classes (the implementations).
 

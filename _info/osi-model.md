@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: reference
 title: OSI Model — The 7 Layers
 description: "The OSI model explained layer by layer, from Physical to Application, with protocols, devices, and data units for each layer plus a quick-reference table."
 date: 2026-02-15
@@ -9,10 +9,6 @@ permalink: /info/osi-model/
 learning_paths: [understand-your-network]
 path_order: 1
 ---
-
-# OSI Model — The 7 Layers
-
-**Category:** Networking | **Updated:** 2026-02-15
 
 The Open Systems Interconnection (OSI) model is a conceptual framework that standardises how network communication is structured. It divides networking into seven distinct layers, each with a specific responsibility.
 
