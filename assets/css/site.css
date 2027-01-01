@@ -2203,7 +2203,56 @@ mark {
   overflow-wrap: anywhere;
 }
 
-/* 30. Utilities */
+/* 30. CVE tracker: the score leads each row */
+.cvss {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+}
+.cvss strong {
+  font: 700 var(--step-4)/1 var(--font-heading);
+  letter-spacing: -0.03em;
+}
+.cvss--critical {
+  color: var(--color-danger);
+}
+.cvss--high {
+  color: var(--color-warning);
+}
+@media (min-width: 768px) {
+  .row--cve {
+    grid-template-columns: 7rem minmax(0, 1fr);
+  }
+  .cvss {
+    flex-direction: column;
+  }
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: 0;
+}
+.facts dt {
+  font-size: var(--step--1);
+  color: var(--color-text-muted);
+}
+.facts dd {
+  margin: 0;
+}
+.badge.status-mitigated,
+.badge.status-resolved {
+  color: var(--color-success);
+  background: var(--color-success-tint);
+}
+.badge.status-patching,
+.badge.status-researching {
+  color: var(--color-warning);
+  background: var(--color-warning-tint);
+}
+
+/* 31. Utilities */
 .hidden {
   display: none !important;
 }
@@ -2237,7 +2286,7 @@ kbd {
   font-family: var(--font-mono);
 }
 
-/* 31. Forced Colors & Reduced Motion */
+/* 32. Forced Colors & Reduced Motion */
 @media (forced-colors: active) {
   .site-nav-link[aria-current="page"] {
     border-block-end: 2px solid Highlight;
