@@ -1207,13 +1207,16 @@ textarea[aria-invalid="true"],
 .term-ascii { color: var(--color-accent); white-space: pre; font-size: 0.75rem; line-height: 1.2; }
 .term-quote { color: var(--color-text-muted); font-style: italic; }
 
-@media (max-width: 640px) {
+/* On phones the floating button covered text, so it sits after the footer */
+@media (max-width: 767px) {
   .cli-terminal-trigger {
-    inset-block-end: var(--space-4);
-    inset-inline-start: var(--space-4);
-    width: 2.5rem;
-    height: 2.5rem;
+    position: static;
+    display: flex;
+    margin: var(--space-4) auto;
   }
+}
+
+@media (max-width: 640px) {
 
   .back-to-top {
     inset-block-end: var(--space-4);
@@ -1876,7 +1879,88 @@ mark {
   min-block-size: 2.75rem;
 }
 
-/* 24. Utilities */
+/* 24. Lab hub */
+.lab-try {
+  display: grid;
+  gap: var(--space-4);
+}
+.lab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+.lab-panel h3,
+.lab-panel p {
+  margin: 0;
+}
+.lab-panel p {
+  color: var(--color-text-muted);
+}
+.lab-panel .btn {
+  align-self: start;
+  margin-block-start: auto;
+  min-block-size: 2.75rem;
+}
+.lab-panel .ref-list {
+  margin: 0;
+}
+@media (min-width: 820px) {
+  .lab-try {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+.lab-screen {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-code-bg);
+  color: var(--color-code-text);
+}
+.lab-screen pre {
+  margin: 0;
+  padding: var(--space-4);
+  font: var(--step--1)/1.6 var(--font-mono);
+  overflow-x: auto;
+}
+.lab-screen-out {
+  border-block-start: 1px solid var(--color-border);
+  background: var(--color-surface-raised);
+}
+.lab-screen .k {
+  color: var(--color-code-keyword);
+}
+.lab-screen .f {
+  color: var(--color-code-function);
+}
+.lab-screen .n {
+  color: var(--color-code-number);
+}
+.lab-hint {
+  margin: var(--space-7) 0 0;
+  color: var(--color-text-muted);
+}
+.ref-cols .muted {
+  margin-block-end: var(--space-3);
+}
+
+/* 25. Utilities */
+.hidden {
+  display: none !important;
+}
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.1em 0.45em;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-block-end-width: 2px;
+  border-radius: var(--radius-sm);
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -1897,7 +1981,7 @@ mark {
   font-family: var(--font-mono);
 }
 
-/* 25. Forced Colors & Reduced Motion */
+/* 26. Forced Colors & Reduced Motion */
 @media (forced-colors: active) {
   .site-nav-link[aria-current="page"] {
     border-block-end: 2px solid Highlight;
