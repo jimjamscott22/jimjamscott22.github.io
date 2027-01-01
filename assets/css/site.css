@@ -2018,7 +2018,49 @@ mark {
   color: var(--color-text-muted);
 }
 
-/* 27. Utilities */
+/* 27. Archive */
+.archive-year {
+  border-block-start: 2px solid var(--color-text);
+  margin-block-end: var(--space-6);
+}
+.archive-year-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 3.25rem;
+  cursor: pointer;
+}
+.archive-year-header h2 {
+  margin: 0;
+}
+.archive-year-header::after {
+  content: "+";
+  margin-inline-start: auto;
+  font-family: var(--font-mono);
+  color: var(--color-text-muted);
+}
+.archive-year[open] .archive-year-header::after {
+  content: "\2212";
+}
+.archive-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.archive-list li {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: baseline;
+  margin: 0;
+  padding-block: 0.7rem;
+  border-block-start: 1px solid var(--color-border);
+}
+.archive-list a {
+  font-weight: 600;
+}
+
+/* 28. Utilities */
 .hidden {
   display: none !important;
 }
@@ -2052,7 +2094,7 @@ kbd {
   font-family: var(--font-mono);
 }
 
-/* 28. Forced Colors & Reduced Motion */
+/* 29. Forced Colors & Reduced Motion */
 @media (forced-colors: active) {
   .site-nav-link[aria-current="page"] {
     border-block-end: 2px solid Highlight;

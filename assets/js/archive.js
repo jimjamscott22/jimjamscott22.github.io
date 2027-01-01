@@ -26,17 +26,14 @@ document.addEventListener('DOMContentLoaded', function() {
   // Initialize year states
   yearElements.forEach(yearEl => {
     const year = yearEl.dataset.year;
-    const header = yearEl.querySelector('.archive-year-header');
 
     // Apply saved state (default: expanded)
     if (state[year] === 'collapsed') {
-      yearEl.classList.add('collapsed');
+      yearEl.open = false;
     }
 
-    // Toggle on click
-    header.addEventListener('click', function() {
-      yearEl.classList.toggle('collapsed');
-      state[year] = yearEl.classList.contains('collapsed') ? 'collapsed' : 'expanded';
+    yearEl.addEventListener('toggle', function() {
+      state[year] = yearEl.open ? 'expanded' : 'collapsed';
       saveState(state);
     });
   });
