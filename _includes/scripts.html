@@ -84,14 +84,20 @@
     await mermaid.run({ nodes });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => { renderMermaid(); });
-  } else {
-    renderMermaid();
+  // One render at a time: overlapping runs redraw the same nodes and fail
+  let lastRender = Promise.resolve();
+  function queueRender() {
+    lastRender = lastRender.then(renderMermaid).catch((error) => {
+      console.error('Diagram could not be drawn:', error);
+    });
   }
 
-  document.addEventListener('themechange', () => {
-    renderMermaid();
-  });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', queueRender);
+  } else {
+    queueRender();
+  }
+
+  document.addEventListener('themechange', queueRender);
 </script>
 {% endif %}
