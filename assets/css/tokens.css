@@ -41,6 +41,9 @@
   --easing: cubic-bezier(0.2, 0.8, 0.2, 1);
   --density: 1;
 
+  /* Dims the page behind the terminal overlay in every theme */
+  --color-backdrop: rgba(0, 0, 0, 0.72);
+
   color-scheme: light dark;
 }
 
