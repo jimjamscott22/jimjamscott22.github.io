@@ -4,6 +4,8 @@ title: Troubleshooting DNS Issues
 date: 2026-01-11 10:00:00 -0500
 tags: [dns, troubleshooting, networking]
 description: "Diagnose DNS problems step by step: check resolv.conf, query with dig and nslookup, flush caches, and fix NXDOMAIN errors, slow lookups and failed resolution."  # DRAFT by Claude: Jamie to review
+learning_paths: [understand-your-network]
+path_order: 2
 ---
 
 DNS problems can be frustrating and hard to track down. Here are some practical steps and tools to diagnose what's going wrong.

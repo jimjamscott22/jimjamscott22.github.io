@@ -5,73 +5,35 @@ permalink: /security-tools/
 description: "A curated catalog of the security tools I use and recommend — recon, scanning, exploitation, web, forensics, and more."
 ---
 
-# Security Tools Catalog
+{% assign tool_cats = site.data.security_tools | map: "category" | uniq | sort | join: "," %}
+{% assign tool_costs = site.data.security_tools | map: "cost" | uniq | sort | join: "," %}
 
-{% assign cache_bust = site.github.build_revision %}
-{% if cache_bust == nil or cache_bust == "" %}
-{% assign cache_bust = site.time | date: "%s" %}
-{% endif %}
+<header class="page-head">
+  <h1>Security tools</h1>
+  <p class="lead">Tools I reach for and recommend.</p>
+</header>
 
-Tools I reach for and recommend. Filter by category or cost, or search by name or tag.
-
-<div class="wiki-controls">
-  <div class="search-container">
-    <input type="text" id="tool-search" class="search-input" placeholder="Search by name or tag...">
+<div class="lab-filter">
+  <div>
+    <label for="tool-search">Search tools</label>
+    <input type="search" id="tool-search" class="search-input" placeholder="Name or tag" autocomplete="off">
   </div>
-
-  <div class="wiki-filters">
-    <div class="filter-group">
-      <label>Category:</label>
-      <button class="tool-cat-btn active" data-category="all">All</button>
-      <button class="tool-cat-btn" data-category="recon">Recon</button>
-      <button class="tool-cat-btn" data-category="scanning">Scanning</button>
-      <button class="tool-cat-btn" data-category="exploitation">Exploitation</button>
-      <button class="tool-cat-btn" data-category="web">Web</button>
-      <button class="tool-cat-btn" data-category="network">Network</button>
-      <button class="tool-cat-btn" data-category="forensics">Forensics</button>
-      <button class="tool-cat-btn" data-category="password">Password</button>
-      <button class="tool-cat-btn" data-category="defensive">Defensive</button>
-      <button class="tool-cat-btn" data-category="osint">OSINT</button>
-      <button class="tool-cat-btn" data-category="misc">Misc</button>
-    </div>
-    <div class="filter-group">
-      <label>Cost:</label>
-      <button class="tool-cost-btn active" data-cost="all">All</button>
-      <button class="tool-cost-btn" data-cost="open-source">Open Source</button>
-      <button class="tool-cost-btn" data-cost="free">Free</button>
-      <button class="tool-cost-btn" data-cost="freemium">Freemium</button>
-      <button class="tool-cost-btn" data-cost="paid">Paid</button>
-    </div>
-  </div>
-
-  <div id="tool-count" class="search-count"></div>
+  {% include filter-row.html label="Category" class="tool-cat-btn" attr="category" values=tool_cats %}
+  {% include filter-row.html label="Cost" class="tool-cost-btn" attr="cost" values=tool_costs %}
+  <p id="tool-count" class="search-count" aria-live="polite"></p>
 </div>
 
+<h2 class="sr-only">All tools</h2>
 <div class="card-grid" id="tool-grid">
   {% assign tools = site.data.security_tools | sort: "name" %}
   {% for tool in tools %}
-    <div class="card tool-card"
-         data-category="{{ tool.category | default: 'misc' | downcase }}"
-         data-cost="{{ tool.cost | default: 'unknown' | downcase }}"
-         data-name="{{ tool.name | downcase }}"
-         data-tags="{{ tool.tags | join: ',' | downcase }}">
-      <div class="card-header">
-        <h2>{{ tool.name }}</h2>
-        {% if tool.cost %}<span class="badge cost-{{ tool.cost | downcase }}">{{ tool.cost }}</span>{% endif %}
-      </div>
-      <div class="card-meta">
-        {% if tool.category %}<span class="badge tool-cat">{{ tool.category }}</span>{% endif %}
-        {% if tool.platform %}<span class="badge tag">{{ tool.platform }}</span>{% endif %}
-      </div>
-      {% if tool.summary %}<p class="card-excerpt">{{ tool.summary }}</p>{% endif %}
-      {% if tool.tags %}
-        <div class="card-meta">
-          {% for tag in tool.tags %}<span class="badge tag">{{ tag }}</span>{% endfor %}
-        </div>
-      {% endif %}
-      {% if tool.url %}<a class="card-link" href="{{ tool.url }}" target="_blank" rel="noopener noreferrer">visit site →</a>{% endif %}
-    </div>
+  <article class="card tool-card" data-category="{{ tool.category | default: 'misc' | downcase }}" data-cost="{{ tool.cost | default: 'unknown' | downcase }}" data-name="{{ tool.name | downcase }}" data-tags="{{ tool.tags | join: ',' | downcase }}">
+    <header class="card-header"><h3><a href="{{ tool.url }}" target="_blank" rel="noopener noreferrer">{{ tool.name }} <span aria-hidden="true">↗</span></a></h3><span class="meta">{{ tool.category | capitalize }}</span></header>
+    <p>{{ tool.summary }}</p>
+    {% include tag-list.html tags=tool.tags %}
+    <div class="card-links"><span class="meta">{{ tool.cost | replace: "-", " " | capitalize }}, {{ tool.platform }}</span></div>
+  </article>
   {% endfor %}
 </div>
 
-<script src="{{ "/assets/js/security-tools.js" | relative_url }}?v={{ cache_bust }}"></script>
+<script defer src="{{ '/assets/js/security-tools.js' | relative_url }}"></script>

@@ -4,89 +4,57 @@ layout: default
 
 <div id="reading-progress-bar" aria-hidden="true"></div>
 
-<article class="post">
-  <header class="post-header">
-    <h1 class="post-title">{{ page.title }}</h1>
+<a class="crumb" href="{{ '/blog/' | relative_url }}">← All posts</a>
 
-    {% assign __post_words = content | strip_html | strip_newlines | replace: "  ", " " | split: " " %}
-    {% assign __post_word_count = __post_words | size %}
-    {% assign __post_reading_mins = __post_word_count | plus: 199 | divided_by: 200 %}
-
-    <div class="post-meta">
-      <span class="badge tag"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time></span>
-      {% if __post_word_count and __post_word_count > 0 %}
-        <span class="badge tag">{{ __post_reading_mins }} min read</span>
-      {% endif %}
-      {% if page.tags and page.tags.size > 0 %}
-        {% for tag in page.tags %}
-          <a class="badge tag" href="{{ "/blog/" | relative_url }}#tag-{{ tag | slugify }}">{{ tag }}</a>
-        {% endfor %}
-      {% endif %}
+<article>
+  <header class="page-head">
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+    <div class="card-meta">
+      <span class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>, {% include reading-time.html content=content %} read</span>
+      {% for tag in page.tags %}
+      <a class="badge tag" href="{{ '/blog/' | relative_url }}#tag-{{ tag | slugify }}">{{ tag }}</a>
+      {% endfor %}
     </div>
-
-    {% if page.description %}
-      <p class="post-excerpt">{{ page.description }}</p>
-    {% endif %}
-    
-    <!-- Hidden author info for SEO -->
-    <meta content="Jamie">
   </header>
 
-  <div class="post-body">
-    {{ content }}
+  {% capture toc %}{% include toc.html content=content %}{% endcapture %}
+  <div class="read">
+    {% if toc != "" %}<aside class="aside" aria-label="Contents">{{ toc }}</aside>{% endif %}
+    <div class="post-body">
+      {% include prose.html content=content %}
+    </div>
   </div>
-
-  <footer class="post-footer">
-    <a class="card-link" href="{{ "/blog/" | relative_url }}">← back to blog</a>
-  </footer>
 </article>
 
-{% if page.tags and page.tags.size > 0 %}
-  {% assign related = "" | split: "" %}
-  {% for tag in page.tags %}
-    {% for post in site.tags[tag] %}
-      {% unless post.url == page.url %}
-        {% assign related = related | push: post %}
-      {% endunless %}
-    {% endfor %}
+{% assign related = "" | split: "" %}
+{% for tag in page.tags %}
+  {% for post in site.tags[tag] %}
+    {% unless post.url == page.url %}{% assign related = related | push: post %}{% endunless %}
   {% endfor %}
-  {% assign related = related | uniq | sort: "date" | reverse | limit: 3 %}
-  {% if related.size > 0 %}
-<section class="related-posts">
-  <h2 class="related-posts-title">// related posts</h2>
-  <div class="related-posts-grid">
+{% endfor %}
+{% assign related = related | uniq | sort: "date" | reverse | slice: 0, 3 %}
+{% if related.size > 0 %}
+<section class="section related-posts" aria-labelledby="related-title">
+  <h2 id="related-title">Related posts</h2>
+  <div class="card-grid card-grid--3">
     {% for rel in related %}
-      <article class="card related-post-card">
-        <header class="card-header">
-          <h3><a href="{{ rel.url | relative_url }}">{{ rel.title }}</a></h3>
-          <span class="badge tag">{{ rel.date | date: "%Y-%m-%d" }}</span>
-        </header>
-        {% if rel.tags and rel.tags.size > 0 %}
-          <div class="card-meta">
-            {% for t in rel.tags %}
-              <span class="badge tag">{{ t }}</span>
-            {% endfor %}
-          </div>
-        {% endif %}
-        {% if rel.description %}
-          <p class="post-excerpt">{{ rel.description | strip_html | truncate: 120 }}</p>
-        {% elsif rel.excerpt %}
-          <p class="post-excerpt">{{ rel.excerpt | strip_html | truncate: 120 }}</p>
-        {% endif %}
-        <a class="card-link" href="{{ rel.url | relative_url }}">read →</a>
-      </article>
+    <article class="card">
+      <header class="card-header"><h3><a href="{{ rel.url | relative_url }}">{{ rel.title }}</a></h3></header>
+      <p>{{ rel.description | default: rel.excerpt | strip_html | strip_newlines }}</p>
+      <div class="card-links"><span class="meta">{{ rel.date | date: "%Y-%m-%d" }}</span></div>
+    </article>
     {% endfor %}
   </div>
 </section>
-  {% endif %}
 {% endif %}
 
 <script defer src="{{ '/assets/js/reading-progress.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/js/toc.js' | relative_url }}"></script>
 
 {% if site.giscus.enabled %}
-<div class="comments-section">
-  <h2 class="comments-title">Comments</h2>
+<section class="section comments-section">
+  <h2>Comments</h2>
   <script src="https://giscus.app/client.js"
           data-repo="{{ site.giscus.repo }}"
           data-repo-id="{{ site.giscus.repo_id }}"
@@ -102,6 +70,6 @@ layout: default
           crossorigin="anonymous"
           async>
   </script>
-</div>
+</section>
 {% endif %}
 

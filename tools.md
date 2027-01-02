@@ -5,14 +5,15 @@ permalink: /tools/
 description: "Interactive browser-based utilities including text converters, encoders, and other useful tools for developers and security professionals."
 ---
 
-# Tools
-
-Interactive utilities for your terminal adventures. All tools run entirely in your browser - no data is sent anywhere.
+<header class="page-head">
+  <h1>Tools</h1>
+  <p class="lead">Everything here runs in your browser. No data is sent anywhere.</p>
+</header>
 
 <div class="tools-grid">
 
 <div class="tool-card" id="password-generator">
-<h2>Password Generator</h2>
+<h2>Password generator</h2>
 <p>Generate secure, customizable passwords.</p>
 
 <div class="tool-controls">
@@ -29,12 +30,12 @@ Interactive utilities for your terminal adventures. All tools run entirely in yo
 </div>
 
 <div class="output-box">
-<input type="text" id="pw-output" readonly placeholder="Click Generate">
-<button class="tool-btn copy-btn" data-copy="pw-output" aria-label="Copy password">Copy</button>
+<input type="text" id="pw-output" aria-label="Generated password" readonly placeholder="Click Generate">
+<button type="button" class="btn btn-secondary copy-btn" data-copy="pw-output" aria-label="Copy password">Copy</button>
 </div>
 
 <div class="button-row">
-<button class="tool-btn primary" id="pw-generate">Generate</button>
+<button type="button" class="btn btn-primary" id="pw-generate">Generate</button>
 </div>
 
 <div class="pw-strength" id="pw-strength"></div>
@@ -42,17 +43,17 @@ Interactive utilities for your terminal adventures. All tools run entirely in yo
 </div>
 
 <div class="tool-card" id="ascii-art">
-<h2>ASCII Art Generator</h2>
+<h2>ASCII art generator</h2>
 <p>Transform text into ASCII art banners.</p>
 
 <div class="tool-controls">
 <div class="control-row">
-<label for="ascii-input">Text:</label>
+<label for="ascii-input">Text</label>
 <input type="text" id="ascii-input" placeholder="Enter text..." maxlength="20">
 </div>
 
 <div class="control-row">
-<label for="ascii-font">Style:</label>
+<label for="ascii-font">Style</label>
 <select id="ascii-font">
 <option value="block">Block</option>
 <option value="banner">Banner</option>
@@ -64,23 +65,23 @@ Interactive utilities for your terminal adventures. All tools run entirely in yo
 
 <div class="output-box ascii-output-container">
 <pre id="ascii-output" class="ascii-pre">Type something above...</pre>
-<button class="tool-btn copy-btn" data-copy-pre="ascii-output" aria-label="Copy ASCII art">Copy</button>
+<button type="button" class="btn btn-secondary copy-btn" data-copy-pre="ascii-output" aria-label="Copy ASCII art">Copy</button>
 </div>
 </div>
 </div>
 
 <div class="tool-card" id="encoder">
-<h2>Text Encoder/Decoder</h2>
+<h2>Text encoder and decoder</h2>
 <p>Convert text between different encodings.</p>
 
 <div class="tool-controls">
 <div class="control-row">
-<label for="encoder-input">Input:</label>
+<label for="encoder-input">Input</label>
 <textarea id="encoder-input" rows="3" placeholder="Enter text to encode/decode..."></textarea>
 </div>
 
 <div class="control-row">
-<label for="encoder-mode">Mode:</label>
+<label for="encoder-mode">Mode</label>
 <select id="encoder-mode">
 <option value="base64-encode">Base64 Encode</option>
 <option value="base64-decode">Base64 Decode</option>
@@ -96,47 +97,47 @@ Interactive utilities for your terminal adventures. All tools run entirely in yo
 </div>
 
 <div class="output-box">
-<textarea id="encoder-output" rows="3" readonly placeholder="Output will appear here..."></textarea>
-<button class="tool-btn copy-btn" data-copy-textarea="encoder-output" aria-label="Copy output">Copy</button>
+<textarea id="encoder-output" aria-label="Output" rows="3" readonly placeholder="Output will appear here..."></textarea>
+<button type="button" class="btn btn-secondary copy-btn" data-copy-textarea="encoder-output" aria-label="Copy output">Copy</button>
 </div>
 
 <div class="button-row">
-<button class="tool-btn primary" id="encoder-convert">Convert</button>
-<button class="tool-btn" id="encoder-swap">Swap ↔</button>
+<button type="button" class="btn btn-primary" id="encoder-convert">Convert</button>
+<button type="button" class="btn btn-secondary" id="encoder-swap">Swap ↔</button>
 </div>
 </div>
 </div>
 
 <div class="tool-card" id="hash-generator">
-<h2>Hash Generator</h2>
+<h2>Hash generator</h2>
 <p>Generate cryptographic hashes of text.</p>
 
 <div class="tool-controls">
 <div class="control-row">
-<label for="hash-input">Input:</label>
+<label for="hash-input">Input</label>
 <textarea id="hash-input" rows="2" placeholder="Enter text to hash..."></textarea>
 </div>
 
 <div class="hash-results">
 <div class="hash-row">
-<span class="hash-label">MD5:</span>
+<label class="hash-label" for="hash-md5">MD5</label>
 <input type="text" id="hash-md5" readonly>
-<button class="tool-btn copy-btn small" data-copy="hash-md5">Copy</button>
+<button type="button" class="btn btn-secondary copy-btn" data-copy="hash-md5" aria-label="Copy MD5">Copy</button>
 </div>
 <div class="hash-row">
-<span class="hash-label">SHA-1:</span>
+<label class="hash-label" for="hash-sha1">SHA-1</label>
 <input type="text" id="hash-sha1" readonly>
-<button class="tool-btn copy-btn small" data-copy="hash-sha1">Copy</button>
+<button type="button" class="btn btn-secondary copy-btn" data-copy="hash-sha1" aria-label="Copy SHA-1">Copy</button>
 </div>
 <div class="hash-row">
-<span class="hash-label">SHA-256:</span>
+<label class="hash-label" for="hash-sha256">SHA-256</label>
 <input type="text" id="hash-sha256" readonly>
-<button class="tool-btn copy-btn small" data-copy="hash-sha256">Copy</button>
+<button type="button" class="btn btn-secondary copy-btn" data-copy="hash-sha256" aria-label="Copy SHA-256">Copy</button>
 </div>
 <div class="hash-row">
-<span class="hash-label">SHA-512:</span>
+<label class="hash-label" for="hash-sha512">SHA-512</label>
 <input type="text" id="hash-sha512" readonly>
-<button class="tool-btn copy-btn small" data-copy="hash-sha512">Copy</button>
+<button type="button" class="btn btn-secondary copy-btn" data-copy="hash-sha512" aria-label="Copy SHA-512">Copy</button>
 </div>
 </div>
 </div>
@@ -144,4 +145,4 @@ Interactive utilities for your terminal adventures. All tools run entirely in yo
 
 </div>
 
-<script src="{{ '/assets/js/tools.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/tools.js' | relative_url }}"></script>

@@ -5,84 +5,46 @@ permalink: /playground/
 description: Interactive code editor supporting JavaScript and Python. Write, run, and share code snippets directly in your browser.
 ---
 
-# Code Playground
+<header class="page-head">
+  <h1>Code playground</h1>
+  <p class="lead">Write and run code in your browser. JavaScript runs in a sandbox, and Python is powered by <a href="https://pyodide.org/">Pyodide</a>.</p>
+</header>
 
-Write and execute code directly in your browser. JavaScript runs in a sandboxed environment, and Python is powered by [Pyodide](https://pyodide.org/).
+<div class="playground">
+  <div class="playground-bar">
+    <select id="language-select" aria-label="Language"><option value="javascript">JavaScript</option><option value="python">Python</option></select>
+    <select id="example-select" aria-label="Load example"><option value="">-- Select Example --</option></select>
+    <span id="pyodide-status" class="status-badge status-ready" role="status">JavaScript ready</span>
+    <div class="playground-actions">
+      <button id="share-code" class="btn btn-ghost" type="button">Share</button>
+      <button id="run-code" class="btn btn-primary" type="button">Run</button>
+    </div>
+  </div>
+  <div class="playground-pane">
+    <div class="pane-head"><h2>Editor</h2><button id="copy-code" class="btn btn-ghost" type="button">Copy Code</button></div>
+    <div id="code-editor" aria-label="Code editor"></div>
+  </div>
+  <div class="playground-pane">
+    <div class="pane-head"><h2>Output</h2><span id="execution-time" class="meta"></span><button id="clear-output" class="btn btn-ghost" type="button">Clear</button><button id="copy-output" class="btn btn-ghost" type="button">Copy Output</button></div>
+    <div id="code-output" tabindex="0" role="log" aria-label="Output"></div>
+  </div>
+</div>
+<p class="playground-keys"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> runs, <kbd>Ctrl</kbd> + <kbd>S</kbd> copies a share link, <kbd>Tab</kbd> indents.</p>
 
-<div class="playground-container">
+<section class="section" aria-labelledby="how-title">
+  <h2 id="how-title" class="sr-only">How it works</h2>
+  <div class="play-info">
+    <div><h3>Features</h3><ul><li><strong>JavaScript Execution</strong>: Run JavaScript code in a secure sandboxed iframe</li><li><strong>Python Support</strong>: Full Python 3 via Pyodide (loads on first use)</li><li><strong>Syntax Highlighting</strong>: Live JavaScript and Python token colouring via CodeMirror</li><li><strong>Smart Indentation</strong>: Enter preserves indentation and adds a level after <code>{</code> or <code>:</code></li><li><strong>Autosave</strong>: Your code is saved per-language and restored on your next visit</li><li><strong>Code Examples</strong>: Pre-built examples for common patterns</li><li><strong>Share Links</strong>: Generate shareable URLs with your code</li><li><strong>Keyboard Shortcuts</strong>: Quick run with Ctrl+Enter</li><li><strong>Execution Timing</strong>: See how long your code takes to run</li></ul></div>
+    <div><h3>Limitations</h3><ul><li><strong>5 second timeout</strong>: Code that runs longer will be terminated</li><li><strong>No network access</strong>: Fetch/requests are blocked for security</li><li><strong>No file system</strong>: Cannot read/write files</li><li><strong>Browser-only</strong>: Code runs entirely client-side</li><li><strong>Python packages</strong>: Only standard library and a few extras available</li></ul><h3>Tips</h3><ul><li>Use <code>console.log()</code> in JavaScript to print output</li><li>Use <code>print()</code> in Python to display results</li><li>Python loads on first use (~5MB download)</li><li>Share links include your code in the URL (keep them short!)</li></ul></div>
+  </div>
+</section>
 
-<div class="playground-header">
-<div class="playground-controls">
-<select id="language-select" class="playground-select" aria-label="Select language">
-<option value="javascript">JavaScript</option>
-<option value="python">Python</option>
-</select>
-
-<select id="example-select" class="playground-select" aria-label="Load example">
-<option value="">-- Select Example --</option>
-</select>
-
-<span id="pyodide-status" class="status-badge status-ready">JavaScript ready</span>
-</div>
-
-<div class="playground-actions">
-<button id="run-code" class="playground-btn primary">Run</button>
-<button id="clear-output" class="playground-btn">Clear</button>
-<button id="share-code" class="playground-btn">Share</button>
-</div>
-</div>
-
-<div class="playground-editor-container">
-<div class="editor-header">
-<span class="editor-title">Editor</span>
-<div class="editor-actions">
-<button id="copy-code" class="editor-btn">Copy Code</button>
-</div>
-</div>
-<div class="editor-body">
-<div id="code-editor" aria-label="Code editor"></div>
-</div>
-</div>
-
-<div class="playground-output-container">
-<div class="output-header">
-<span class="output-title">Output</span>
-<div class="output-meta">
-<span id="execution-time"></span>
-<button id="copy-output" class="editor-btn">Copy Output</button>
-</div>
-</div>
-<div id="code-output"></div>
-</div>
-
-<div class="playground-shortcuts">
-<div class="shortcuts-title">Keyboard Shortcuts</div>
-<div class="shortcuts-list">
-<div class="shortcut-item">
-<span class="shortcut-key">Ctrl</span>+<span class="shortcut-key">Enter</span>
-<span>Run code</span>
-</div>
-<div class="shortcut-item">
-<span class="shortcut-key">Ctrl</span>+<span class="shortcut-key">S</span>
-<span>Share link</span>
-</div>
-<div class="shortcut-item">
-<span class="shortcut-key">Tab</span>
-<span>Indent</span>
-</div>
-</div>
-</div>
-
-<div class="playground-resources">
-<div class="resources-header">
-<h2>Coding Resources</h2>
-<p>Explore these curated learning platforms and documentation sites</p>
-</div>
-
+<section class="section" aria-labelledby="res-title">
+  <h2 id="res-title">Coding resources</h2>
+  
 <div class="resources-grid">
 <div class="resource-category">
 <div class="category-header">
-<span class="category-icon">📚</span>
 <h3>Official Docs</h3>
 </div>
 <ul class="resource-list">
@@ -109,7 +71,6 @@ Write and execute code directly in your browser. JavaScript runs in a sandboxed 
 
 <div class="resource-category">
 <div class="category-header">
-<span class="category-icon">🎓</span>
 <h3>Learning Platforms</h3>
 </div>
 <ul class="resource-list">
@@ -136,7 +97,6 @@ Write and execute code directly in your browser. JavaScript runs in a sandboxed 
 
 <div class="resource-category">
 <div class="category-header">
-<span class="category-icon">⚔️</span>
 <h3>Code Challenges</h3>
 </div>
 <ul class="resource-list">
@@ -161,37 +121,6 @@ Write and execute code directly in your browser. JavaScript runs in a sandboxed 
 </ul>
 </div>
 </div>
-</div>
-
-</div>
+</section>
 
 <script type="module" src="{{ '/assets/js/playground.js' | relative_url }}"></script>
-
----
-
-## Features
-
-- **JavaScript Execution**: Run JavaScript code in a secure sandboxed iframe
-- **Python Support**: Full Python 3 via Pyodide (loads on first use)
-- **Syntax Highlighting**: Live JavaScript and Python token colouring via CodeMirror
-- **Smart Indentation**: Enter preserves indentation and adds a level after `{` or `:`
-- **Autosave**: Your code is saved per-language and restored on your next visit
-- **Code Examples**: Pre-built examples for common patterns
-- **Share Links**: Generate shareable URLs with your code
-- **Keyboard Shortcuts**: Quick run with Ctrl+Enter
-- **Execution Timing**: See how long your code takes to run
-
-## Limitations
-
-- **5 second timeout**: Code that runs longer will be terminated
-- **No network access**: Fetch/requests are blocked for security
-- **No file system**: Cannot read/write files
-- **Browser-only**: Code runs entirely client-side
-- **Python packages**: Only standard library and a few extras available
-
-## Tips
-
-- Use `console.log()` in JavaScript to print output
-- Use `print()` in Python to display results
-- Python loads on first use (~5MB download)
-- Share links include your code in the URL (keep them short!)

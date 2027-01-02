@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Security Tools · Jamie Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description"
+  content="A curated catalog of the security tools I use and recommend — recon, scanning, exploitation, web, forensics, and more.">
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="../../../../../favicon.svg">
+<!-- Canonical URL -->
+<!-- Theme color & supported color schemes for browser UI -->
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b0f12">
+<script>
+  (function () {
+    var THEME_COLORS = {
+      dark: "#0b0f12",
+      light: "#e4e9e5"
+    };
+    var VALID = { system: true, light: true, dark: true };
+    var pref = "system";
+    try {
+      var stored = localStorage.getItem("jl-theme");
+      if (stored && VALID[stored]) {
+        pref = stored;
+      } else if (localStorage.getItem("theme") !== null || localStorage.getItem("lastDarkTheme") !== null) {
+        // One-time migration from legacy 8-theme keys (SPEC §5.3)
+        localStorage.removeItem("theme");
+        localStorage.removeItem("lastDarkTheme");
+        localStorage.setItem("jl-theme", "system");
+        pref = "system";
+      }
+    } catch (e) {
+      // Storage blocked; fall back to system preference
+    }
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var resolved = pref === "system" ? (prefersDark ? "dark" : "light") : pref;
+    document.documentElement.dataset.theme = resolved;
+    // Lets site.css keep the mobile menu closed until main.js takes over (no layout shift)
+    document.documentElement.classList.add("js");
+    var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta && THEME_COLORS[resolved]) {
+      themeColorMeta.setAttribute("content", THEME_COLORS[resolved]);
+    }
+    var colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+    if (colorSchemeMeta) {
+      colorSchemeMeta.setAttribute("content", pref === "system" ? "light dark" : resolved);
+    }
+  })();
+</script>
+<!-- Open Graph meta tags for social sharing -->
+<!-- Twitter Card meta tags -->
+<!-- Design tokens (all themes live here) -->
+<link rel="stylesheet" href="../../../../../assets/css/tokens.css">
+<!-- Redesigned component & layout stylesheet (Phase 3) -->
+<link rel="stylesheet" href="../../../../../assets/css/site.css">
+<!-- Syntax highlighting (Rouge token colours) -->
+<link rel="stylesheet" href="../../../../../assets/css/syntax.css">
+<!-- Print stylesheet -->
+<link rel="stylesheet" href="../../../../../assets/css/print.css" media="print">
+<!-- RSS Feed -->
+<!-- JSON-LD Structured Data -->
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="site-shell">
+<header class="site-header">
+  <div class="site-container site-header-inner">
+    <a class="site-brand" href="https://jamielab.org/" target="_blank" rel="noopener">
+      <span class="site-brand-chevron" aria-hidden="true">&rsaquo;</span>
+      <span>jamielab</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="site-nav-link" href="https://jamielab.org/blog/" target="_blank" rel="noopener">Writing</a>
+      <a class="site-nav-link" href="lab.html" aria-current="page">Lab</a>
+      <a class="site-nav-link" href="https://jamielab.org/projects/" target="_blank" rel="noopener">Work</a>
+      <a class="site-nav-link" href="https://jamielab.org/about/" target="_blank" rel="noopener">About</a>
+      <a class="site-nav-link" href="https://jamielab.org/assets/files/resume.pdf" target="_blank" rel="noopener" target="_blank" rel="noopener noreferrer">Résumé &#8599;</a>
+    </nav>
+    <div class="site-header-actions">
+      <label class="sr-only" for="theme-select">Color theme</label>
+      <select class="site-theme-picker" id="theme-select" data-theme-picker aria-label="Color theme">
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+      <button class="site-nav-toggle" type="button" aria-expanded="true" aria-controls="site-nav-drawer" hidden>
+        Menu
+      </button>
+    </div>
+  </div>
+  <div class="site-nav-drawer" id="site-nav-drawer">
+    <nav class="site-container site-nav-drawer-list" aria-label="Mobile navigation">
+      <a class="site-nav-link" href="https://jamielab.org/blog/" target="_blank" rel="noopener">Writing</a>
+      <a class="site-nav-link" href="lab.html" aria-current="page">Lab</a>
+      <a class="site-nav-link" href="https://jamielab.org/projects/" target="_blank" rel="noopener">Work</a>
+      <a class="site-nav-link" href="https://jamielab.org/about/" target="_blank" rel="noopener">About</a>
+      <a class="site-nav-link" href="https://jamielab.org/assets/files/resume.pdf" target="_blank" rel="noopener" target="_blank" rel="noopener noreferrer">Résumé &#8599;</a>
+    </nav>
+  </div>
+</header>
+    <main class="site-main" id="main-content">
+      <div class="site-container">
+<header class="page-head">
+  <h1>Security tools</h1>
+  <p class="lead">Tools I reach for and recommend.</p>
+</header>
+<div class="lab-filter">
+  <div>
+    <label for="tool-search">Search tools</label>
+    <input type="search" id="tool-search" class="search-input" placeholder="Name or tag" autocomplete="off" />
+  </div>
+  <div class="filter-row" role="group" aria-label="Category">
+  <span class="filter-name" aria-hidden="true">Category</span>
+  <button class="tool-cat-btn active" type="button" data-category="all">All</button>
+  <button class="tool-cat-btn" type="button" data-category="exploitation">Exploitation</button>
+  <button class="tool-cat-btn" type="button" data-category="forensics">Forensics</button>
+  <button class="tool-cat-btn" type="button" data-category="misc">Misc</button>
+  <button class="tool-cat-btn" type="button" data-category="network">Network</button>
+  <button class="tool-cat-btn" type="button" data-category="password">Password</button>
+  <button class="tool-cat-btn" type="button" data-category="scanning">Scanning</button>
+  <button class="tool-cat-btn" type="button" data-category="web">Web</button>
+</div>
+  <div class="filter-row" role="group" aria-label="Cost">
+  <span class="filter-name" aria-hidden="true">Cost</span>
+  <button class="tool-cost-btn active" type="button" data-cost="all">All</button>
+  <button class="tool-cost-btn" type="button" data-cost="freemium">Freemium</button>
+  <button class="tool-cost-btn" type="button" data-cost="open-source">Open source</button>
+</div>
+  <p id="tool-count" class="search-count" aria-live="polite"></p>
+</div>
+<h2 class="sr-only">All tools</h2>
+<div class="card-grid" id="tool-grid">
+  <article class="card tool-card" data-category="web" data-cost="freemium" data-name="burp suite" data-tags="web,proxy,http,pentest">
+    <header class="card-header"><h3><a href="https://portswigger.net/burp" target="_blank" rel="noopener noreferrer">Burp Suite <span aria-hidden="true">↗</span></a></h3><span class="meta">Web</span></header>
+    <p>Intercepting proxy and web app testing toolkit. The Community edition covers most manual testing; Pro adds the active scanner and Intruder at speed.
+</p>
+<div class="card-meta">
+      <span class="badge tag">web</span>
+      <span class="badge tag">proxy</span>
+      <span class="badge tag">http</span>
+      <span class="badge tag">pentest</span>
+</div>
+    <div class="card-links"><span class="meta">Freemium, gui</span></div>
+  </article>
+  <article class="card tool-card" data-category="misc" data-cost="open-source" data-name="cyberchef" data-tags="encoding,crypto,data-analysis">
+    <header class="card-header"><h3><a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener noreferrer">CyberChef <span aria-hidden="true">↗</span></a></h3><span class="meta">Misc</span></header>
+    <p>The "cyber swiss-army knife" for encoding, decoding, encryption, and data transforms — chain operations into reusable recipes entirely in-browser.
+</p>
+<div class="card-meta">
+      <span class="badge tag">encoding</span>
+      <span class="badge tag">crypto</span>
+      <span class="badge tag">data-analysis</span>
+</div>
+    <div class="card-links"><span class="meta">Open source, web</span></div>
+  </article>
+  <article class="card tool-card" data-category="forensics" data-cost="open-source" data-name="ghidra" data-tags="reverse-engineering,disassembler,decompiler">
+    <header class="card-header"><h3><a href="https://ghidra-sre.org/" target="_blank" rel="noopener noreferrer">Ghidra <span aria-hidden="true">↗</span></a></h3><span class="meta">Forensics</span></header>
+    <p>NSA-developed reverse engineering suite with a capable decompiler. A free alternative to IDA for static binary analysis and CTF reversing.
+</p>
+<div class="card-meta">
+      <span class="badge tag">reverse-engineering</span>
+      <span class="badge tag">disassembler</span>
+      <span class="badge tag">decompiler</span>
+</div>
+    <div class="card-links"><span class="meta">Open source, gui</span></div>
+  </article>
+  <article class="card tool-card" data-category="web" data-cost="open-source" data-name="gobuster" data-tags="web,fuzzing,directory-bruteforce">
+    <header class="card-header"><h3><a href="https://github.com/OJ/gobuster" target="_blank" rel="noopener noreferrer">Gobuster <span aria-hidden="true">↗</span></a></h3><span class="meta">Web</span></header>
+    <p>Fast directory, DNS, and vhost brute-forcing. A go-to for content discovery during web challenges and assessments.
+</p>
+<div class="card-meta">
+      <span class="badge tag">web</span>
+      <span class="badge tag">fuzzing</span>
+      <span class="badge tag">directory-bruteforce</span>
+</div>
+    <div class="card-links"><span class="meta">Open source, cli</span></div>
+  </article>
+  <article class="card tool-card" data-category="password" data-cost="open-source" data-name="hashcat" data-tags="password-cracking,gpu,hashes">
+    <header class="card-header"><h3><a href="https://hashcat.net/hashcat/" target="_blank" rel="noopener noreferrer">Hashcat <span aria-hidden="true">↗</span></a></h3><span class="meta">Password</span></header>
+    <p>GPU-accelerated password recovery supporting hundreds of hash types. Pairs well with rule-based and mask attacks on captured hashes.
+</p>
+<div class="card-meta">
+      <span class="badge tag">password-cracking</span>
+      <span class="badge tag">gpu</span>
+      <span class="badge tag">hashes</span>
+</div>
+    <div class="card-links"><span class="meta">Open source, cli</span></div>
+  </article>
+  <article class="card tool-card" data-category="exploitation" data-cost="open-source" data-name="metasploit framework" data-tags="exploitation,payloads,post-exploitation">
+    <header class="card-header"><h3><a href="https://www.metasploit.com/" target="_blank" rel="noopener noreferrer">Metasploit Framework <span aria-hidden="true">↗</span></a></h3><span class="meta">Exploitation</span></header>
+    <p>Modular exploitation framework with a large library of exploits, payloads, and post-exploitation modules. Great for validating findings in a lab.
+</p>
+<div class="card-meta">
+      <span class="badge tag">exploitation</span>
+      <span class="badge tag">payloads</span>
+      <span class="badge tag">post-exploitation</span>
+</div>
+    <div class="card-links"><span class="meta">Open source, cli</span></div>
+  </article>
+  <article class="card tool-card" data-category="scanning" data-cost="open-source" data-name="nmap" data-tags="port-scanning,network,discovery">
+    <header class="card-header"><h3><a href="https://nmap.org/" target="_blank" rel="noopener noreferrer">Nmap <span aria-hidden="true">↗</span></a></h3><span class="meta">Scanning</span></header>
+    <p>The de-facto network scanner for host discovery, port scanning, and service /OS fingerprinting. NSE scripts extend it into light vuln detection.
+</p>
+<div class="card-meta">
+      <span class="badge tag">port-scanning</span>
+      <span class="badge tag">network</span>
+      <span class="badge tag">discovery</span>
+</div>
+    <div class="card-links"><span class="meta">Open source, cli</span></div>
+  </article>
+  <article class="card tool-card" data-category="network" data-cost="open-source" data-name="wireshark" data-tags="packet-analysis,pcap,network">
+    <header class="card-header"><h3><a href="https://www.wireshark.org/" target="_blank" rel="noopener noreferrer">Wireshark <span aria-hidden="true">↗</span></a></h3><span class="meta">Network</span></header>
+    <p>Deep packet inspection and protocol analysis. Indispensable for debugging network issues and analysing captured traffic.
+</p>
+<div class="card-meta">
+      <span class="badge tag">packet-analysis</span>
+      <span class="badge tag">pcap</span>
+      <span class="badge tag">network</span>
+</div>
+    <div class="card-links"><span class="meta">Open source, gui</span></div>
+  </article>
+</div>
+<script defer="" src="../../../../../assets/js/security-tools.js"></script>
+      </div>
+    </main>
+    <footer class="site-footer">
+  <div class="site-container site-footer-inner">
+    <div class="site-footer-brand">jamielab.org &middot; Experiments. Networks. Homelab. Code.</div>
+    <div class="site-footer-links">
+      <a href="https://jamielab.org/feed.xml" target="_blank" rel="noopener">RSS</a>
+      <a href="https://github.com/jimjamscott22" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="lab.html">Lab</a>
+    </div>
+  </div>
+</footer>
+  </div>
+<!-- Terminal loading states (page transitions + async spinners) -->
+<script defer src="../../../../../assets/js/loader.js"></script>
+<!-- Base JS (optional but useful later) -->
+<script defer src="../../../../../assets/js/main.js"></script>
+<script defer src="../../../../../assets/js/code-copy.js"></script>
+<script defer src="../../../../../assets/js/back-to-top.js"></script>
+<!-- Theme picker JS (deferred to run after DOM is parsed) -->
+<script defer src="../../../../../assets/js/theme-picker.js"></script>
+<!-- Site data URLs -->
+<script>
+  window.siteDataUrl = "/assets/data/site-data.json?v=1798786700";
+  // Project admin API URL
+  window.projectAdminApiUrl = "";
+</script>
+<!-- Interactive Terminal -->
+<script defer src="../../../../../assets/js/terminal.js"></script>
+<script src="mock.js"></script></body>
+</html>

@@ -3,7 +3,6 @@
 
 [static]
 archive.js: .archive-year
-archive.js: .archive-year-header
 archive.js: [data-year]
 code-copy.js: .highlight
 cve-tracker.js: #cve-count
@@ -25,12 +24,8 @@ info.js: .info-filter-btn
 info.js: [data-category]
 info.js: [data-tags]
 info.js: [data-title]
-main.js: .console-settings
-main.js: .nav-footer
-main.js: .nav-menu
-main.js: .nav-panel
-main.js: .nav-toggle
-matrix.js: #matrix-toggle-btn
+main.js: #site-nav-drawer
+main.js: .site-nav-toggle
 notes.js: #note-body
 notes.js: #note-count
 notes.js: #note-form
@@ -52,6 +47,7 @@ playground.js: #pyodide-status
 playground.js: #run-code
 playground.js: #share-code
 reading-progress.js: #reading-progress-bar
+search.js: #post-browser
 search.js: #search-container
 search.js: #search-count
 search.js: #search-input
@@ -79,7 +75,7 @@ theme-picker.js: [data-theme-picker]
 timeline.js: .badge-post
 timeline.js: .timeline-entries
 timeline.js: .timeline-entry
-toc.js: .post-body
+toc.js: .toc-link
 tools.js: #ascii-font
 tools.js: #ascii-input
 tools.js: #ascii-output
@@ -106,8 +102,6 @@ tools.js: .copy-btn
 tools.js: [data-copy-pre]
 tools.js: [data-copy-textarea]
 tools.js: [data-copy]
-typewriter.js: #intro
-typewriter.js: .terminal-body
 wiki.js: #wiki-count
 wiki.js: #wiki-grid
 wiki.js: #wiki-search
@@ -127,5 +121,3 @@ terminal.js: #cli-terminal-modal
 terminal.js: #cli-terminal-output
 terminal.js: .cli-terminal-close
 theme-picker.js: [data-theme]
-toc.js: .toc-link
-typewriter.js: [data-typewriter-skip]

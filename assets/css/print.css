@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Print Stylesheet
+   ========================================================================== */
+
+@media print {
+  .skip-link,
+  .site-header,
+  .site-nav-drawer,
+  .site-footer,
+  .back-to-top,
+  .code-copy-button,
+  .cli-terminal-trigger,
+  .cli-terminal-modal,
+  .term-loader-bar,
+  #reading-progress-bar,
+  .crumb,
+  .toc,
+  .related-posts,
+  .comments-section,
+  .contact-form {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+
+  .site-container,
+  .prose {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .read,
+  .about-grid {
+    display: block;
+  }
+
+  a,
+  a:is(:hover, :focus-visible) {
+    color: #000000 !important;
+    background: none !important;
+    text-decoration: underline !important;
+  }
+
+  pre,
+  code,
+  .highlight {
+    background: #f5f5f5 !important;
+    color: #111111 !important;
+    border: 1px solid #dddddd !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .card {
+    border: 1px solid #dddddd !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}

@@ -19,7 +19,7 @@
       const pre = codeBlock.tagName === 'PRE' ? codeBlock : codeBlock.parentElement;
       
       // Skip if already has a copy button
-      if (pre.querySelector('.code-copy-button')) return;
+      if (pre.parentElement.querySelector(':scope > .code-copy-button')) return;
 
       // Create wrapper if needed
       if (!pre.parentElement.classList.contains('code-block-wrapper')) {

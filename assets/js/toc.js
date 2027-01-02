@@ -1,90 +1,41 @@
+// assets/js/toc.js
+// Marks the section being read in the "On this page" list (_includes/toc.html).
 (function () {
-  const body = document.querySelector('.post-body');
-  if (!body) return;
+  const links = Array.from(document.querySelectorAll('.toc-link'));
+  if (!links.length) return;
 
-  const headings = Array.from(body.querySelectorAll('h2, h3'));
-  if (headings.length < 3) return; // only show TOC for posts with 3+ headings
+  const sections = links
+    .map(function (link) {
+      return { link: link, heading: document.getElementById(link.getAttribute('href').slice(1)) };
+    })
+    .filter(function (s) { return s.heading; });
 
-  // Ensure each heading has an id for anchor links
-  headings.forEach(function (h) {
-    if (!h.id) {
-      h.id = h.textContent
-        .toLowerCase()
-        .replace(/[^\w\s-]/g, '')
-        .trim()
-        .replace(/\s+/g, '-');
-    }
-  });
+  function setActive(active) {
+    links.forEach(function (link) {
+      link.classList.toggle('toc-active', link === active);
+      if (link === active) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  }
 
-  // Build TOC markup
-  const nav = document.createElement('nav');
-  nav.id = 'toc';
-  nav.setAttribute('aria-label', 'Table of contents');
+  function update() {
+    // The last heading above the top third of the screen is the one being read
+    const line = window.innerHeight / 3;
+    let current = sections[0];
+    sections.forEach(function (s) {
+      if (s.heading.getBoundingClientRect().top <= line) current = s;
+    });
+    const atEnd = window.scrollY > 0 &&
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    if (atEnd) current = sections[sections.length - 1];
+    if (current) setActive(current.link);
+  }
 
-  const header = document.createElement('div');
-  header.className = 'toc-header';
-
-  const title = document.createElement('span');
-  title.className = 'toc-title';
-  title.textContent = '// contents';
-
-  const toggle = document.createElement('button');
-  toggle.className = 'toc-toggle';
-  toggle.setAttribute('aria-expanded', 'true');
-  toggle.setAttribute('aria-controls', 'toc-list');
-  toggle.textContent = '[−]';
-
-  header.appendChild(title);
-  header.appendChild(toggle);
-  nav.appendChild(header);
-
-  const list = document.createElement('ol');
-  list.id = 'toc-list';
-  list.className = 'toc-list';
-
-  headings.forEach(function (h) {
-    const li = document.createElement('li');
-    li.className = 'toc-item toc-' + h.tagName.toLowerCase();
-
-    const a = document.createElement('a');
-    a.href = '#' + h.id;
-    a.textContent = h.textContent;
-    a.className = 'toc-link';
-
-    li.appendChild(a);
-    list.appendChild(li);
-  });
-
-  nav.appendChild(list);
-
-  // Insert TOC before post body content
-  body.parentNode.insertBefore(nav, body);
-
-  // Collapse toggle
-  toggle.addEventListener('click', function () {
-    const expanded = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!expanded));
-    toggle.textContent = expanded ? '[+]' : '[−]';
-    list.hidden = expanded;
-  });
-
-  // Highlight active heading on scroll
-  const observer = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (entry) {
-        const id = entry.target.id;
-        const link = list.querySelector('a[href="#' + id + '"]');
-        if (!link) return;
-        if (entry.isIntersecting) {
-          list.querySelectorAll('.toc-link').forEach(function (l) {
-            l.classList.remove('toc-active');
-          });
-          link.classList.add('toc-active');
-        }
-      });
-    },
-    { rootMargin: '0px 0px -70% 0px', threshold: 0 }
-  );
-
-  headings.forEach(function (h) { observer.observe(h); });
+  let queued = false;
+  window.addEventListener('scroll', function () {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; update(); });
+  }, { passive: true });
+  update();
 })();

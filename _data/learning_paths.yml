@@ -1,0 +1,13 @@
+# Learning paths shown on the home page, in this order.
+# A post, note or info page joins a path through its own front matter:
+#   learning_paths: [path-id]
+#   path_order: 1
+- id: lock-down-a-server
+  title: Lock down a Linux server
+  summary: Close the obvious doors on a new server or Pi, then make sure you can recover it.
+- id: self-host-safely
+  title: Self-host safely
+  summary: Put a service behind HTTPS, run something that matters on it, then reach it from outside.
+- id: understand-your-network
+  title: Understand your network
+  summary: Start with the model, learn to debug DNS, then filter and route your own traffic.

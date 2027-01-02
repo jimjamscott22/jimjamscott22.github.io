@@ -17,6 +17,11 @@ bundle exec jekyll build
 # Link/HTML validation (same as CI)
 bundle exec jekyll build JEKYLL_ENV=production
 bundle exec htmlproofer ./_site --disable-external --allow-hash-href
+
+# Redesign checks (run after a build, except contrast-check)
+bin/url-parity       # every baseline URL still exists
+bin/selector-check   # every selector the JS queries exists in the built pages
+bin/contrast-check   # every theme passes WCAG AA; rewrites docs/redesign/contrast.md
 ```
 
 CI runs link checking via `.github/workflows/link-checker.yml` on every push to `main` and all PRs.
@@ -39,28 +44,29 @@ Defined in `_config.yml`:
 
 ### Navigation
 
-The sidebar (`_layouts/default.html`) surfaces five top-level destinations — work (`/projects/`), writing (`/blog/`), lab (`/lab/`), about (`/about/`), résumé (a direct PDF link) — plus a collapsed "console settings" `<details>` popover holding the theme picker, matrix-rain toggle, and light/dark toggle. `lab.md` is a hub page with cards linking out to the individual lab surfaces (playground, tools, CVE tracker, security tools, homelab, timeline, notes, info); those pages keep their existing URLs and are just no longer individually listed in the sidebar. Active-state highlighting uses `aria-current="page"`, computed per-page in the layout via `page.url` substring checks — update those checks if a new page should belong to one of the five sections.
+The sticky header (`_includes/site-header.html`) has five destinations: Writing (`/blog/`), Lab (`/lab/`), Work (`/projects/`), About (`/about/`) and Résumé (a direct PDF link), plus the theme picker. Below 768px the links move into a menu drawer run by `main.js`. `lab.md` is a hub page linking to the individual lab surfaces (playground, tools, CVE tracker, security tools, homelab, timeline, notes, info); those pages are not listed in the header. Active-state highlighting uses `aria-current="page"`, computed from `include.current_path`; update those checks if a new page should belong to one of the five sections.
 
 ### Layouts
 
-Two layouts in `_layouts/`, no `_includes/` directory — layouts are self-contained:
-- `default.html` — Master layout: SEO meta tags (Open Graph, Twitter Cards, JSON-LD), cache busting via git revision, theme stylesheet loading, RSS feed link
+Layouts in `_layouts/` build on shared partials in `_includes/`:
+- `default.html` — Master layout: page shell and cache busting via git revision. `_includes/head.html` holds SEO meta tags (Open Graph, Twitter Cards, JSON-LD), stylesheets and the RSS link; `_includes/scripts.html` holds scripts and Mermaid
 - `post.html` — Extends default: reading time (word count ÷ 200), tag links, Giscus comments (GitHub Discussions), Schema.org BlogPosting markup
+- `reference.html` — Extends default: pages in `_notes/` and `_info/`. Shows the title, description, date and tags from front matter, so the Markdown starts at the intro with no `# H1`
 
 ### CSS Architecture
 
-`base.css` owns structure/layout/typography; `theme-*.css` owns color variables; `custom.css` holds cyber-lab overrides. Keep this split when editing styles. `syntax.css` and `images.css` are shared utilities.
+`tokens.css` owns every color, size and motion value; `site.css` owns layout, typography and components and must use tokens only, never raw colors. `syntax.css` maps Rouge classes to the code tokens, and `print.css` holds print rules. Every page loads all four. Keep this split when editing styles.
 
 ### Theme System
 
-Eight CSS themes in `assets/css/`: `amber-phosphor`, `cyber-lab`, `enhanced-matrix`, `light-terminal`, `neon-terminal`, `oceanic-console`, `soft-matrix`, `solarized-lab`. Switching is handled by `assets/js/theme-switcher.js` with `localStorage` persistence. The active theme stylesheet is loaded dynamically.
+Four themes: `light` and `dark` (the "System" default follows the OS), plus `amber` and `solarized`, which visitors choose. Each is a `:root[data-theme="…"]` block in `tokens.css`. `_includes/theme-init.html` sets the theme before first paint, and `assets/js/theme-picker.js` handles the picker and saves to `localStorage["jl-theme"]`. See `THEMES.md` for the token contract and the places to update when adding a theme. Run `bin/contrast-check` after any color change; it must pass WCAG AA.
 
 ### JavaScript
 
 Most JS is static in `assets/js/` — no bundler. Exception: `playground.js` imports pre-bundled `playground-cm.bundle.js` (CodeMirror). Key files:
-- `loader.js` — Terminal-style loading states (`window.TermLoader`): page-transition bar on internal link clicks, inline `> label... |` spinners via `inline()`/`wrap()`, `ticker()` for custom elements. Respects `prefers-reduced-motion`; styles are at the end of `base.css`. Callers feature-check `window.TermLoader`.
+- `loader.js` — Terminal-style loading states (`window.TermLoader`): page-transition bar on internal link clicks, inline `> label... |` spinners via `inline()`/`wrap()`, `ticker()` for custom elements. Respects `prefers-reduced-motion`; styles are in `site.css`. Callers feature-check `window.TermLoader`.
 - `search.js` — Client-side content search
-- `theme-switcher.js` — Theme switching
+- `theme-picker.js` — Theme picker, OS sync, `themechange` event
 - `notes.js` — Notes with `localStorage` persistence
 - `terminal.js` — Terminal emulation
 - `playground.js` — Interactive demos

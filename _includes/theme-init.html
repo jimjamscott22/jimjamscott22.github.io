@@ -1,10 +1,12 @@
 <script>
   (function () {
     var THEME_COLORS = {
-      dark: "#050a0e",
-      light: "#f5f7f5"
+      dark: "#0b0f12",
+      light: "#e4e9e5",
+      amber: "#120c05",
+      solarized: "#002b36"
     };
-    var VALID = { system: true, light: true, dark: true };
+    var VALID = { system: true, light: true, dark: true, amber: true, solarized: true };
     var pref = "system";
 
     try {
@@ -26,6 +28,8 @@
     var resolved = pref === "system" ? (prefersDark ? "dark" : "light") : pref;
 
     document.documentElement.dataset.theme = resolved;
+    // Lets site.css keep the mobile menu closed until main.js takes over (no layout shift)
+    document.documentElement.classList.add("js");
 
     var themeColorMeta = document.querySelector('meta[name="theme-color"]');
     if (themeColorMeta && THEME_COLORS[resolved]) {
@@ -34,7 +38,7 @@
 
     var colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
     if (colorSchemeMeta) {
-      colorSchemeMeta.setAttribute("content", pref === "system" ? "light dark" : resolved);
+      colorSchemeMeta.setAttribute("content", pref === "system" ? "light dark" : resolved === "light" ? "light" : "dark");
     }
   })();
 </script>

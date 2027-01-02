@@ -10,7 +10,7 @@ SITE_DIR = File.join(ROOT, "_site")
 CONTRACT_FILE = File.join(ROOT, "docs", "redesign", "selector-contract.txt")
 EXCEPTIONS_FILE = File.join(ROOT, "docs", "redesign", "selector-exceptions.txt")
 
-EXCLUDED_JS = %w[project-admin.js theme-switcher.js].freeze
+EXCLUDED_JS = %w[project-admin.js].freeze
 
 def camel_to_kebab(str)
   str.gsub(/([A-Z])/) { "-#{Regexp.last_match(1).downcase}" }

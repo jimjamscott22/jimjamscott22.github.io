@@ -3,10 +3,12 @@
 
 (function () {
   var STORAGE_KEY = "jl-theme";
-  var VALID_PREFS = { system: true, light: true, dark: true };
+  var VALID_PREFS = { system: true, light: true, dark: true, amber: true, solarized: true };
   var THEME_COLORS = {
-    dark: "#050a0e",
-    light: "#f5f7f5"
+    dark: "#0b0f12",
+    light: "#e4e9e5",
+    amber: "#120c05",
+    solarized: "#002b36"
   };
 
   var mql = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
@@ -64,7 +66,7 @@
 
     var colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
     if (colorSchemeMeta) {
-      colorSchemeMeta.setAttribute("content", pref === "system" ? "light dark" : resolved);
+      colorSchemeMeta.setAttribute("content", pref === "system" ? "light dark" : resolved === "light" ? "light" : "dark");
     }
 
     var select = document.querySelector("[data-theme-picker]");

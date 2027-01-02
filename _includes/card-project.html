@@ -12,8 +12,27 @@
     {% if project.repo %}<a class="card-link" href="{{ project.repo }}" target="_blank" rel="noopener noreferrer">Source →</a>{% endif %}
   </div>
 </article>
+{% elsif size == "row" %}
+<article class="row row--project post-item" data-tags="{% include data-tags.html tags=project.tech_stack %}">
+  <div class="row-main">
+    <div class="row-title">
+      <h3><a class="title-link" href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
+      {% include status-badge.html status=project.status %}
+    </div>
+    {% if project.description %}<p>{{ project.description }}</p>{% endif %}
+    {% include tag-list.html tags=project.tech_stack %}
+    <div class="card-links">
+      <a class="card-link" href="{{ project.url | relative_url }}">Case study →</a>
+      {% if project.repo %}<a class="card-link" href="{{ project.repo }}" target="_blank" rel="noopener noreferrer">Source →</a>{% endif %}
+      {% if project.demo %}<a class="card-link" href="{{ project.demo }}" target="_blank" rel="noopener noreferrer">Live demo →</a>{% endif %}
+    </div>
+  </div>
+  {% if project.image %}
+  <img class="row-thumb" src="{{ project.image | relative_url }}" alt="{{ project.image_alt | default: project.title }}"{% if project.image_width %} width="{{ project.image_width }}" height="{{ project.image_height }}"{% endif %} loading="lazy" decoding="async">
+  {% endif %}
+</article>
 {% else %}
-<article class="card post-item" data-tags="{% for tech in project.tech_stack %}{{ tech | slugify }}{% unless forloop.last %},{% endunless %}{% endfor %}">
+<article class="card post-item" data-tags="{% include data-tags.html tags=project.tech_stack %}">
   {% if project.image %}
     <img src="{{ project.image | relative_url }}" alt="{{ project.image_alt | default: project.title }}"{% if project.image_width %} width="{{ project.image_width }}" height="{{ project.image_height }}"{% endif %} loading="lazy" decoding="async" />
   {% endif %}

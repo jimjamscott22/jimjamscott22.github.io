@@ -1,0 +1,38 @@
+{%- comment -%}
+  Filter buttons for tag-filter.js. `tags` is every tag from every item, repeats included.
+  Shared tags come first, most used first. Tags used once fold behind "more tags".
+{%- endcomment -%}
+{%- assign unique_tags = include.tags | uniq -%}
+{%- assign shared = "" | split: "" -%}
+{%- assign single = "" | split: "" -%}
+{%- for tag in unique_tags -%}
+  {%- assign uses = 0 -%}
+  {%- for t in include.tags -%}{%- if t == tag -%}{%- assign uses = uses | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  {%- if uses > 1 -%}
+    {%- assign rank = 10000 | minus: uses -%}
+    {%- assign order = forloop.index | plus: 10000 -%}
+    {%- capture entry -%}{{ rank }}|{{ order }}|{{ tag }}{%- endcapture -%}
+    {%- assign shared = shared | push: entry -%}
+  {%- else -%}
+    {%- assign single = single | push: tag -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign shared = shared | sort -%}
+{%- assign single = single | sort_natural -%}
+<div class="tag-filter-bar" id="tag-filter-bar" role="group" aria-label="Filter by tag">
+  <button class="badge tag tag-filter-btn tag-filter-active" type="button" data-tag="all" aria-pressed="true">all</button>
+  {% for entry in shared %}{% assign tag = entry | split: "|" | last %}
+  <button class="badge tag tag-filter-btn" type="button" id="tag-{{ tag | slugify }}" data-tag="{{ tag | slugify }}" aria-pressed="false">{{ tag }}</button>
+  {% endfor %}
+  {% if single.size > 0 %}
+  <details class="more-tags">
+    <summary>{{ single.size }} more tag{% if single.size != 1 %}s{% endif %}</summary>
+    <div>
+      {% for tag in single %}
+      <button class="badge tag tag-filter-btn" type="button" id="tag-{{ tag | slugify }}" data-tag="{{ tag | slugify }}" aria-pressed="false">{{ tag }}</button>
+      {% endfor %}
+    </div>
+  </details>
+  {% endif %}
+</div>
+<p class="tag-filter-status" id="tag-filter-status" aria-live="polite"></p>

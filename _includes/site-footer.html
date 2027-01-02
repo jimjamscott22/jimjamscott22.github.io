@@ -1,3 +1,10 @@
-<footer class="status-bar" role="contentinfo">
-  <span>jamielab.org :: experimental zone</span>
+<footer class="site-footer">
+  <div class="site-container site-footer-inner">
+    <div class="site-footer-brand">jamielab.org &middot; {{ site.description }}</div>
+    <div class="site-footer-links">
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      <a href="https://github.com/jimjamscott22" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="{{ '/lab/' | relative_url }}">Lab</a>
+    </div>
+  </div>
 </footer>

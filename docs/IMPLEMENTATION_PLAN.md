@@ -178,7 +178,7 @@ For each page:
 
 Also:
 - Restyle the `terminal.js` overlay through tokens. It is the terminal accent (D2).
-- Matrix rain: apply the designer's decision (O7). If retired, remove `matrix.js` and its toggle; if kept, limit it to the lab, off by default.
+- Matrix rain: retired (O7) and already removed, before Phase 5 started.
 - Restyle the `loader.js` transition bar through tokens, or remove it if the design drops it.
 
 Done when:

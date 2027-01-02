@@ -14,9 +14,6 @@
 <!-- Theme picker JS (deferred to run after DOM is parsed) -->
 <script defer src="{{ '/assets/js/theme-picker.js' | relative_url }}?v={{ cache_bust }}"></script>
 
-<!-- Matrix rain toggle -->
-<script defer src="{{ '/assets/js/matrix.js' | relative_url }}?v={{ cache_bust }}"></script>
-
 <!-- Site data URLs -->
 <script>
   window.siteDataUrl = "{{ '/assets/data/site-data.json' | relative_url }}?v={{ cache_bust }}";
@@ -27,23 +24,6 @@
 <!-- Interactive Terminal -->
 <script defer src="{{ '/assets/js/terminal.js' | relative_url }}?v={{ cache_bust }}"></script>
 
-<!-- Heading typewriter effect (runs once per page load) -->
-<script defer src="{{ '/assets/js/typewriter.js' | relative_url }}?v={{ cache_bust }}"></script>
-<style>
-  .terminal-body h1.typewriter-active::after {
-    content: "_";
-    display: inline-block;
-    margin-left: 2px;
-    animation: typewriter-caret 0.9s steps(1) infinite;
-  }
-  @keyframes typewriter-caret {
-    50% { opacity: 0; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .terminal-body h1.typewriter-active::after { animation: none; }
-  }
-</style>
-
 {% if include.mermaid %}
 <!-- Mermaid.js for diagram rendering (token-aware, re-renders on themechange) -->
 <script type="module">
@@ -53,11 +33,11 @@
     const styles = getComputedStyle(document.documentElement);
     const tok = (name, fallback) => styles.getPropertyValue(name).trim() || fallback;
     const isLight = document.documentElement.dataset.theme === 'light';
-    const bg = tok('--color-bg', isLight ? '#f5f7f5' : '#050a0e');
-    const surface = tok('--color-surface', isLight ? '#e8ede8' : '#0a1218');
-    const raised = tok('--color-surface-raised', isLight ? '#ffffff' : '#0f1b24');
-    const text = tok('--color-text', isLight ? '#2d3a2d' : '#c5f5ff');
-    const accent = tok('--color-accent', isLight ? '#2d7a2d' : '#00ff88');
+    const bg = tok('--color-bg', isLight ? '#e4e9e5' : '#0b0f12');
+    const surface = tok('--color-surface', isLight ? '#eff2ef' : '#12181d');
+    const raised = tok('--color-surface-raised', isLight ? '#d9e1db' : '#192229');
+    const text = tok('--color-text', isLight ? '#141c18' : '#e6edf3');
+    const accent = tok('--color-accent', isLight ? '#04694d' : '#10b981');
     const border = tok('--color-border-strong', accent);
 
     return {
@@ -104,14 +84,20 @@
     await mermaid.run({ nodes });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => { renderMermaid(); });
-  } else {
-    renderMermaid();
+  // One render at a time: overlapping runs redraw the same nodes and fail
+  let lastRender = Promise.resolve();
+  function queueRender() {
+    lastRender = lastRender.then(renderMermaid).catch((error) => {
+      console.error('Diagram could not be drawn:', error);
+    });
   }
 
-  document.addEventListener('themechange', () => {
-    renderMermaid();
-  });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', queueRender);
+  } else {
+    queueRender();
+  }
+
+  document.addEventListener('themechange', queueRender);
 </script>
 {% endif %}

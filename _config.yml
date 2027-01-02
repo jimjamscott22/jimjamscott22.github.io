@@ -51,7 +51,7 @@ defaults:
   - scope:
       type: notes
     values:
-      layout: default
+      layout: reference
 
   - scope:
       type: projects
@@ -61,7 +61,7 @@ defaults:
   - scope:
       type: info
     values:
-      layout: default
+      layout: reference
 
 # Giscus Comments Configuration
 giscus:

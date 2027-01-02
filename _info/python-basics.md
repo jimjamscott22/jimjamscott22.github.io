@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: reference
 title: Python Basics
 description: "Python basics reference: variables, types, operators, strings, collections, control flow, functions, comprehensions, and file I/O, with short examples."
 date: 2026-05-22
@@ -7,10 +7,6 @@ category: programming
 tags: [python, basics, syntax, reference]
 permalink: /info/python-basics/
 ---
-
-# Python Basics
-
-**Category:** Programming | **Updated:** 2026-05-22
 
 A reference for Python fundamentals: syntax, types, control flow, functions, and the standard idioms you'll use in nearly every Python program.
 

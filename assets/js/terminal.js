@@ -141,14 +141,13 @@
 <span class="term-header">Utilities</span>
   clear            Clear terminal output
   history          Show command history
-  theme <name>     Switch theme (system, light, dark)
+  theme <name>     Switch theme (system, light, dark, amber, solarized)
   search <term>    Search posts
 
 <span class="term-header">Easter Eggs</span>
   cowsay <msg>     Make the cow say something
   fortune          Random tech quote
   hack             ???
-  matrix           ???
 
 <span class="term-dim">Press \` or Ctrl+\` to toggle terminal</span>
 <span class="term-dim">Press Esc to close | Up/Down for history</span>`;
@@ -382,16 +381,18 @@ Building secure systems and breaking them (ethically).
         const themes = {
           'system': 'system',
           'light': 'light',
-          'dark': 'dark'
+          'dark': 'dark',
+          'amber': 'amber',
+          'solarized': 'solarized'
         };
 
         if (!themeName) {
           const current = localStorage.getItem('jl-theme') || 'system';
-          return `<span class="term-accent">Current theme:</span> ${current}\n<span class="term-dim">Available: system, light, dark</span>\n<span class="term-dim">Usage: theme <name></span>`;
+          return `<span class="term-accent">Current theme:</span> ${current}\n<span class="term-dim">Available: system, light, dark, amber, solarized</span>\n<span class="term-dim">Usage: theme <name></span>`;
         }
 
         if (!themes[themeName]) {
-          return `<span class="term-error">Unknown theme: ${themeName}</span>\n<span class="term-dim">Available: system, light, dark</span>`;
+          return `<span class="term-error">Unknown theme: ${themeName}</span>\n<span class="term-dim">Available: system, light, dark, amber, solarized</span>`;
         }
 
         // Trigger theme change via the theme picker
@@ -464,21 +465,9 @@ Building secure systems and breaking them (ethically).
     hack: {
       description: 'Hack the mainframe',
       execute: () => {
-        // Trigger matrix rain effect if available
-        const event = new CustomEvent('triggerMatrixRain');
-        document.dispatchEvent(event);
         return `<span class="term-success">ACCESSING MAINFRAME...</span>
 <span class="term-dim">Initializing hack sequence...</span>
-<span class="term-warning">Just kidding. But check out the matrix effect!</span>`;
-      }
-    },
-
-    matrix: {
-      description: 'Toggle matrix rain',
-      execute: () => {
-        const event = new CustomEvent('triggerMatrixRain');
-        document.dispatchEvent(event);
-        return '<span class="term-success">Matrix rain activated</span>';
+<span class="term-warning">Just kidding.</span>`;
       }
     },
 
@@ -588,12 +577,8 @@ Building secure systems and breaking them (ethically).
           <button class="cli-terminal-close" aria-label="Close terminal">&times;</button>
         </div>
         <div class="cli-terminal-body" id="cli-terminal-output">
-          <div class="cli-terminal-line">
-            <span class="term-accent">Welcome to JamieLab Terminal v1.0</span>
-          </div>
-          <div class="cli-terminal-line">
-            <span class="term-dim">Type 'help' for available commands</span>
-          </div>
+          <div class="cli-terminal-line"><span class="term-accent">Welcome to JamieLab Terminal v1.0</span></div>
+          <div class="cli-terminal-line"><span class="term-dim">Type 'help' for available commands</span></div>
           <div class="cli-terminal-line">&nbsp;</div>
         </div>
         <div class="cli-terminal-input-line">

@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: reference
 title: Java Advanced
 description: "Advanced Java reference: lambdas, the Streams API, Optional, records, sealed classes, pattern matching, generics, and concurrency, with code examples."
 date: 2026-05-22
@@ -7,10 +7,6 @@ category: programming
 tags: [java, advanced, streams, concurrency, generics, records]
 permalink: /info/java-advanced/
 ---
-
-# Java Advanced
-
-**Category:** Programming | **Updated:** 2026-05-22
 
 Beyond the basics: streams, lambdas, records, sealed classes, pattern matching, concurrency, the memory model, and modern Java idioms (Java 17–21 LTS).
 

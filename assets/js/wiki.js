@@ -134,6 +134,18 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
+  // Mark one button in a filter group as active. Returns false, changing nothing, if none matches.
+  function press(group, value) {
+    const buttons = Array.from(filterButtons).filter(b => b.dataset[group] !== undefined);
+    if (!buttons.some(b => b.dataset[group] === value)) return false;
+    buttons.forEach(b => {
+      const on = b.dataset[group] === value;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    return true;
+  }
+
   // Search functionality
   let searchTimeout;
   if (searchInput) {
@@ -154,13 +166,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
       if (category !== undefined) {
         // Update category filter
-        document.querySelectorAll('[data-category]').forEach(b => b.classList.remove('active'));
-        this.classList.add('active');
+        press('category', category);
         activeCategory = category;
       } else if (type !== undefined) {
         // Update type filter
-        document.querySelectorAll('[data-type]').forEach(b => b.classList.remove('active'));
-        this.classList.add('active');
+        press('type', type);
         activeType = type;
       }
 
@@ -172,12 +182,15 @@ document.addEventListener('DOMContentLoaded', function() {
   // Initialize
   loadFilters();
 
-  // Apply saved filters to buttons
-  const categoryBtn = document.querySelector(`[data-category="${activeCategory}"]`);
-  const typeBtn = document.querySelector(`[data-type="${activeType}"]`);
-
-  if (categoryBtn) categoryBtn.classList.add('active');
-  if (typeBtn) typeBtn.classList.add('active');
+  // Show the saved filters; a saved value whose button no longer exists falls back to "all"
+  if (!press('category', activeCategory)) {
+    activeCategory = 'all';
+    press('category', activeCategory);
+  }
+  if (!press('type', activeType)) {
+    activeType = 'all';
+    press('type', activeType);
+  }
 
   applyFilters();
 });

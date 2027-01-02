@@ -5,62 +5,35 @@ permalink: /info/
 description: "In-depth technical information on various topics including Java ADTs, the OSI model, networking concepts, and more."
 ---
 
-# Info
+{% assign info_cats = site.info | map: "category" | uniq | sort | join: "," %}
 
-{% assign cache_bust = site.github.build_revision %}
-{% if cache_bust == nil or cache_bust == "" %}
-{% assign cache_bust = site.time | date: "%s" %}
-{% endif %}
+<header class="page-head">
+  <h1>Info</h1>
+  <p class="lead">Knowledge sheets for networking, programming, and more.</p>
+</header>
 
-Reference material and breakdowns on different subjects. Quick-access knowledge sheets for networking, programming, and more.
-
-<div class="wiki-controls">
-  <div class="search-container">
-    <input type="text" id="info-search" class="search-input" placeholder="Search info pages...">
+<div class="lab-filter">
+  <div>
+    <label for="info-search">Search reference pages</label>
+    <input type="search" id="info-search" class="search-input" placeholder="Title or tag" autocomplete="off">
   </div>
-
-  <div class="wiki-filters">
-    <div class="filter-group">
-      <label>Category:</label>
-      <button class="info-filter-btn active" data-category="all">All</button>
-      <button class="info-filter-btn" data-category="networking">Networking</button>
-      <button class="info-filter-btn" data-category="programming">Programming</button>
-    </div>
-  </div>
-
-  <div id="info-count" class="search-count"></div>
+  {% include filter-row.html label="Category" class="info-filter-btn" attr="category" values=info_cats %}
+  <p id="info-count" class="search-count" aria-live="polite"></p>
 </div>
 
-<h2 class="sr-only">All info pages</h2>
-<div class="wiki-grid" id="info-grid">
-  {% for entry in site.info %}
-    <div class="info-card card"
-         data-category="{{ entry.category | default: 'uncategorized' }}"
-         data-title="{{ entry.title | downcase }}"
-         data-tags="{{ entry.tags | join: ',' | downcase }}">
-      <div class="card-header">
-        <h3><a href="{{ entry.url | relative_url }}">{{ entry.title }}</a></h3>
-        <div class="wiki-meta">
-          {% if entry.category %}
-            <span class="badge tag">{{ entry.category }}</span>
-          {% endif %}
-        </div>
-      </div>
-      {% if entry.date %}
-        <div class="wiki-date">{{ entry.date | date: "%Y-%m-%d" }}</div>
-      {% endif %}
-      {% if entry.tags %}
-        <div class="wiki-tags">
-          {% for tag in entry.tags %}
-            <span class="badge tag">{{ tag }}</span>
-          {% endfor %}
-        </div>
-      {% endif %}
-      {% if entry.excerpt %}
-        <p class="wiki-excerpt">{{ entry.excerpt | strip_html | truncate: 150 }}</p>
-      {% endif %}
+<h2 class="sr-only">All reference pages</h2>
+{% assign info_sorted = site.info | sort_natural: "title" %}
+<div class="rows" id="info-grid">
+  {% for entry in info_sorted %}
+  <article class="row row--entry info-card" data-category="{{ entry.category | default: 'uncategorized' }}" data-title="{{ entry.title | downcase }}" data-tags="{{ entry.tags | join: ',' | downcase }}">
+    <span class="meta">{{ entry.category | capitalize }}</span>
+    <div class="row-main">
+      <h3><a class="title-link" href="{{ entry.url | relative_url }}">{{ entry.title }}</a></h3>
+      <p>{{ entry.description }}</p>
+      {% include tag-list.html tags=entry.tags %}
     </div>
+  </article>
   {% endfor %}
 </div>
 
-<script src="{{ "/assets/js/info.js" | relative_url }}?v={{ cache_bust }}"></script>
+<script defer src="{{ '/assets/js/info.js' | relative_url }}"></script>
