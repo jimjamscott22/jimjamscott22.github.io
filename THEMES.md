@@ -34,7 +34,7 @@ Every theme block sets every one of these, plus `--shadow-1`, `--shadow-2` and `
 - **Code:** `--color-code-bg`, `-text`, `-comment`, `-keyword`, `-string`, `-number`, `-function`, `-operator`, `-error`
 - **Effects:** `--color-glow`, `--color-shadow`
 
-Type, spacing, shape and motion tokens are shared by all themes. Values and notes are in `docs/redesign/design/tokens.md`.
+Type, spacing, shape and motion tokens, and `--color-backdrop`, are shared by all themes. Values and notes are in `docs/redesign/design/tokens.md`.
 
 ## Changing or adding a theme
 

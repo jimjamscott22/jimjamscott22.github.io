@@ -1080,7 +1080,7 @@ textarea[aria-invalid="true"],
   align-items: center;
   justify-content: center;
   padding: var(--space-4);
-  background: rgba(0, 0, 0, 0.72);
+  background: var(--color-backdrop);
   backdrop-filter: blur(4px);
 }
 

@@ -55,7 +55,7 @@ Layouts in `_layouts/` build on shared partials in `_includes/`:
 
 ### CSS Architecture
 
-`tokens.css` owns every color, size and motion value; `site.css` owns layout, typography and components and must use tokens only, never raw colors. `syntax.css` maps Rouge classes to the code tokens, and `print.css` holds print rules. Every page loads all four. Keep this split when editing styles.
+`tokens.css` owns every color and the shared type, space, shape and motion scales; `site.css` owns layout, typography and components. `site.css` must never contain a raw color, and uses the scales where one fits; one-off component sizes are fine. `syntax.css` maps Rouge classes to the code tokens, and `print.css` holds print rules. Every page loads all four. Keep this split when editing styles.
 
 ### Theme System
 
